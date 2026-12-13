@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurbNotes – click-through prototype</title>
+<meta name="claude:search" content="A click-through phone prototype of CurbNotes, a voice debrief app for real estate agents: record a short note after a showing, then approve proposed CRM field updates and scheduled follow-up tasks. The app opens on its own intro and a guided tour that runs inside the phone, and the recording screen shows the words as they are captured. A demo setup sheet inside the phone, under Help, has nine guided scenarios, simulation switches and a library of 60 sample debriefs. Similar to a clickable app mock-up or product demo. All data is synthetic.">
+<meta name="description" content="CurbNotes click-through prototype for the AI PM bootcamp capstone. Synthetic data; cards come from a hand-labeled answer key, not a model.">
+<link rel="icon" href="assets/curbnotes-mark-light.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/bundle.css">
+<link rel="stylesheet" href="styles/prototype.css">
+</head>
+<body>
+<div class="pt-page">
+  <main class="pt-phone" aria-label="CurbNotes on Laura's phone">
+    <div class="pt-status" id="pt-status"></div>
+    <div class="pt-label">Prototype · scripted data <button class="cn-link pt-help" data-act="help" aria-label="Help: about this screen, the guided tour and the demo setup">Help</button></div>
+    <div class="pt-mtour" id="pt-mtour" role="status" aria-live="polite" hidden></div>
+    <div class="pt-screen" id="pt-screen"></div>
+  </main>
+</div>
+<script src="data/prototype-data.js"></script>
+<script src="today.js"></script>
+<script src="pipeline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200" role="img" aria-label="CurbNotes">
+  <style>@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap");</style>
+  <defs>
+    <clipPath id="tile-light"><rect x="8" y="8" width="184" height="184" rx="34"/></clipPath>
+    <mask id="cut-light" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#fff"/>
+      <path d="M30 204 C30 156 52 140 92 132 C134 124 150 98 204 94" fill="none" stroke="#000" stroke-width="9"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#tile-light)" mask="url(#cut-light)">
+    <rect x="8" y="8" width="184" height="184" fill="#0d5a44"/>
+    <path d="M30 204 C30 156 52 140 92 132 C134 124 150 98 204 94 L204 204 Z" fill="#99cfb1"/>
+    <path d="M134 8 C148 22 148 48 166 58 C176 63 186 63 192 66 L192 8 Z" fill="#d6b574"/>
+    <path d="M134 8 C148 22 148 48 166 58 L176 34 Z" fill="#e8cf9a" opacity="0.7"/>
+  </g>
+  <path d="M60 26 H100 A34 34 0 0 1 134 60 V76 A34 34 0 0 1 116 106 L118 124 L100 110 H60 A34 34 0 0 1 26 76 V60 A34 34 0 0 1 60 26 Z" fill="#ffffff"/>
+  <g fill="#0d5a44">
+    <rect x="45.5" y="61.5" width="4.5" height="15" rx="2.25"/>
+    <rect x="55.5" y="53" width="4.5" height="32" rx="2.25"/>
+    <rect x="66" y="56.5" width="4.5" height="25" rx="2.25"/>
+    <rect x="76" y="41.5" width="4.5" height="55" rx="2.25"/>
+    <rect x="86.5" y="56.5" width="4.5" height="25" rx="2.25"/>
+    <rect x="96.5" y="53" width="4.5" height="32" rx="2.25"/>
+    <rect x="107.5" y="61.5" width="4.5" height="15" rx="2.25"/>
+  </g>
+  <g fill="#99cfb1" stroke="#c9a25e" stroke-width="2.6" stroke-linejoin="round">
+    <polyline points="55,167 90,151 125,165 164,131" fill="none"/>
+    <circle cx="55" cy="167" r="5"/><circle cx="90" cy="151" r="5"/><circle cx="125" cy="165" r="5"/><circle cx="164" cy="131" r="5"/>
+  </g>
+  <text x="236" y="154" font-family="'Playfair Display', Georgia, serif" font-weight="600" font-size="134" letter-spacing="-1.5" fill="#061b19">CurbNotes</text>
+</svg>

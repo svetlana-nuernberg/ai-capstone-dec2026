@@ -1,0 +1,255 @@
+/* CurbNotes prototype chrome: the phone frame, the tour coach and the tour highlight.
+   Everything inside the phone uses the design system's cn- components. Prefix pt-. */
+
+html, body { height: 100%; }
+body { background: var(--surface-sunken); }
+[hidden] { display: none !important; }
+
+.pt-page { min-height: 100%; display: flex; justify-content: center; align-items: flex-start; gap: var(--space-8); padding: var(--space-6) var(--space-4); }
+
+/* ---------- Phone ---------- */
+.pt-phone { width: 390px; height: 844px; flex: none; position: relative; border-radius: 48px; border: 10px solid var(--ink); background: var(--surface); box-shadow: var(--shadow-float); overflow: hidden; display: flex; flex-direction: column; position: sticky; top: var(--space-6); }
+.pt-status { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 28px 0; font-family: var(--font-numeric); font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface); }
+.pt-status .cn-icon { font-size: 18px; }
+.pt-status-icons { display: flex; gap: 4px; align-items: center; }
+.pt-label { flex: none; display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 22px; font-size: 11px; line-height: 14px; letter-spacing: 0.4px; font-weight: 600; color: var(--ink-muted); background: var(--surface); border-bottom: 1px solid var(--line); }
+.pt-label .cn-link { font-size: 11px; }
+.pt-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.pt-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.pt-scroll > * { flex-shrink: 0; }
+.pt-scroll.is-flush { padding-top: 0; }
+.pt-bottom { flex: none; position: relative; }
+.pt-appbar { flex: none; border-bottom: 1px solid var(--line); }
+.pt-photo { width: 40px; height: 40px; border-radius: var(--radius-full); object-fit: cover; display: block; flex: none; }
+.pt-photo.lg { width: 56px; height: 56px; }
+.pt-avatar-btn { background: none; border: 0; padding: 4px; border-radius: var(--radius-full); cursor: pointer; min-width: var(--touch-min); min-height: var(--touch-min); display: grid; place-items: center; }
+.pt-avatar-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Lock screen (the phone's OS, not CurbNotes, so it doesn't use the app surfaces) */
+.pt-lock { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-12) var(--space-4) var(--space-6); background: var(--surface-strong); }
+.pt-lock-time { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; font-weight: 300; font-size: 76px; line-height: 84px; letter-spacing: -2px; color: var(--ink); }
+.pt-lock-date { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: var(--space-8); }
+.pt-lock .cn-nudge { width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.pt-lock-hint { margin-top: auto; font-size: 13px; color: var(--ink-muted); text-align: center; }
+
+/* Overlays inside the phone */
+.pt-toast-wrap { position: absolute; left: var(--space-3); right: var(--space-3); bottom: calc(100% + var(--space-3)); z-index: 30; }
+.pt-bottom-float { position: absolute; left: 0; right: 0; bottom: 0; }
+/* Clients list: each row opens the client, or starts a note with its mic or keyboard button. */
+.pt-crow { padding: 0 var(--space-2) 0 0; gap: 0; cursor: default; }
+.pt-crow-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-3); min-height: var(--row-min); padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.pt-crow .cn-btn-icon { flex: none; }
+.pt-crow-mic { color: var(--emerald-ink); }
+/* The record buttons float over the client card, above the nav. The page scrolls clear of them. */
+.pt-float { position: absolute; left: var(--space-3); right: var(--space-3); bottom: calc(100% + var(--space-3)); z-index: 30; display: flex; flex-direction: column; gap: var(--space-3); pointer-events: none; }
+.pt-float > * { pointer-events: auto; }
+.pt-float .pt-toast-wrap { position: static; }
+.pt-fabs { align-self: flex-end; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.pt-fab { display: grid; place-items: center; border-radius: var(--radius-full); cursor: pointer; box-shadow: var(--shadow-float); }
+.pt-fab-mic { width: 64px; height: 64px; border: 0; background: var(--emerald); color: var(--on-emerald); }
+.pt-fab-mic .cn-icon { font-size: 32px; }
+.pt-fab-type { width: var(--touch-min); height: var(--touch-min); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); }
+.pt-fab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pt-scroll.has-fabs { padding-bottom: 152px; }
+.pt-sheet-scrim { position: absolute; inset: 0; background: var(--scrim); z-index: 40; display: flex; align-items: flex-end; }
+.pt-sheet { width: 100%; background: var(--surface-raised); border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-dock); padding: var(--space-4) var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); max-height: 85%; overflow-y: auto; }
+.pt-grab { width: 36px; height: 4px; border-radius: var(--radius-full); background: var(--line-strong); align-self: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-sheet { animation: pt-up 240ms cubic-bezier(0.2, 0, 0, 1); }
+  .pt-toast-wrap { animation: pt-up 240ms cubic-bezier(0.2, 0, 0, 1); }
+}
+@keyframes pt-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Note on the review card */
+.pt-note { background: var(--surface-sunken); border-radius: var(--radius-md); padding: var(--space-3); font-size: 17px; line-height: 24px; }
+.pt-note mark { background: var(--highlight); color: var(--ink); border-radius: var(--radius-sm); padding: 1px 2px; }
+/* Private and fair housing words in a note: highlighted in the colour of their tag, underlined too until the card is approved. */
+.pt-tagged { border-radius: var(--radius-sm); padding: 1px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pt-tagged.is-private { background: var(--private-soft); }
+.pt-tagged.is-fh { background: var(--fair-housing-soft); }
+.pt-tagged.is-lit.is-private { box-shadow: inset 0 -2px 0 var(--private); }
+.pt-tagged.is-lit.is-fh { box-shadow: inset 0 -2px 0 var(--fair-housing); }
+/* The note's tags sit together after the text, so they never break up a sentence. */
+.pt-note-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
+.pt-note-tags .pt-tag { margin: 0; }
+/* A tag stays on one line where it fits. In a column narrower than the tag it wraps inside the pill
+   instead of pushing the text out of its card. */
+.pt-tag { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; margin: 0 2px; padding: 0 var(--space-2) 0 var(--space-1); border-radius: 9px; font-size: 12px; line-height: 18px; font-weight: 600; font-style: normal; vertical-align: 1px; }
+/* Curb Recall on a phone: the value column may shrink to the card, and its tags are a little smaller. */
+.cn-recall-fact { grid-template-columns: 104px minmax(0, 1fr); }
+.cn-recall-v, .cn-recall-src { overflow-wrap: anywhere; }
+.cn-recall-src .pt-tag { margin-left: 0; font-size: 11px; }
+.pt-tag .cn-icon { font-size: 14px; }
+.pt-tag-private { background: var(--private-soft); color: var(--private); }
+.pt-tag-fh { background: var(--fair-housing-soft); color: var(--fair-housing); }
+.pt-changed { background: var(--emerald-soft); border-radius: var(--radius-sm); }
+.pt-kv { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.pt-kv:first-of-type { border-top: 0; }
+.pt-kv-k { font-size: 13px; line-height: 22px; font-weight: 600; color: var(--ink-muted); }
+.pt-kv-v { font-size: 15px; line-height: 22px; }
+.pt-kv-group { display: grid; grid-template-columns: max-content 1fr; gap: 0 var(--space-3); align-items: start; }
+.pt-kv-sub { grid-column: 1 / -1; font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: 0.3px; color: var(--ink-muted); }
+.pt-kv-sub:not(:first-child) { margin-top: var(--space-2); }
+.pt-kv-l { font-size: 13px; line-height: 22px; color: var(--ink-muted); }
+.pt-kv-src { grid-column: 2; font-size: 13px; line-height: 18px; color: var(--emerald-ink); display: flex; gap: 4px; align-items: center; }
+
+/* Email preview */
+.pt-email { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.pt-email-head { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 2px var(--space-2); font-size: 13px; line-height: 18px; }
+.pt-email-head span:nth-child(odd) { color: var(--ink-muted); }
+.pt-email-body { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); font-size: 15px; line-height: 22px; }
+.pt-email-item { border-top: 1px solid var(--line); padding-top: var(--space-3); display: flex; flex-direction: column; gap: 2px; }
+
+/* ---------- Demo setup: a sheet inside the phone, reached from Help ---------- */
+.pt-sheet.pt-sheet-tall { max-height: 92%; }
+.pt-sheet.pt-still { animation: none; }
+.pt-setup-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.pt-setup { display: flex; flex-direction: column; gap: var(--space-3); }
+.pt-setup .cn-card { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.pt-btn-sm { min-height: 36px; padding: 0 var(--space-3); font-size: 13px; }
+.pt-scenarios { display: flex; flex-direction: column; }
+.pt-scn { display: flex; gap: var(--space-3); align-items: flex-start; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); padding: var(--space-3) 0; cursor: pointer; }
+.pt-scn:first-child { border-top: 0; }
+.pt-scn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pt-scn-n { flex: none; width: 28px; height: 28px; border-radius: var(--radius-full); display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--surface-strong); font-variant-numeric: tabular-nums; }
+.pt-scn.is-current .pt-scn-n { background: var(--gold); color: var(--on-gold); }
+.pt-scn-title { font-weight: 600; font-size: 15px; line-height: 20px; }
+.pt-scn-blurb { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.pt-tour { border-color: var(--gold-rule); }
+.pt-tour-step { font-size: 17px; line-height: 24px; }
+.pt-tour-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.pt-switch-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.pt-switch-row:first-of-type { border-top: 0; }
+.pt-switch-row > span { flex: 1; font-size: 15px; line-height: 20px; }
+.pt-switch-row small { display: block; font-size: 13px; color: var(--ink-muted); }
+.pt-lib summary { cursor: pointer; font-weight: 600; font-size: 15px; min-height: 32px; display: flex; align-items: center; }
+.pt-lib-group { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin: var(--space-3) 0 var(--space-1); }
+.pt-lib-item { display: grid; grid-template-columns: 40px 1fr; gap: var(--space-2); width: 100%; text-align: left; font: inherit; font-size: 13px; line-height: 18px; background: none; border: 0; border-top: 1px solid var(--line); padding: var(--space-2) 0; cursor: pointer; color: var(--ink); }
+.pt-lib-item:hover { background: var(--surface-sunken); }
+.pt-lib-item b { font-variant-numeric: tabular-nums; }
+.pt-lib-item span span { color: var(--ink-muted); }
+.pt-foot { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+
+/* ---------- Tour coach: the guided tour's current step, inside the phone at every size ---------- */
+.pt-mtour { flex: none; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-1) var(--space-4) var(--space-3); background: var(--gold-soft); border-bottom: 1px solid var(--gold-rule); color: var(--ink); }
+.pt-coach-top { display: flex; align-items: center; gap: var(--space-1); font-size: 12px; line-height: 18px; color: var(--gold-ink); }
+.pt-coach-where { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-coach-where b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.pt-coach-btn { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-2); font-size: 13px; }
+.pt-coach-text { font-size: 15px; line-height: 21px; }
+.pt-coach-hint { font-size: 12px; line-height: 18px; color: var(--gold-ink); }
+.pt-coach-far { display: block; font-size: 14px; line-height: 20px; margin-top: 2px; }
+.pt-coach-far[hidden] { display: none; }
+.pt-coach-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; margin-top: var(--space-1); }
+
+/* ---------- Intro: the app's first screens ---------- */
+/* Day picker, opened from the Today screen. Any day can be opened. */
+/* A day ahead: nothing to record yet. */
+.cn-record:disabled { background: var(--surface-strong); color: var(--ink-muted); box-shadow: 0 0 0 8px var(--surface-sunken); cursor: not-allowed; }
+/* Curb Recap: the Archive button in the app bar. */
+.pt-archive-btn { flex: none; gap: 6px; margin-right: var(--space-1); }
+/* Curb Recap rows: status and origin tags side by side, actions side by side. */
+.pt-recap-pills, .pt-recap-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+/* Two short fields side by side (start and end time). */
+.pt-field-row { display: flex; gap: var(--space-2); }
+.pt-field-row > .cn-field { flex: 1; min-width: 0; }
+/* Notification bell (Today) and its list. */
+.pt-bell { position: relative; flex: none; }
+.pt-bell-badge { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-full); background: var(--warning); color: var(--surface-raised); font-size: 11px; line-height: 18px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+/* A long list keeps its height and the sheet scrolls, instead of the list being cut off. */
+.pt-sheet > .cn-list { flex-shrink: 0; }
+.pt-notif { align-items: flex-start; }
+.pt-notif-mark { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-full); margin-top: 2px; }
+.pt-notif.is-done .pt-notif-mark { background: var(--emerald-soft); color: var(--emerald-ink); }
+.pt-notif.is-new .pt-notif-mark { background: var(--warning-soft); color: var(--warning); }
+.pt-notif-title { font-weight: 600; white-space: normal; }
+.pt-notif.is-done .pt-notif-title { font-weight: 400; color: var(--ink-muted); }
+.pt-notif > .cn-icon { align-self: center; color: var(--ink-muted); }
+.pt-cal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.pt-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; justify-items: center; }
+.pt-cal-wd { font-size: 13px; line-height: 24px; font-weight: 600; color: var(--ink-muted); }
+.pt-cal-day { position: relative; width: 40px; height: 40px; border-radius: var(--radius-full); border: 0; background: none; font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink); cursor: pointer; }
+.pt-cal-day.is-today { box-shadow: inset 0 0 0 2px var(--gold-rule); font-weight: 600; }
+.pt-cal-day.is-selected { background: var(--gold); color: var(--on-gold); font-weight: 600; }
+.pt-cal-day.has-appts::after, .pt-cal-dot { content: ""; width: 5px; height: 5px; border-radius: var(--radius-full); background: var(--emerald); }
+.pt-cal-day.has-appts::after { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); }
+.pt-cal-key { display: flex; align-items: center; gap: 6px; }
+.pt-cal-dot { display: inline-block; flex: none; }
+.pt-cal-ring { display: inline-block; flex: none; width: 12px; height: 12px; margin-left: var(--space-3); border-radius: var(--radius-full); box-shadow: inset 0 0 0 2px var(--gold-rule); }
+.pt-cal-day:focus-visible, .pt-crow-main:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* Clients list: the row opens the client; the two buttons on the right start a curbnote, spoken or typed. */
+
+/* Splash: the brand screen before the intro. --pt-e is how long it has been up, so a redraw doesn't restart the entrance. */
+.pt-splash { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6); text-align: center; background: radial-gradient(130% 55% at 50% 0%, var(--gold-soft) 0%, var(--surface) 72%); }
+.pt-splash-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); }
+.pt-splash-mark { width: 112px; height: 112px; filter: drop-shadow(0 12px 22px rgba(17, 17, 17, 0.16)); }
+.pt-splash-name { font-family: var(--font-display); font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.4px; margin: var(--space-2) 0 0; }
+.pt-splash-rule { width: 48px; height: 2px; border: 0; margin: 0; background: var(--gold-rule); }
+.pt-splash-tag { margin: 0; max-width: 290px; font-size: 19px; line-height: 28px; text-wrap: balance; }
+.pt-splash-sub { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.pt-splash-foot .cn-dock-note { margin-top: var(--space-3); }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-splash-main > *, .pt-splash-foot { animation: pt-splash-in 600ms cubic-bezier(0.2, 0, 0, 1) both; animation-delay: calc(var(--pt-e, 0ms) + var(--pt-d, 0ms)); }
+  .pt-splash-main > .pt-splash-mark { animation-name: pt-splash-pop; animation-duration: 700ms; }
+  .pt-splash-name { --pt-d: 250ms; }
+  .pt-splash-rule { --pt-d: 400ms; }
+  .pt-splash-tag { --pt-d: 500ms; }
+  .pt-splash-sub { --pt-d: 650ms; }
+  .pt-splash-foot { --pt-d: 900ms; }
+}
+@keyframes pt-splash-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes pt-splash-pop { from { opacity: 0; transform: scale(0.82); } to { opacity: 1; transform: none; } }
+.pt-onb { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-6); }
+.pt-onb-how { gap: var(--space-3); padding-top: var(--space-2); }
+.pt-onb-how .pt-onb-steps { gap: var(--space-3); }
+.pt-onb-logo { height: 44px; width: auto; align-self: flex-start; }
+.pt-onb p { margin: 0; font-size: 17px; line-height: 26px; }
+.pt-onb .cn-banner { align-items: center; }
+.pt-onb-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.pt-onb-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.pt-onb-ic { width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--gold-soft); color: var(--gold-ink); display: grid; place-items: center; }
+.pt-onb-steps b { display: block; font-size: 17px; line-height: 24px; font-weight: 600; }
+.pt-onb-t { display: block; font-size: 15px; line-height: 21px; color: var(--ink-muted); }
+.pt-onb-dots { display: flex; gap: 6px; justify-content: center; padding-bottom: var(--space-1); }
+.pt-onb-dots i { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--line); }
+.pt-onb-dots i.is-on { background: var(--gold-rule); }
+
+/* ---------- Recording: the words show on the phone as they're captured ---------- */
+.pt-rec { gap: var(--space-3); padding: var(--space-4); }
+.pt-rec-meter { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
+.pt-live { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.pt-live-head { display: flex; align-items: center; gap: var(--space-1); font-size: 13px; line-height: 18px; font-weight: 600; color: var(--emerald-ink); }
+.pt-prompter { position: relative; max-height: 144px; overflow-y: auto; text-align: left; font-family: var(--font-display); font-style: italic; font-size: 17px; line-height: 24px; color: var(--ink-muted); }
+.pt-prompter b { font-weight: 400; color: var(--ink); background: var(--highlight); border-radius: var(--radius-sm); padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pt-rec-dock .cn-record-row { padding: var(--space-2) 0; }
+
+/* Tour highlight: a pulsing gold ring on the next thing to tap */
+.pt-pulse { outline: 3px solid var(--gold-rule) !important; outline-offset: 3px !important; position: relative; z-index: 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .pt-pulse { animation: pt-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes pt-pulse { 0%, 100% { outline-color: var(--gold-rule); } 50% { outline-color: var(--gold); } }
+
+/* ---------- Small screens: the phone fills the screen ---------- */
+@media (max-width: 860px) {
+  .pt-page { padding: 0; display: block; }
+  .pt-phone { width: 100%; height: 100dvh; border: 0; border-radius: 0; box-shadow: none; position: relative; top: 0; }
+  .pt-label .cn-link { display: inline; }
+  /* The coach card stays under a third of a small phone's screen. */
+  .pt-mtour { padding-bottom: var(--space-2); }
+  .pt-coach-text { font-size: 14px; line-height: 19px; }
+  .pt-coach-far { font-size: 13px; line-height: 18px; }
+  .pt-coach-row .cn-btn { min-height: 44px; }
+}
+
+/* Screen-reader-only text */
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* List rows: the design system's row text is spans; stack them so name, details and status never share a line */
+.cn-row-main > .cn-row-name, .cn-row-main > .cn-row-meta { display: block; }
+.cn-row-name { overflow-wrap: anywhere; }
+.pt-appt { align-items: flex-start; }
+.pt-appt .cn-avatar { margin-top: 2px; }
+.pt-appt-type { display: block; font-size: 15px; line-height: 20px; color: var(--ink); margin-top: 2px; }
+.pt-appt-pill { display: block; margin-top: var(--space-2); }
