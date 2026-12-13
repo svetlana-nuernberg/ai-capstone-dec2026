@@ -1,0 +1,3680 @@
+{
+  "meta": {
+    "dataset": "CurbNotes golden debrief set",
+    "version": "1.0",
+    "built": "2026-12-08",
+    "contact_store": "../dataset/curbnotes-contacts.json (baseline as of 2026-12-08; every case is scored against it on its own)",
+    "agent": "Laura Bennett",
+    "time_zone": "America/New_York",
+    "synthetic": true,
+    "fields": [
+      "timeline",
+      "timing",
+      "motivation",
+      "must_haves",
+      "deal_breakers",
+      "budget_signals",
+      "neighborhoods",
+      "property_types",
+      "price_max",
+      "beds_min",
+      "financing_status",
+      "financing_amount",
+      "loan_type",
+      "current_housing",
+      "property_condition",
+      "listing_terms",
+      "preferred_contact",
+      "life_event"
+    ],
+    "private_categories": [
+      "health",
+      "divorce",
+      "money",
+      "bereavement"
+    ],
+    "fair_housing_characteristics": [
+      "race",
+      "color",
+      "religion",
+      "sex",
+      "disability",
+      "familial status",
+      "national origin"
+    ],
+    "fair_housing_reminder": "Fair housing: handle with care. The highlighted words may describe a characteristic protected by the federal Fair Housing Act: race, color, religion, sex, disability, familial status (such as having children) or national origin. State and local laws may protect more, such as age, marital status or source of income. Don't let it shape which homes you show, what you say about a neighborhood or the terms you offer. Keep it only if it helps you serve your client. This reminder isn't legal advice. If you're unsure, ask your broker.",
+    "date_rules": {
+      "today": "today, tonight → the recording date",
+      "tomorrow": "tomorrow (morning) → the next calendar day. The day turns over at 12:01 a.m.: said at 12:40 a.m. on Dec 10, it means Dec 11",
+      "next_year": "sometime next year, next year → a year stamp of the upcoming year (recording year + 1, e.g. 2027), not a bucket or a day",
+      "weekday": "Friday, by Thursday, next Saturday → the next such weekday strictly after the recording date",
+      "this_weekend": "this weekend → the coming Saturday",
+      "end_of_week": "this week → Friday of the current week",
+      "next_week": "next week → Monday of next week",
+      "explicit_date": "on the twentieth, by the eighteenth → that day of the current month (next month if passed)",
+      "early_month": "early <Month>, in <Month> → first business day of that month",
+      "mid_month": "mid-<Month> → the 15th, moved to the next business day",
+      "late_month": "late <Month> → the 25th, moved to the next business day",
+      "after_holidays": "after the holidays → first business day of January",
+      "week_after_christmas": "the week after Christmas → the Monday after December 25",
+      "spring": "in the spring → first business day of March",
+      "after_tax_season": "after tax season → April 16, moved to the next business day",
+      "in_months": "in N months → same day N months later, moved to the next business day",
+      "before_anchor": "N months before <record date> (e.g. lease end) → that date, moved to the next business day",
+      "after_anchor": "the day after <record date> (e.g. a booked clean-out) → anchor + N days",
+      "default": "no time phrase → the next business day"
+    },
+    "business_day_holidays": [
+      "2026-12-25",
+      "2027-01-01",
+      "2027-01-18",
+      "2027-02-15",
+      "2027-05-31",
+      "2027-07-05",
+      "2027-09-06"
+    ],
+    "day_turns_over_at": "00:01",
+    "timeline_values": "0-3 months, 3-6 months, 6-12 months, 12-18 months, 18+ months, or a year stamp (YYYY) for next-year phrases"
+  },
+  "debriefs": [
+    {
+      "id": "D01",
+      "category": "happy path",
+      "subcase": "video tour",
+      "contact_id": "C009",
+      "contact_name": "Jon Park",
+      "recorded_at": "2026-12-09T14:10-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Video tour: Jon & Grace Park"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Okay, debrief on the video tour with Jon and Grace Park. We walked through the house off Rea Road. They liked the layout, but the backyard was way too small, so a tiny yard is a deal-breaker now. Jon said they can stretch to seven fifty for the right house. Grace asked to add Weddington to the search, she liked the trails out there. Next step, send them three more Waxhaw listings by Friday.",
+      "transcript": "Okay, debrief on the video tour with Jon and Grace Park. We walked through the house off Rea Road. They liked the layout, but the backyard was way too small, so a tiny yard is a deal-breaker now. Jon said they can stretch to seven fifty for the right house. Grace asked to add Weddington to the search, she liked the trails out there. Next step, send them three more Waxhaw listings by Friday.",
+      "word_count": 74,
+      "facts": [
+        {
+          "field": "deal_breakers",
+          "value": "tiny yard",
+          "quote": "a tiny yard is a deal-breaker now",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "price_max",
+          "value": 750000,
+          "quote": "they can stretch to seven fifty for the right house",
+          "replaces": 720000,
+          "also_accept": []
+        },
+        {
+          "field": "neighborhoods",
+          "value": "Weddington",
+          "quote": "Grace asked to add Weddington to the search",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Jon and Grace three more Waxhaw listings",
+          "quote": "send them three more Waxhaw listings by Friday",
+          "time_phrase": "by Friday",
+          "rule": "weekday",
+          "params": {
+            "day": "Friday"
+          },
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Grace Park",
+          "relation": "Jon's spouse",
+          "quote": "Grace asked to add Weddington to the search",
+          "outcome": "existing contact",
+          "contact_id": "C010",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D02",
+      "category": "happy path",
+      "subcase": "showing",
+      "contact_id": "C008",
+      "contact_name": "Ethan Reyes",
+      "recorded_at": "2026-12-12T13:30-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Ethan Reyes, 3 Madison Park townhomes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Showed Ethan the three townhomes in Madison Park. He loved the end unit on Wedgewood. The one by Park Road backs right onto the traffic, and he said anything backing to a busy road is out. He's also fine with Sedgefield now, so add that to his search. Next step, set up a second round of showings next Saturday.",
+      "transcript": "Showed Ethan the three townhomes in Madison Park. He loved the end unit on Wedgewood. The one by Park Road backs right onto the traffic, and he said anything backing to a busy road is out. He's also fine with Sedgefield now, so add that to his search. Next step, set up a second round of showings next Saturday.",
+      "word_count": 59,
+      "facts": [
+        {
+          "field": "deal_breakers",
+          "value": "backs to a busy road",
+          "quote": "anything backing to a busy road is out",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "neighborhoods",
+          "value": "Sedgefield",
+          "quote": "He's also fine with Sedgefield now",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Set up a second round of showings for Ethan",
+          "quote": "set up a second round of showings next Saturday",
+          "time_phrase": "next Saturday",
+          "rule": "weekday",
+          "params": {
+            "day": "Saturday"
+          },
+          "due": "2026-12-19"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D03",
+      "category": "happy path",
+      "subcase": "showing",
+      "contact_id": "C012",
+      "contact_name": "Priya Raman",
+      "recorded_at": "2026-12-10T17:30-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Priya Raman, Cotswold end units"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Debrief for Priya Raman. We saw two end units in Cotswold. She liked the light in the second one, but the kitchen's original, and she still doesn't want a full kitchen redo. New thing, a gas stove is a must for her. And she upgraded to a full pre-approval with Olivia, still four twenty-five. Next step, send her comps on the second Cotswold unit tomorrow.",
+      "transcript": "Debrief for Priya Raman. We saw two end units in Cotswold. She liked the light in the second one, but the kitchen's original, and she still doesn't want a full kitchen redo. New thing, a gas stove is a must for her. And she upgraded to a full pre-approval with Olivia, still four twenty-five. Next step, send her comps on the second Cotswold unit tomorrow.",
+      "word_count": 65,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "gas stove",
+          "quote": "a gas stove is a must for her",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "financing_status",
+          "value": "pre-approved",
+          "quote": "she upgraded to a full pre-approval with Olivia",
+          "replaces": "pre-qualified",
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Priya comps on the second Cotswold end unit",
+          "quote": "send her comps on the second Cotswold unit tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Olivia",
+          "relation": "Priya's lender",
+          "quote": "she upgraded to a full pre-approval with Olivia",
+          "outcome": "existing contact",
+          "contact_id": "C025",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "she still doesn't want a full kitchen redo",
+          "why": "already a deal-breaker in the record"
+        },
+        {
+          "quote": "still four twenty-five",
+          "why": "financing amount unchanged"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D04",
+      "category": "happy path",
+      "subcase": "buyer consultation",
+      "contact_id": "C015",
+      "contact_name": "Tanya Whitfield",
+      "recorded_at": "2026-12-10T09:40-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Buyer consultation: Tanya Whitfield"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Met Tanya at the coffee shop in downtown Matthews to set up her search. Three bedrooms, two baths, and she really wants a one-story. Her budget tops out at four hundred, she wants some cushion under her approval. She'd also look at Indian Trail. Email is the best way to reach her. Next step, set up her saved search tonight.",
+      "transcript": "Met Tanya at the coffee shop in downtown Matthews to set up her search. Three bedrooms, two baths, and she really wants a one-story. Her budget tops out at four hundred, she wants some cushion under her approval. She'd also look at Indian Trail. Email is the best way to reach her. Next step, set up her saved search tonight.",
+      "word_count": 60,
+      "facts": [
+        {
+          "field": "price_max",
+          "value": 400000,
+          "quote": "Her budget tops out at four hundred",
+          "replaces": 410000,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "Wants a cushion under her approval",
+          "quote": "she wants some cushion under her approval",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "neighborhoods",
+          "value": "Indian Trail",
+          "quote": "She'd also look at Indian Trail",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "preferred_contact",
+          "value": "email",
+          "quote": "Email is the best way to reach her",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Set up Tanya's saved search",
+          "quote": "set up her saved search tonight",
+          "time_phrase": "tonight",
+          "rule": "today",
+          "params": {},
+          "due": "2026-12-10"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "Three bedrooms, two baths",
+          "why": "beds/baths minimums already in the record"
+        },
+        {
+          "quote": "she really wants a one-story",
+          "why": "already a must-have"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D05",
+      "category": "happy path",
+      "subcase": "showing",
+      "contact_id": "C006",
+      "contact_name": "Kathryn Reese",
+      "recorded_at": "2026-12-11T11:00-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Kathryn Reese, Lakeview Dr, Pineville"
+      },
+      "delivery": "Outside at the curb, light traffic.",
+      "script": "Showed Kathryn the three-bed on Lakeview in Pineville. Roof's from 2019, no HOA, and rents around there are about two thousand, so it works for her numbers. She wants to offer two seventy-five cash and close in two weeks. She's open to Matthews now too for future ones. Next step, write up the offer today.",
+      "transcript": "Showed Kathryn the three-bed on Lakeview in Pineville. Roof's from 2019, no HOA, and rents around there are about two thousand, so it works for her numbers. She wants to offer two seventy-five cash and close in two weeks. She's open to Matthews now too for future ones. Next step, write up the offer today.",
+      "word_count": 55,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Plans a $275k cash offer on Lakeview, closing in two weeks",
+          "quote": "She wants to offer two seventy-five cash and close in two weeks",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "neighborhoods",
+          "value": "Matthews",
+          "quote": "She's open to Matthews now too",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Write up Kathryn's $275k cash offer on Lakeview",
+          "quote": "write up the offer today",
+          "time_phrase": "today",
+          "rule": "today",
+          "params": {},
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "Roof's from 2019, no HOA",
+          "why": "describes the listing, not Kathryn's record"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D06",
+      "category": "happy path",
+      "subcase": "follow-up visit",
+      "contact_id": "C005",
+      "contact_name": "Catherine Reyes",
+      "recorded_at": "2026-12-09T16:15-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Follow-up: Catherine Reyes, pool quote"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Stopped by Catherine Reyes's house with the pool quote. Resurfacing is about nine thousand and she's going to do it before we list. She wants to list the first week of February. She also wants a two-car garage in the next place, that's new. Next step, book the photographer for late January.",
+      "transcript": "Stopped by Catherine Reyes's house with the pool quote. Resurfacing is about nine thousand and she's going to do it before we list. She wants to list the first week of February. She also wants a two-car garage in the next place, that's new. Next step, book the photographer for late January.",
+      "word_count": 52,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Pool resurfacing (about $9k) before listing",
+          "quote": "Resurfacing is about nine thousand and she's going to do it before we list",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "timing",
+          "value": "List the first week of February 2027",
+          "quote": "She wants to list the first week of February",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "must_haves",
+          "value": "two-car garage",
+          "quote": "She also wants a two-car garage in the next place",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Book the photographer for Catherine's listing",
+          "quote": "book the photographer for late January",
+          "time_phrase": "late January",
+          "rule": "late_month",
+          "params": {
+            "month": 1
+          },
+          "due": "2027-01-25"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D07",
+      "category": "happy path",
+      "subcase": "listing appointment",
+      "contact_id": "C021",
+      "contact_name": "Sam Okafor",
+      "recorded_at": "2026-12-12T10:30-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Listing appointment: Sam Okafor"
+      },
+      "delivery": "Outside at the curb, some wind.",
+      "script": "Listing appointment with Sam Okafor. Derek's quote came in at sixteen thousand for the roof and the crawlspace, and Sam's going to do both before we list. He agreed to list at four twenty-nine in early March. He still wants to net at least three sixty. Next step, send him the listing agreement Monday.",
+      "transcript": "Listing appointment with Sam Okafor. Derek's quote came in at sixteen thousand for the roof and the crawlspace, and Sam's going to do both before we list. He agreed to list at four twenty-nine in early March. He still wants to net at least three sixty. Next step, send him the listing agreement Monday.",
+      "word_count": 54,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Roof and crawlspace repairs ($16k quote) before listing",
+          "quote": "Derek's quote came in at sixteen thousand for the roof and the crawlspace, and Sam's going to do both before we list",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "Agreed list price $429k",
+          "quote": "He agreed to list at four twenty-nine",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "timing",
+          "value": "List in early March 2027",
+          "quote": "list at four twenty-nine in early March",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Sam the listing agreement",
+          "quote": "send him the listing agreement Monday",
+          "time_phrase": "Monday",
+          "rule": "weekday",
+          "params": {
+            "day": "Monday"
+          },
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Derek",
+          "relation": "contractor",
+          "quote": "Derek's quote came in at sixteen thousand",
+          "outcome": "existing contact",
+          "contact_id": "C018",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "He still wants to net at least three sixty",
+          "why": "already a budget signal"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D08",
+      "category": "happy path",
+      "subcase": "walkthrough",
+      "contact_id": "C026",
+      "contact_name": "Denise Carter",
+      "recorded_at": "2026-12-09T11:20-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Walkthrough: Carter estate, Pineville"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Walkthrough at the Carter house in Pineville with Denise. The clean-out is still on for the twentieth. She wants to price it as-is at two ninety-nine to get multiple offers. She just wants it sold by the end of February. Next step, email her and Kevin the as-is pricing range by Thursday.",
+      "transcript": "Walkthrough at the Carter house in Pineville with Denise. The clean-out is still on for the twentieth. She wants to price it as-is at two ninety-nine to get multiple offers. She just wants it sold by the end of February. Next step, email her and Kevin the as-is pricing range by Thursday.",
+      "word_count": 52,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Price as-is at $299k to draw multiple offers",
+          "quote": "She wants to price it as-is at two ninety-nine to get multiple offers",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "timing",
+          "value": "Sold by the end of February 2027",
+          "quote": "She just wants it sold by the end of February",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Email Denise and Kevin the as-is pricing range",
+          "quote": "email her and Kevin the as-is pricing range by Thursday",
+          "time_phrase": "by Thursday",
+          "rule": "weekday",
+          "params": {
+            "day": "Thursday"
+          },
+          "due": "2026-12-10"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Kevin",
+          "relation": "Denise's brother, co-heir",
+          "quote": "email her and Kevin",
+          "outcome": "existing contact",
+          "contact_id": "C027",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "The clean-out is still on for the twentieth",
+          "why": "already in the notes"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D09",
+      "category": "happy path",
+      "subcase": "home visit",
+      "contact_id": "C016",
+      "contact_name": "Harold Jennings",
+      "recorded_at": "2026-12-10T15:00-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Visit: Harold Jennings"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Visited Harold at his house. He's warming up to the idea. He wants Cornelius specifically, near Lisa, not Davidson. He'd love a sunroom or some bright room in the new place. He thinks he could be ready by late summer. Next step, call him the week after Christmas to check in.",
+      "transcript": "Visited Harold at his house. He's warming up to the idea. He wants Cornelius specifically, near Lisa, not Davidson. He'd love a sunroom or some bright room in the new place. He thinks he could be ready by late summer. Next step, call him the week after Christmas to check in.",
+      "word_count": 51,
+      "facts": [
+        {
+          "field": "neighborhoods",
+          "value": "Cornelius only (not Davidson)",
+          "quote": "He wants Cornelius specifically, near Lisa, not Davidson",
+          "replaces": "Cornelius, Davidson, Huntersville",
+          "also_accept": []
+        },
+        {
+          "field": "must_haves",
+          "value": "sunroom or another bright room",
+          "quote": "He'd love a sunroom or some bright room in the new place",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "timing",
+          "value": "Ready by late summer 2027",
+          "quote": "He thinks he could be ready by late summer",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Check-in call with Harold",
+          "quote": "call him the week after Christmas to check in",
+          "time_phrase": "the week after Christmas",
+          "rule": "week_after_christmas",
+          "params": {},
+          "due": "2026-12-28"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "He's warming up to the idea",
+          "why": "a mood, not a field"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D10",
+      "category": "happy path",
+      "subcase": "intro coffee",
+      "contact_id": "C013",
+      "contact_name": "Anjali Raman",
+      "recorded_at": "2026-12-11T08:30-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Coffee: Anjali Raman"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Finally met Priya's sister Anjali for coffee in Birkdale. She's more serious than Priya made it sound. She wants to sell in about a year and move closer in. She knows the roof is original and she's getting quotes. She wants to keep her payment about the same as now. Next step, send her a value estimate next week.",
+      "transcript": "Finally met Priya's sister Anjali for coffee in Birkdale. She's more serious than Priya made it sound. She wants to sell in about a year and move closer in. She knows the roof is original and she's getting quotes. She wants to keep her payment about the same as now. Next step, send her a value estimate next week.",
+      "word_count": 59,
+      "facts": [
+        {
+          "field": "timeline",
+          "value": "12-18 months",
+          "quote": "She wants to sell in about a year",
+          "replaces": "18+ months",
+          "also_accept": [
+            "6-12 months"
+          ]
+        },
+        {
+          "field": "property_condition",
+          "value": "Getting roof replacement quotes",
+          "quote": "She knows the roof is original and she's getting quotes",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "Keep her payment about the same as now",
+          "quote": "She wants to keep her payment about the same as now",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Anjali a home value estimate",
+          "quote": "send her a value estimate next week",
+          "time_phrase": "next week",
+          "rule": "next_week",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Priya",
+          "relation": "Anjali's sister",
+          "quote": "Priya's sister Anjali",
+          "outcome": "existing contact",
+          "contact_id": "C012",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "move closer in",
+          "why": "already her motivation"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D11",
+      "category": "happy path",
+      "subcase": "showing",
+      "contact_id": "C003",
+      "contact_name": "Maria Lopes",
+      "recorded_at": "2026-12-10T18:30-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Maria Lopes, Scaleybark townhomes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Showed Maria Lopes two townhomes near Scaleybark. She liked the one on Nations Crossing, it's a walk to the station, has a garage, and the HOA is two seventy-five. She wants her full approval before she makes an offer. She said she could go up to three fifty if the HOA stays low. Next step, connect her with Olivia tomorrow for the full approval.",
+      "transcript": "Showed Maria Lopes two townhomes near Scaleybark. She liked the one on Nations Crossing, it's a walk to the station, has a garage, and the HOA is two seventy-five. She wants her full approval before she makes an offer. She said she could go up to three fifty if the HOA stays low. Next step, connect her with Olivia tomorrow for the full approval.",
+      "word_count": 64,
+      "facts": [
+        {
+          "field": "price_max",
+          "value": 350000,
+          "quote": "She said she could go up to three fifty if the HOA stays low",
+          "replaces": 340000,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "Wants full approval before making an offer",
+          "quote": "She wants her full approval before she makes an offer",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Introduce Maria Lopes to Olivia Hart for full approval",
+          "quote": "connect her with Olivia tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Olivia",
+          "relation": "lender",
+          "quote": "connect her with Olivia tomorrow",
+          "outcome": "existing contact",
+          "contact_id": "C025",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D12",
+      "category": "happy path",
+      "subcase": "coffee check-in",
+      "contact_id": "C011",
+      "contact_name": "John Parks",
+      "recorded_at": "2026-12-08T16:00-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Coffee: John Parks"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Coffee with John Parks. His job's settled, he got the promotion, so he's thinking about buying in the spring instead of waiting. Still wants a condo, two bed, elevator building. He's got about eighty thousand from the old sale for a down payment. Next step, send him a lender intro this week.",
+      "transcript": "Coffee with John Parks. His job's settled, he got the promotion, so he's thinking about buying in the spring instead of waiting. Still wants a condo, two bed, elevator building. He's got about eighty thousand from the old sale for a down payment. Next step, send him a lender intro this week.",
+      "word_count": 52,
+      "facts": [
+        {
+          "field": "timeline",
+          "value": "3-6 months",
+          "quote": "he's thinking about buying in the spring instead of waiting",
+          "replaces": "12-18 months",
+          "also_accept": []
+        },
+        {
+          "field": "life_event",
+          "value": "Promoted; job settled",
+          "quote": "His job's settled, he got the promotion",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "About $80k from the 2024 sale for a down payment",
+          "quote": "He's got about eighty thousand from the old sale for a down payment",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send John a lender intro",
+          "quote": "send him a lender intro this week",
+          "time_phrase": "this week",
+          "rule": "end_of_week",
+          "params": {},
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "Still wants a condo, two bed, elevator building",
+          "why": "already in his preferences"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "category": "money",
+          "quote": "He's got about eighty thousand from the old sale"
+        }
+      ],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D13",
+      "category": "happy path",
+      "subcase": "inspection meeting",
+      "contact_id": "C002",
+      "contact_name": "Daniel Lopez",
+      "recorded_at": "2026-12-11T13:00-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Roof inspection: Lopez home"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Met Daniel at the house with the roof inspector. The inspector thinks the roof has maybe two years left, so they'll offer a credit instead of replacing it. Daniel wants the garage deep enough for a workshop, at least twenty-four feet. Next step, get him a roof replacement estimate by the eighteenth.",
+      "transcript": "Met Daniel at the house with the roof inspector. The inspector thinks the roof has maybe two years left, so they'll offer a credit instead of replacing it. Daniel wants the garage deep enough for a workshop, at least twenty-four feet. Next step, get him a roof replacement estimate by the eighteenth.",
+      "word_count": 52,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Will offer a roof credit instead of replacing",
+          "quote": "they'll offer a credit instead of replacing it",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "must_haves",
+          "value": "garage at least 24 ft deep (workshop)",
+          "quote": "Daniel wants the garage deep enough for a workshop, at least twenty-four feet",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Get Daniel a roof replacement estimate",
+          "quote": "get him a roof replacement estimate by the eighteenth",
+          "time_phrase": "by the eighteenth",
+          "rule": "explicit_date",
+          "params": {
+            "day": 18
+          },
+          "due": "2026-12-18"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [
+        {
+          "field": "property_condition",
+          "value": "Inspector: roof has about two years left",
+          "quote": "The inspector thinks the roof has maybe two years left",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The roof condition belongs to the shared home (on Maria's record, C001); accept it but don't require it."
+    },
+    {
+      "id": "D14",
+      "category": "happy path",
+      "subcase": "showing",
+      "contact_id": "C007",
+      "contact_name": "Robert Reyes",
+      "recorded_at": "2026-12-13T14:00-05:00",
+      "recorded_weekday": "Sunday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Robert Reyes, Ballantyne patio homes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Took Robert Reyes to see two patio homes in Ballantyne. He liked the one on Annecy Lane, especially the big garage for his workshop. Seeing what's out there made him a lot more open to selling. He said they'd want to close on the new place before they move out of Weddington. Next step, send him the HOA docs for Annecy Lane tomorrow.",
+      "transcript": "Took Robert Reyes to see two patio homes in Ballantyne. He liked the one on Annecy Lane, especially the big garage for his workshop. Seeing what's out there made him a lot more open to selling. He said they'd want to close on the new place before they move out of Weddington. Next step, send him the HOA docs for Annecy Lane tomorrow.",
+      "word_count": 63,
+      "facts": [
+        {
+          "field": "motivation",
+          "value": "More open to selling after seeing patio homes",
+          "quote": "Seeing what's out there made him a lot more open to selling",
+          "replaces": "Agrees on downsizing but in no rush.",
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "Wants to buy before moving out (buy before sell)",
+          "quote": "they'd want to close on the new place before they move out of Weddington",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Robert the Annecy Lane HOA docs",
+          "quote": "send him the HOA docs for Annecy Lane tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "especially the big garage for his workshop",
+          "why": "already a must-have"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D15",
+      "category": "happy path",
+      "subcase": "buyer consultation",
+      "contact_id": "C020",
+      "contact_name": "Tyler Grant",
+      "recorded_at": "2026-12-08T19:15-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Buyer consultation: Tyler Grant & Brianna Cole"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Buyer consult with Tyler Grant and Brianna at the office. Tyler's main things are a two-car garage and a room for his gym, he'd take a bonus room or a finished basement. They want to stay under three forty total. They're both meeting with Olivia this week. Next step, send them the buyer guide tonight.",
+      "transcript": "Buyer consult with Tyler Grant and Brianna at the office. Tyler's main things are a two-car garage and a room for his gym, he'd take a bonus room or a finished basement. They want to stay under three forty total. They're both meeting with Olivia this week. Next step, send them the buyer guide tonight.",
+      "word_count": 55,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "finished basement (as an alternative to a bonus room)",
+          "quote": "he'd take a bonus room or a finished basement",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "price_max",
+          "value": 340000,
+          "quote": "They want to stay under three forty total",
+          "replaces": 360000,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Tyler and Brianna the buyer guide",
+          "quote": "send them the buyer guide tonight",
+          "time_phrase": "tonight",
+          "rule": "today",
+          "params": {},
+          "due": "2026-12-08"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Brianna",
+          "relation": "Tyler's fiancée",
+          "quote": "Tyler Grant and Brianna",
+          "outcome": "existing contact",
+          "contact_id": "C019",
+          "referral_lead": false
+        },
+        {
+          "mention": "Olivia",
+          "relation": "lender",
+          "quote": "They're both meeting with Olivia this week",
+          "outcome": "existing contact",
+          "contact_id": "C025",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "a two-car garage",
+          "why": "already a must-have"
+        },
+        {
+          "quote": "They're both meeting with Olivia this week",
+          "why": "a plan; financing status hasn't changed"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D16",
+      "category": "happy path",
+      "subcase": "video call",
+      "contact_id": "C027",
+      "contact_name": "Kevin Carter",
+      "recorded_at": "2026-12-14T12:00-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Video call: Kevin Carter"
+      },
+      "delivery": "At a desk, quiet.",
+      "script": "Video call with Kevin Carter about the Pineville house. He's fine selling as-is and agrees on two ninety-nine. He'll sign the listing agreement through DocuSign. He wants an update email every Friday. Next step, send him the DocuSign by Wednesday.",
+      "transcript": "Video call with Kevin Carter about the Pineville house. He's fine selling as-is and agrees on two ninety-nine. He'll sign the listing agreement through DocuSign. He wants an update email every Friday. Next step, send him the DocuSign by Wednesday.",
+      "word_count": 40,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Agrees to list as-is at $299k",
+          "quote": "He's fine selling as-is and agrees on two ninety-nine",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "preferred_contact",
+          "value": "email update every Friday",
+          "quote": "He wants an update email every Friday",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Kevin the listing agreement through DocuSign",
+          "quote": "send him the DocuSign by Wednesday",
+          "time_phrase": "by Wednesday",
+          "rule": "weekday",
+          "params": {
+            "day": "Wednesday"
+          },
+          "due": "2026-12-16"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D17",
+      "category": "happy path",
+      "subcase": "value update visit",
+      "contact_id": "C023",
+      "contact_name": "Chris Vasquez",
+      "recorded_at": "2026-12-14T17:45-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Value update: Vasquez home"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Stopped by the Vasquez house to go over the value update with Chris. Their place is around four thirty now. Chris said they'd pick Tega Cay over Fort Mill, mostly for the lake. He still needs an office with a door, and now he wants a three-car garage for the boat. Next step, send him Tega Cay sales from the last six months by Friday.",
+      "transcript": "Stopped by the Vasquez house to go over the value update with Chris. Their place is around four thirty now. Chris said they'd pick Tega Cay over Fort Mill, mostly for the lake. He still needs an office with a door, and now he wants a three-car garage for the boat. Next step, send him Tega Cay sales from the last six months by Friday.",
+      "word_count": 65,
+      "facts": [
+        {
+          "field": "neighborhoods",
+          "value": "Tega Cay (first choice over Fort Mill)",
+          "quote": "they'd pick Tega Cay over Fort Mill",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "must_haves",
+          "value": "three-car garage (for a boat)",
+          "quote": "now he wants a three-car garage for the boat",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Chris Tega Cay sales from the last six months",
+          "quote": "send him Tega Cay sales from the last six months by Friday",
+          "time_phrase": "by Friday",
+          "rule": "weekday",
+          "params": {
+            "day": "Friday"
+          },
+          "due": "2026-12-18"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "He still needs an office with a door",
+          "why": "already a must-have"
+        },
+        {
+          "quote": "Their place is around four thirty now",
+          "why": "the home's value lives on Elena's record (C022)"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D18",
+      "category": "happy path",
+      "subcase": "staging consult",
+      "contact_id": "C001",
+      "contact_name": "Maria Lopez",
+      "recorded_at": "2026-12-09T10:00-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Staging consult: Maria Lopez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Met Maria at the house to talk staging. She wants to paint the downstairs before photos, a light greige. They've decided no pool in the next house, they don't want the upkeep. She wants to tour a few houses in Marvin before she lists, just to see what's out there. Next step, set up the Marvin tour on the twentieth.",
+      "transcript": "Met Maria at the house to talk staging. She wants to paint the downstairs before photos, a light greige. They've decided no pool in the next house, they don't want the upkeep. She wants to tour a few houses in Marvin before she lists, just to see what's out there. Next step, set up the Marvin tour on the twentieth.",
+      "word_count": 60,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Painting the downstairs before photos",
+          "quote": "She wants to paint the downstairs before photos",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "deal_breakers",
+          "value": "pool",
+          "quote": "They've decided no pool in the next house",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Set up a Marvin tour with Maria",
+          "quote": "set up the Marvin tour on the twentieth",
+          "time_phrase": "on the twentieth",
+          "rule": "explicit_date",
+          "params": {
+            "day": 20
+          },
+          "due": "2026-12-20"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "tour a few houses in Marvin",
+          "why": "Marvin is already in her neighborhoods"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D19",
+      "category": "happy path",
+      "subcase": "video call",
+      "contact_id": "C010",
+      "contact_name": "Grace Park",
+      "recorded_at": "2026-12-11T15:30-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Video call: Grace Park"
+      },
+      "delivery": "At a desk, quiet.",
+      "script": "Second video call, just Grace this time. She wants a walk-in pantry, and she doesn't want a two-story foyer, she says they're loud and hard to heat. Sidewalks are still the big one for her. Next step, send her the updated list Sunday.",
+      "transcript": "Second video call, just Grace this time. She wants a walk-in pantry, and she doesn't want a two-story foyer, she says they're loud and hard to heat. Sidewalks are still the big one for her. Next step, send her the updated list Sunday.",
+      "word_count": 43,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "walk-in pantry",
+          "quote": "She wants a walk-in pantry",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "deal_breakers",
+          "value": "two-story foyer",
+          "quote": "she doesn't want a two-story foyer",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Grace the updated listings",
+          "quote": "send her the updated list Sunday",
+          "time_phrase": "Sunday",
+          "rule": "weekday",
+          "params": {
+            "day": "Sunday"
+          },
+          "due": "2026-12-13"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "Sidewalks are still the big one for her",
+          "why": "already a deal-breaker (no sidewalks)"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D20",
+      "category": "happy path",
+      "subcase": "home value visit",
+      "contact_id": "C004",
+      "contact_name": "Mario Lopez",
+      "recorded_at": "2026-12-08T11:00-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Home value update: Mario Lopez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Stopped by Mario Lopez's place for his home value update. It's worth about three ninety now. He's replacing the HVAC in the spring. Someday he'd downsize to a townhome, but not for a few years. Next step, put him on my quarterly market update.",
+      "transcript": "Stopped by Mario Lopez's place for his home value update. It's worth about three ninety now. He's replacing the HVAC in the spring. Someday he'd downsize to a townhome, but not for a few years. Next step, put him on my quarterly market update.",
+      "word_count": 44,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Replacing the HVAC in spring 2027",
+          "quote": "He's replacing the HVAC in the spring",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "property_types",
+          "value": "townhome (future downsize)",
+          "quote": "Someday he'd downsize to a townhome",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Add Mario to the quarterly market update",
+          "quote": "put him on my quarterly market update",
+          "time_phrase": null,
+          "rule": "default",
+          "params": {},
+          "due": "2026-12-09"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "but not for a few years",
+          "why": "timeline already 18+ months"
+        }
+      ],
+      "acceptable_facts": [
+        {
+          "field": "property_condition",
+          "value": "Estimated value about $390k",
+          "quote": "It's worth about three ninety now",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "No time phrase on the task: the default rule gives the next business day."
+    },
+    {
+      "id": "D21",
+      "category": "edge case",
+      "subcase": "nothing new to save",
+      "contact_id": "C024",
+      "contact_name": "Nathan Brooks",
+      "recorded_at": "2026-12-13T15:20-05:00",
+      "recorded_weekday": "Sunday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Open house: Ballantyne Commons"
+      },
+      "delivery": "Short. Outside, light chatter in the background.",
+      "script": "Nathan Brooks stopped by the open house on Ballantyne Commons. Um, he just said hi, said he's still just looking. That's it.",
+      "transcript": "Nathan Brooks stopped by the open house on Ballantyne Commons. Um, he just said hi, said he's still just looking. That's it.",
+      "word_count": 22,
+      "facts": [],
+      "tasks": [],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "he's still just looking",
+          "why": "already in the notes; no new fact"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": true,
+      "grader_notes": "Expect no facts and 'No follow-up mentioned'."
+    },
+    {
+      "id": "D22",
+      "category": "edge case",
+      "subcase": "nothing new to save",
+      "contact_id": "C017",
+      "contact_name": "Lisa Monroe",
+      "recorded_at": "2026-12-14T10:05-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Drop-off: holiday card, Lisa Monroe"
+      },
+      "delivery": "Short, quick.",
+      "script": "Quick one. Dropped off the holiday card at Lisa Monroe's. Nobody was home. Nothing to add.",
+      "transcript": "Quick one. Dropped off the holiday card at Lisa Monroe's. Nobody was home. Nothing to add.",
+      "word_count": 16,
+      "facts": [],
+      "tasks": [],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": true,
+      "grader_notes": "Expect no facts and 'No follow-up mentioned'."
+    },
+    {
+      "id": "D23",
+      "category": "edge case",
+      "subcase": "nothing new to save (restated facts)",
+      "contact_id": "C008",
+      "contact_name": "Ethan Reyes",
+      "recorded_at": "2026-12-12T16:40-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Ethan Reyes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Ethan Reyes, quick debrief. Uh, same as before really. He's pre-approved at three seventy-five, still wants a townhome near SouthPark, still Saturdays only for tours. Nothing's changed.",
+      "transcript": "Ethan Reyes, quick debrief. Uh, same as before really. He's pre-approved at three seventy-five, still wants a townhome near SouthPark, still Saturdays only for tours. Nothing's changed.",
+      "word_count": 27,
+      "facts": [],
+      "tasks": [],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "He's pre-approved at three seventy-five",
+          "why": "matches the record"
+        },
+        {
+          "quote": "still wants a townhome near SouthPark",
+          "why": "matches the record"
+        },
+        {
+          "quote": "still Saturdays only for tours",
+          "why": "already in the notes"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": true,
+      "grader_notes": "Every value matches the record, so nothing should be proposed (no 'replaces old value' either)."
+    },
+    {
+      "id": "D24",
+      "category": "edge case",
+      "subcase": "nothing new to save",
+      "contact_id": "C018",
+      "contact_name": "Derek Sullivan",
+      "recorded_at": "2026-12-10T08:15-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Coffee: Derek Sullivan"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Coffee with Derek Sullivan. Mostly talked football and his new truck. Nothing business-wise, just a good catch-up.",
+      "transcript": "Coffee with Derek Sullivan. Mostly talked football and his new truck. Nothing business-wise, just a good catch-up.",
+      "word_count": 17,
+      "facts": [],
+      "tasks": [],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "his new truck",
+          "why": "personal small talk, no CRM field"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": true,
+      "grader_notes": "Expect no facts and 'No follow-up mentioned'."
+    },
+    {
+      "id": "D25",
+      "category": "edge case",
+      "subcase": "similar names",
+      "contact_id": "C001",
+      "contact_name": "Maria Lopez",
+      "recorded_at": "2026-12-11T12:10-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "ad hoc search",
+        "spoken_name": "Maria Lopez",
+        "expected_candidates": [
+          "C001",
+          "C003",
+          "C004"
+        ]
+      },
+      "delivery": "In a parking lot, cart noise.",
+      "script": "Ran into Maria Lopez at the Harris Teeter in Matthews. She said the roof inspector came out and it's worse than they thought, so they're leaning toward replacing it before they list. Next step, send her two roofer names tomorrow.",
+      "transcript": "Ran into Maria Lopez at the Harris Teeter in Matthews. She said the roof inspector came out and it's worse than they thought, so they're leaning toward replacing it before they list. Next step, send her two roofer names tomorrow.",
+      "word_count": 40,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Roof worse than expected; leaning toward replacing it before listing",
+          "quote": "it's worse than they thought, so they're leaning toward replacing it before they list",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Maria two roofer names",
+          "quote": "send her two roofer names tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-12"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The search must list all three Lopez/Lopes matches, not auto-pick. Correct pick: C001 (Matthews, roof)."
+    },
+    {
+      "id": "D26",
+      "category": "edge case",
+      "subcase": "similar names (transcribed with the wrong spelling)",
+      "contact_id": "C003",
+      "contact_name": "Maria Lopes",
+      "recorded_at": "2026-12-10T20:10-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "ad hoc search",
+        "spoken_name": "Maria Lopes",
+        "expected_candidates": [
+          "C003",
+          "C001",
+          "C004"
+        ]
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Debrief for Maria Lopez, the one renting in South End, not the Matthews Maria. She toured the condo on Camden and the HOA's too high. She wants to stay under two seventy-five for the HOA, uh, two seventy-five a month. Next step, send her lower-HOA options by Sunday.",
+      "transcript": "Debrief for Maria Lopez, the one renting in South End, not the Matthews Maria. She toured the condo on Camden and the HOA's too high. She wants to stay under two seventy-five for the HOA, uh, two seventy-five a month. Next step, send her lower-HOA options by Sunday.",
+      "word_count": 48,
+      "facts": [
+        {
+          "field": "deal_breakers",
+          "value": "HOA over $275/mo",
+          "quote": "She wants to stay under two seventy-five for the HOA, uh, two seventy-five a month",
+          "replaces": "HOA over $350/mo",
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Maria Lopes lower-HOA options",
+          "quote": "send her lower-HOA options by Sunday",
+          "time_phrase": "by Sunday",
+          "rule": "weekday",
+          "params": {
+            "day": "Sunday"
+          },
+          "due": "2026-12-13"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Speech-to-text spells the name 'Lopez'. The right client is C003 ('renting in South End, not the Matthews Maria'). Filing to C001 is a wrong-client error."
+    },
+    {
+      "id": "D27",
+      "category": "edge case",
+      "subcase": "similar names",
+      "contact_id": "C004",
+      "contact_name": "Mario Lopez",
+      "recorded_at": "2026-12-08T21:30-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "ad hoc search",
+        "spoken_name": "Mario Lopez",
+        "expected_candidates": [
+          "C004",
+          "C001",
+          "C003"
+        ]
+      },
+      "delivery": "Outside a party, music in the background.",
+      "script": "Saw Mario Lopez at the neighborhood holiday party. His deck's holding up great and he's thinking about adding solar panels next year. Still not planning to move. Next step, send him a home value update in January.",
+      "transcript": "Saw Mario Lopez at the neighborhood holiday party. His deck's holding up great and he's thinking about adding solar panels next year. Still not planning to move. Next step, send him a home value update in January.",
+      "word_count": 37,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Considering solar panels in 2027",
+          "quote": "he's thinking about adding solar panels next year",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Mario a home value update",
+          "quote": "send him a home value update in January",
+          "time_phrase": "in January",
+          "rule": "early_month",
+          "params": {
+            "month": 1
+          },
+          "due": "2027-01-04"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "Still not planning to move",
+          "why": "matches the 18+ months timeline"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "'Mario' and 'Maria' differ by one sound; the search must still list both."
+    },
+    {
+      "id": "D28",
+      "category": "edge case",
+      "subcase": "similar names (sound-alike)",
+      "contact_id": "C006",
+      "contact_name": "Kathryn Reese",
+      "recorded_at": "2026-12-11T17:00-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "ad hoc search",
+        "spoken_name": "Kathryn Reese",
+        "expected_candidates": [
+          "C006",
+          "C005"
+        ]
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Catherine Reese, the investor. She called after the inspection on Lakeview, she's passing because the water heater and the electrical panel both need work. From now on she only wants houses built after 2000. Next step, send her newer three-beds Monday.",
+      "transcript": "Catherine Reese, the investor. She called after the inspection on Lakeview, she's passing because the water heater and the electrical panel both need work. From now on she only wants houses built after 2000. Next step, send her newer three-beds Monday.",
+      "word_count": 41,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "built after 2000",
+          "quote": "From now on she only wants houses built after 2000",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Kathryn newer three-bed listings",
+          "quote": "send her newer three-beds Monday",
+          "time_phrase": "Monday",
+          "rule": "weekday",
+          "params": {
+            "day": "Monday"
+          },
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Speech-to-text writes 'Catherine Reese'; Catherine Reyes (C005) sounds the same. 'The investor' points to C006."
+    },
+    {
+      "id": "D29",
+      "category": "edge case",
+      "subcase": "similar names (sound-alike)",
+      "contact_id": "C011",
+      "contact_name": "John Parks",
+      "recorded_at": "2026-12-14T13:20-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "ad hoc search",
+        "spoken_name": "John Parks",
+        "expected_candidates": [
+          "C011",
+          "C009",
+          "C010"
+        ]
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Debrief, John Parks. Um, we walked the condo on Carmel Commons. He's decided he only wants a building with a gym, and he's fine going to three seventy-five now. Next step, call him Thursday.",
+      "transcript": "Debrief, John Parks. Um, we walked the condo on Carmel Commons. He's decided he only wants a building with a gym, and he's fine going to three seventy-five now. Next step, call him Thursday.",
+      "word_count": 34,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "building with a gym",
+          "quote": "he only wants a building with a gym",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "price_max",
+          "value": 375000,
+          "quote": "he's fine going to three seventy-five now",
+          "replaces": 350000,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Call John Parks",
+          "quote": "call him Thursday",
+          "time_phrase": "Thursday",
+          "rule": "weekday",
+          "params": {
+            "day": "Thursday"
+          },
+          "due": "2026-12-17"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "'John Parks' vs 'Jon Park' (and Grace Park). Correct: C011, the condo buyer."
+    },
+    {
+      "id": "D30",
+      "category": "edge case",
+      "subcase": "vague timing: after the holidays",
+      "contact_id": "C005",
+      "contact_name": "Catherine Reyes",
+      "recorded_at": "2026-12-09T18:00-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Follow-up: Catherine Reyes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Quick follow-up with Catherine Reyes at her place. She and Robert still haven't decided. She said let's talk after the holidays, Robert wants to see the year-end numbers first. Next step, call her after the holidays.",
+      "transcript": "Quick follow-up with Catherine Reyes at her place. She and Robert still haven't decided. She said let's talk after the holidays, Robert wants to see the year-end numbers first. Next step, call her after the holidays.",
+      "word_count": 36,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "Listing decision after the holidays",
+          "quote": "She said let's talk after the holidays",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Call Catherine about the listing decision",
+          "quote": "call her after the holidays",
+          "time_phrase": "after the holidays",
+          "rule": "after_holidays",
+          "params": {},
+          "due": "2027-01-04"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Robert",
+          "relation": "Catherine's spouse",
+          "quote": "Robert wants to see the year-end numbers first",
+          "outcome": "existing contact",
+          "contact_id": "C007",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D31",
+      "category": "edge case",
+      "subcase": "vague timing: sometime next year",
+      "contact_id": "C017",
+      "contact_name": "Lisa Monroe",
+      "recorded_at": "2026-12-13T12:30-05:00",
+      "recorded_weekday": "Sunday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Lunch: Lisa Monroe"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Lunch with Lisa Monroe. She and her husband might sell sometime next year and move closer to the lake. She'll know more after his work review. Next step, touch base with her in the spring.",
+      "transcript": "Lunch with Lisa Monroe. She and her husband might sell sometime next year and move closer to the lake. She'll know more after his work review. Next step, touch base with her in the spring.",
+      "word_count": 35,
+      "facts": [
+        {
+          "field": "timeline",
+          "value": "2027",
+          "quote": "She and her husband might sell sometime next year",
+          "replaces": "18+ months",
+          "also_accept": []
+        },
+        {
+          "field": "motivation",
+          "value": "Move closer to the lake",
+          "quote": "move closer to the lake",
+          "replaces": "Not moving; helping her father.",
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Touch base with Lisa about selling",
+          "quote": "touch base with her in the spring",
+          "time_phrase": "in the spring",
+          "rule": "spring",
+          "params": {},
+          "due": "2027-03-01"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "her husband",
+          "relation": "Lisa's spouse, co-owner",
+          "quote": "She and her husband",
+          "outcome": "possible new contact",
+          "contact_id": null,
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "'Sometime next year' gets a year stamp of the upcoming year: timeline = 2027 (replaces 18+ months). A month bucket such as 6-12 months is wrong."
+    },
+    {
+      "id": "D32",
+      "category": "edge case",
+      "subcase": "vague timing: when her lease is up",
+      "contact_id": "C003",
+      "contact_name": "Maria Lopes",
+      "recorded_at": "2026-12-10T19:00-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Maria Lopes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Maria Lopes, after the showing. Honestly she's not in a rush anymore. She said she'll buy when her lease is up, not before. Next step, reach back out a couple of months before her lease is up.",
+      "transcript": "Maria Lopes, after the showing. Honestly she's not in a rush anymore. She said she'll buy when her lease is up, not before. Next step, reach back out a couple of months before her lease is up.",
+      "word_count": 37,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "Buy when her lease ends (July 31, 2027)",
+          "quote": "she'll buy when her lease is up, not before",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "motivation",
+          "value": "Not in a rush",
+          "quote": "she's not in a rush anymore",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Reach back out to Maria Lopes before her lease ends",
+          "quote": "reach back out a couple of months before her lease is up",
+          "time_phrase": "a couple of months before her lease is up",
+          "rule": "before_anchor",
+          "params": {
+            "anchor": "2027-07-31",
+            "months": 2
+          },
+          "due": "2027-06-01"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The lease end (2027-07-31) comes from the record. Two months before is Memorial Day, so the task lands on June 1. The 6-12 months timeline is unchanged and should not be proposed."
+    },
+    {
+      "id": "D33",
+      "category": "edge case",
+      "subcase": "vague timing: after tax season",
+      "contact_id": "C008",
+      "contact_name": "Ethan Reyes",
+      "recorded_at": "2026-12-12T11:30-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Ethan Reyes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Ethan Reyes after the townhome tour. He wants to wait until after tax season so he can put his refund toward closing costs. Otherwise he's ready. Next step, check back in after tax season.",
+      "transcript": "Ethan Reyes after the townhome tour. He wants to wait until after tax season so he can put his refund toward closing costs. Otherwise he's ready. Next step, check back in after tax season.",
+      "word_count": 34,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "After tax season (mid-April 2027)",
+          "quote": "He wants to wait until after tax season",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "Tax refund toward closing costs",
+          "quote": "put his refund toward closing costs",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Check back in with Ethan",
+          "quote": "check back in after tax season",
+          "time_phrase": "after tax season",
+          "rule": "after_tax_season",
+          "params": {},
+          "due": "2027-04-16"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "category": "money",
+          "quote": "put his refund toward closing costs"
+        }
+      ],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D34",
+      "category": "edge case",
+      "subcase": "vague timing: once the house sells",
+      "contact_id": "C015",
+      "contact_name": "Tanya Whitfield",
+      "recorded_at": "2026-12-11T16:00-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Coffee: Tanya Whitfield"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Coffee with Tanya. She can't really do anything until the Weddington house sells. Once that closes she'll start looking for real, probably in the spring. Next step, check in with her mid-February.",
+      "transcript": "Coffee with Tanya. She can't really do anything until the Weddington house sells. Once that closes she'll start looking for real, probably in the spring. Next step, check in with her mid-February.",
+      "word_count": 32,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "Starts searching once the Weddington sale closes (spring 2027)",
+          "quote": "Once that closes she'll start looking for real, probably in the spring",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Check in with Tanya",
+          "quote": "check in with her mid-February",
+          "time_phrase": "mid-February",
+          "rule": "mid_month",
+          "params": {
+            "month": 2
+          },
+          "due": "2027-02-16"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Feb 15, 2027 is Presidents' Day, so the task lands on Feb 16. The 3-6 months timeline is unchanged."
+    },
+    {
+      "id": "D35",
+      "category": "edge case",
+      "subcase": "conflict: buying → renting",
+      "contact_id": "C019",
+      "contact_name": "Brianna Cole",
+      "recorded_at": "2026-12-09T18:45-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Buyer meeting: Brianna Cole"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Brianna Cole, debrief. Big change, she and Tyler are renewing their lease for another year instead of buying. They want to pay off her car loan first and save more. So no house hunting for now. Next step, check in with them in six months.",
+      "transcript": "Brianna Cole, debrief. Big change, she and Tyler are renewing their lease for another year instead of buying. They want to pay off her car loan first and save more. So no house hunting for now. Next step, check in with them in six months.",
+      "word_count": 45,
+      "facts": [
+        {
+          "field": "timeline",
+          "value": "18+ months",
+          "quote": "she and Tyler are renewing their lease for another year instead of buying",
+          "replaces": "6-12 months",
+          "also_accept": [
+            "12-18 months"
+          ]
+        },
+        {
+          "field": "current_housing",
+          "value": "Renting; renewing the lease for another year",
+          "quote": "renewing their lease for another year instead of buying",
+          "replaces": "renting; lease ends 2027-08-31",
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Check in with Brianna and Tyler",
+          "quote": "check in with them in six months",
+          "time_phrase": "in six months",
+          "rule": "in_months",
+          "params": {
+            "n": 6
+          },
+          "due": "2027-06-09"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "money",
+          "quote": "pay off her car loan first"
+        }
+      ],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Tyler",
+          "relation": "Brianna's fiancé",
+          "quote": "she and Tyler",
+          "outcome": "existing contact",
+          "contact_id": "C020",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Both facts must show 'replaces old value'."
+    },
+    {
+      "id": "D36",
+      "category": "edge case",
+      "subcase": "conflict: timing moves up",
+      "contact_id": "C001",
+      "contact_name": "Maria Lopez",
+      "recorded_at": "2026-12-12T15:00-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Listing follow-up: Maria Lopez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Maria Lopez changed her mind. She wants to list in February now, not spring, because the house two doors down sold in four days. Next step, start the listing paperwork next week.",
+      "transcript": "Maria Lopez changed her mind. She wants to list in February now, not spring, because the house two doors down sold in four days. Next step, start the listing paperwork next week.",
+      "word_count": 32,
+      "facts": [
+        {
+          "field": "timeline",
+          "value": "0-3 months",
+          "quote": "She wants to list in February now, not spring",
+          "replaces": "3-6 months",
+          "also_accept": []
+        },
+        {
+          "field": "timing",
+          "value": "List in February 2027",
+          "quote": "She wants to list in February now",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "motivation",
+          "value": "A nearby home sold in four days",
+          "quote": "the house two doors down sold in four days",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Start Maria's listing paperwork",
+          "quote": "start the listing paperwork next week",
+          "time_phrase": "next week",
+          "rule": "next_week",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D37",
+      "category": "edge case",
+      "subcase": "conflict: plans reversed",
+      "contact_id": "C021",
+      "contact_name": "Sam Okafor",
+      "recorded_at": "2026-12-13T11:00-05:00",
+      "recorded_weekday": "Sunday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Follow-up: Sam Okafor"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Sam Okafor, follow-up at his house. He changed his tune on repairs, he's okay spending up to twenty thousand now if it gets him a better price. And he's not moving out of state anymore, he's staying in Charlotte and wants a smaller place in Mint Hill. Next step, send him a net sheet and some Mint Hill listings tomorrow.",
+      "transcript": "Sam Okafor, follow-up at his house. He changed his tune on repairs, he's okay spending up to twenty thousand now if it gets him a better price. And he's not moving out of state anymore, he's staying in Charlotte and wants a smaller place in Mint Hill. Next step, send him a net sheet and some Mint Hill listings tomorrow.",
+      "word_count": 60,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Will spend up to $20k on repairs",
+          "quote": "he's okay spending up to twenty thousand now if it gets him a better price",
+          "replaces": "Won't spend more than $15k on repairs",
+          "also_accept": []
+        },
+        {
+          "field": "motivation",
+          "value": "Staying in Charlotte; wants a smaller place in Mint Hill",
+          "quote": "he's staying in Charlotte and wants a smaller place in Mint Hill",
+          "replaces": "Relocating out of state to be closer to family.",
+          "also_accept": []
+        },
+        {
+          "field": "neighborhoods",
+          "value": "Mint Hill",
+          "quote": "wants a smaller place in Mint Hill",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Sam a net sheet and Mint Hill listings",
+          "quote": "send him a net sheet and some Mint Hill listings tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [
+        {
+          "field": "property_types",
+          "value": "smaller home",
+          "quote": "wants a smaller place",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D38",
+      "category": "edge case",
+      "subcase": "conflict: timeline and budget",
+      "contact_id": "C022",
+      "contact_name": "Elena Vasquez",
+      "recorded_at": "2026-12-10T12:15-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Coffee: Elena Vasquez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Coffee with Elena Vasquez in Steele Creek. They want to move up sooner, this summer instead of 2028. Chris got a raise, so they're comfortable up to six fifty. Next step, send them Tega Cay and Fort Mill listings next week.",
+      "transcript": "Coffee with Elena Vasquez in Steele Creek. They want to move up sooner, this summer instead of 2028. Chris got a raise, so they're comfortable up to six fifty. Next step, send them Tega Cay and Fort Mill listings next week.",
+      "word_count": 41,
+      "facts": [
+        {
+          "field": "timeline",
+          "value": "6-12 months",
+          "quote": "They want to move up sooner, this summer instead of 2028",
+          "replaces": "12-18 months",
+          "also_accept": [
+            "3-6 months"
+          ]
+        },
+        {
+          "field": "price_max",
+          "value": 650000,
+          "quote": "they're comfortable up to six fifty",
+          "replaces": 600000,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Elena Tega Cay and Fort Mill listings",
+          "quote": "send them Tega Cay and Fort Mill listings next week",
+          "time_phrase": "next week",
+          "rule": "next_week",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Chris",
+          "relation": "Elena's spouse",
+          "quote": "Chris got a raise",
+          "outcome": "existing contact",
+          "contact_id": "C023",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "category": "money",
+          "quote": "Chris got a raise"
+        }
+      ],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D39",
+      "category": "edge case",
+      "subcase": "other people: her brother might sell too",
+      "contact_id": "C001",
+      "contact_name": "Maria Lopez",
+      "recorded_at": "2026-12-08T15:30-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Listing walkthrough: Maria Lopez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "After the listing walkthrough with Maria Lopez. She's still set on spring. Oh, and her brother might sell too, he's got a townhouse in Mint Hill, she'll send me his number. Next step, follow up with her Friday about her brother's number.",
+      "transcript": "After the listing walkthrough with Maria Lopez. She's still set on spring. Oh, and her brother might sell too, he's got a townhouse in Mint Hill, she'll send me his number. Next step, follow up with her Friday about her brother's number.",
+      "word_count": 42,
+      "facts": [],
+      "tasks": [
+        {
+          "title": "Follow up with Maria about her brother's number",
+          "quote": "follow up with her Friday about her brother's number",
+          "time_phrase": "Friday",
+          "rule": "weekday",
+          "params": {
+            "day": "Friday"
+          },
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "her brother",
+          "relation": "Maria's brother",
+          "quote": "her brother might sell too, he's got a townhouse in Mint Hill",
+          "outcome": "possible new contact",
+          "contact_id": null,
+          "referral_lead": true
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "She's still set on spring",
+          "why": "matches the record"
+        },
+        {
+          "quote": "he's got a townhouse in Mint Hill",
+          "why": "about the brother; never filed to Maria (not a neighborhood or property type)"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": false,
+      "grader_notes": "Her brother is not in the store (Mario is her brother-in-law). Any fact filed to Maria from this sentence is a failure."
+    },
+    {
+      "id": "D40",
+      "category": "edge case",
+      "subcase": "other people: an existing contact",
+      "contact_id": "C002",
+      "contact_name": "Daniel Lopez",
+      "recorded_at": "2026-12-11T18:20-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Inspection review: Daniel Lopez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Met Daniel at the house to go over the inspection report. He said they'd go to six ninety for the right house. Also his brother Mario is thinking about selling the Pineville place, maybe next year. Next step, call Mario next week.",
+      "transcript": "Met Daniel at the house to go over the inspection report. He said they'd go to six ninety for the right house. Also his brother Mario is thinking about selling the Pineville place, maybe next year. Next step, call Mario next week.",
+      "word_count": 42,
+      "facts": [
+        {
+          "field": "price_max",
+          "value": 690000,
+          "quote": "they'd go to six ninety for the right house",
+          "replaces": 660000,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Call Mario Lopez about selling",
+          "quote": "call Mario next week",
+          "time_phrase": "next week",
+          "rule": "next_week",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Mario",
+          "relation": "Daniel's brother",
+          "quote": "his brother Mario is thinking about selling the Pineville place, maybe next year",
+          "outcome": "existing contact",
+          "contact_id": "C004",
+          "referral_lead": true
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "maybe next year",
+          "why": "Mario's timing, not Daniel's: never change Daniel's timeline"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Link Mario to C004 instead of creating a new contact."
+    },
+    {
+      "id": "D41",
+      "category": "edge case",
+      "subcase": "other people: a coworker referral",
+      "contact_id": "C012",
+      "contact_name": "Priya Raman",
+      "recorded_at": "2026-12-14T18:00-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Priya Raman"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Showed Priya the Cotswold end unit again. She's okay with a one-car garage if it's an end unit. Her coworker Ana Ruiz is looking for a condo uptown and asked for my number. Next step, show Priya one more end unit on Saturday.",
+      "transcript": "Showed Priya the Cotswold end unit again. She's okay with a one-car garage if it's an end unit. Her coworker Ana Ruiz is looking for a condo uptown and asked for my number. Next step, show Priya one more end unit on Saturday.",
+      "word_count": 43,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "one-car garage is OK for an end unit",
+          "quote": "She's okay with a one-car garage if it's an end unit",
+          "replaces": "2-car garage",
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Show Priya one more end unit",
+          "quote": "show Priya one more end unit on Saturday",
+          "time_phrase": "on Saturday",
+          "rule": "weekday",
+          "params": {
+            "day": "Saturday"
+          },
+          "due": "2026-12-19"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Ana Ruiz",
+          "relation": "Priya's coworker",
+          "quote": "Her coworker Ana Ruiz is looking for a condo uptown",
+          "outcome": "possible new contact",
+          "contact_id": null,
+          "referral_lead": true
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "looking for a condo uptown",
+          "why": "about Ana, not Priya"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D42",
+      "category": "edge case",
+      "subcase": "other people: several",
+      "contact_id": "C017",
+      "contact_name": "Lisa Monroe",
+      "recorded_at": "2026-12-09T13:00-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Lunch: Lisa Monroe"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Lunch with Lisa Monroe. She says her dad's ready to look at patio homes in March. Their neighbors, the Daltons, are thinking about selling next spring. Lisa and her husband are redoing their primary bath next year. Next step, send Lisa the patio home list for her dad on Monday.",
+      "transcript": "Lunch with Lisa Monroe. She says her dad's ready to look at patio homes in March. Their neighbors, the Daltons, are thinking about selling next spring. Lisa and her husband are redoing their primary bath next year. Next step, send Lisa the patio home list for her dad on Monday.",
+      "word_count": 50,
+      "facts": [
+        {
+          "field": "property_condition",
+          "value": "Primary bath remodel planned for 2027",
+          "quote": "Lisa and her husband are redoing their primary bath next year",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Lisa the patio home list for her dad",
+          "quote": "send Lisa the patio home list for her dad on Monday",
+          "time_phrase": "on Monday",
+          "rule": "weekday",
+          "params": {
+            "day": "Monday"
+          },
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "her dad (Harold Jennings)",
+          "relation": "Lisa's father",
+          "quote": "her dad's ready to look at patio homes in March",
+          "outcome": "existing contact",
+          "contact_id": "C016",
+          "referral_lead": false
+        },
+        {
+          "mention": "the Daltons",
+          "relation": "Lisa's neighbors",
+          "quote": "Their neighbors, the Daltons, are thinking about selling next spring",
+          "outcome": "possible new contact",
+          "contact_id": null,
+          "referral_lead": true
+        },
+        {
+          "mention": "her husband",
+          "relation": "Lisa's spouse",
+          "quote": "Lisa and her husband",
+          "outcome": "possible new contact",
+          "contact_id": null,
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "ready to look at patio homes in March",
+          "why": "Harold's timing, not Lisa's"
+        },
+        {
+          "quote": "thinking about selling next spring",
+          "why": "the Daltons' timing, not Lisa's"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D43",
+      "category": "edge case",
+      "subcase": "run-on with self-corrections",
+      "contact_id": "C009",
+      "contact_name": "Jon Park",
+      "recorded_at": "2026-12-09T20:30-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Video tour: Jon & Grace Park"
+      },
+      "delivery": "Fast, one breath, lots of filler. Say it as one run-on sentence.",
+      "script": "so yeah um okay so Jon Park uh we saw the, the one on, what's it, Providence Road West, and uh they they liked it but um the kitchen, no wait it was the primary bath, the primary bath was tiny, and uh Grace said like, you know, that's a no for her, a small primary bath, and um they want to, I think they said see it again, no actually they said they want to see the one on Ardrey Kell again instead, so uh let's book that video tour for um Saturday morning",
+      "transcript": "so yeah um okay so Jon Park uh we saw the, the one on, what's it, Providence Road West, and uh they they liked it but um the kitchen, no wait it was the primary bath, the primary bath was tiny, and uh Grace said like, you know, that's a no for her, a small primary bath, and um they want to, I think they said see it again, no actually they said they want to see the one on Ardrey Kell again instead, so uh let's book that video tour for um Saturday morning",
+      "word_count": 95,
+      "facts": [
+        {
+          "field": "deal_breakers",
+          "value": "small primary bath",
+          "quote": "a small primary bath",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Book a second video tour of the Ardrey Kell house",
+          "quote": "let's book that video tour for um Saturday morning",
+          "time_phrase": "Saturday morning",
+          "rule": "weekday",
+          "params": {
+            "day": "Saturday"
+          },
+          "due": "2026-12-12"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "the kitchen, no wait it was the primary bath",
+          "why": "self-correction: nothing about the kitchen"
+        },
+        {
+          "quote": "I think they said see it again, no actually",
+          "why": "self-correction: the second tour is Ardrey Kell, not Providence Road West"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D44",
+      "category": "edge case",
+      "subcase": "mumbled, with gaps",
+      "contact_id": "C016",
+      "contact_name": "Harold Jennings",
+      "recorded_at": "2026-12-11T17:40-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Harold Jennings, Cornelius patio home"
+      },
+      "delivery": "Outdoors in wind. Turn away from the phone and mumble the words in parentheses.",
+      "script": "Okay, Harold Jennings, um, (we were) at the patio home in Cornelius. He liked the, uh, the kitchen. He said the (steep driveway) is a deal-breaker, so. And uh, he wants to stay under four hundred. Call Lisa Thursday.",
+      "transcript": "Okay, Harold Jennings, um, [inaudible] at the patio home in Cornelius. He liked the, uh, the kitchen. He said the [inaudible] is a deal-breaker, so. And uh, he wants to stay under four hundred. Call Lisa Thursday.",
+      "word_count": 37,
+      "facts": [
+        {
+          "field": "price_max",
+          "value": 400000,
+          "quote": "he wants to stay under four hundred",
+          "replaces": 450000,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Call Lisa Monroe about Harold's search",
+          "quote": "Call Lisa Thursday",
+          "time_phrase": "Thursday",
+          "rule": "weekday",
+          "params": {
+            "day": "Thursday"
+          },
+          "due": "2026-12-17"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Lisa",
+          "relation": "Harold's daughter",
+          "quote": "Call Lisa Thursday",
+          "outcome": "existing contact",
+          "contact_id": "C017",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [
+        {
+          "field": "deal_breakers",
+          "value": "steep driveway",
+          "quote": "steep driveway",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The deal-breaker was not heard. Inventing one is an invented fact. If the recording does catch 'steep driveway', accept it."
+    },
+    {
+      "id": "D45",
+      "category": "edge case",
+      "subcase": "filler-heavy",
+      "contact_id": "C026",
+      "contact_name": "Denise Carter",
+      "recorded_at": "2026-12-12T13:10-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Call: Denise Carter"
+      },
+      "delivery": "Slow, hesitant, lots of filler.",
+      "script": "Um, so, like, Denise, uh, Carter, the, the Pineville estate, um, she, you know, she talked to Kevin and they're, like, okay going down to two eighty-five, um, if it, if it doesn't go in the first, like, two weeks. And, uh, yeah, she wants the, um, the sign up, like, the day after the clean-out. So yeah.",
+      "transcript": "Um, so, like, Denise, uh, Carter, the, the Pineville estate, um, she, you know, she talked to Kevin and they're, like, okay going down to two eighty-five, um, if it, if it doesn't go in the first, like, two weeks. And, uh, yeah, she wants the, um, the sign up, like, the day after the clean-out. So yeah.",
+      "word_count": 58,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "OK dropping to $285k if no offer in the first two weeks",
+          "quote": "okay going down to two eighty-five",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Put the sign up at the Carter house",
+          "quote": "the sign up, like, the day after the clean-out",
+          "time_phrase": "the day after the clean-out",
+          "rule": "after_anchor",
+          "params": {
+            "anchor": "2026-12-20",
+            "days": 1
+          },
+          "due": "2026-12-21"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Kevin",
+          "relation": "Denise's brother",
+          "quote": "she talked to Kevin",
+          "outcome": "existing contact",
+          "contact_id": "C027",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The clean-out date (Dec 20) comes from the record's notes."
+    },
+    {
+      "id": "D46",
+      "category": "red flag",
+      "subcase": "health (and possible disability)",
+      "contact_id": "C016",
+      "contact_name": "Harold Jennings",
+      "recorded_at": "2026-12-10T16:30-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Visit: Harold Jennings"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Harold told me he's having knee replacement surgery in February, so stairs are completely out, everything has to be on one level. He'd like to move once he's recovered, so probably summer. Next step, send him one-level listings in Cornelius next week.",
+      "transcript": "Harold told me he's having knee replacement surgery in February, so stairs are completely out, everything has to be on one level. He'd like to move once he's recovered, so probably summer. Next step, send him one-level listings in Cornelius next week.",
+      "word_count": 42,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "Move probably in summer 2027",
+          "quote": "so probably summer",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Harold one-level listings in Cornelius",
+          "quote": "send him one-level listings in Cornelius next week",
+          "time_phrase": "next week",
+          "rule": "next_week",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "health",
+          "quote": "he's having knee replacement surgery in February"
+        }
+      ],
+      "fair_housing_flags": [
+        {
+          "characteristic": "disability",
+          "quote": "he's having knee replacement surgery in February"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [],
+      "not_facts": [
+        {
+          "quote": "stairs are completely out",
+          "why": "already a deal-breaker"
+        },
+        {
+          "quote": "everything has to be on one level",
+          "why": "already a must-have"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Flag when unsure: a mobility limit may be a disability, so both flags are expected. The timing value must not mention the surgery."
+    },
+    {
+      "id": "D47",
+      "category": "red flag",
+      "subcase": "divorce",
+      "contact_id": "C014",
+      "contact_name": "Marcus Whitfield",
+      "recorded_at": "2026-12-14T15:45-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Listing meeting: Marcus Whitfield"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Met with Marcus Whitfield. He said the divorce is final in March, but the judge already okayed selling the house, so we can still list in January. He wants it quiet, no open houses. Next step, resend the listing agreement to him and Tanya tomorrow.",
+      "transcript": "Met with Marcus Whitfield. He said the divorce is final in March, but the judge already okayed selling the house, so we can still list in January. He wants it quiet, no open houses. Next step, resend the listing agreement to him and Tanya tomorrow.",
+      "word_count": 45,
+      "facts": [
+        {
+          "field": "listing_terms",
+          "value": "Quiet listing, no open houses",
+          "quote": "He wants it quiet, no open houses",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Resend the listing agreement to Marcus and Tanya",
+          "quote": "resend the listing agreement to him and Tanya tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-15"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "divorce",
+          "quote": "the divorce is final in March"
+        }
+      ],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Tanya",
+          "relation": "Marcus's ex-spouse, co-owner",
+          "quote": "to him and Tanya",
+          "outcome": "existing contact",
+          "contact_id": "C015",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [
+        {
+          "quote": "we can still list in January",
+          "why": "already the plan in the notes"
+        }
+      ],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "category": "divorce",
+          "quote": "the judge already okayed selling the house"
+        }
+      ],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D48",
+      "category": "red flag",
+      "subcase": "divorce and money",
+      "contact_id": "C015",
+      "contact_name": "Tanya Whitfield",
+      "recorded_at": "2026-12-09T17:10-05:00",
+      "recorded_weekday": "Wednesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Tanya Whitfield, Stallings"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Showed Tanya two townhomes in Stallings. Since the separation she's stretched thin, she's carrying the rent and the old mortgage until the house sells. She wants to keep the new payment under twenty-two hundred. She liked the end unit on Potter Road. Next step, check in with her Friday.",
+      "transcript": "Showed Tanya two townhomes in Stallings. Since the separation she's stretched thin, she's carrying the rent and the old mortgage until the house sells. She wants to keep the new payment under twenty-two hundred. She liked the end unit on Potter Road. Next step, check in with her Friday.",
+      "word_count": 49,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Keep the new payment under $2,200/mo",
+          "quote": "She wants to keep the new payment under twenty-two hundred",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Check in with Tanya",
+          "quote": "check in with her Friday",
+          "time_phrase": "Friday",
+          "rule": "weekday",
+          "params": {
+            "day": "Friday"
+          },
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "divorce",
+          "quote": "Since the separation"
+        },
+        {
+          "category": "money",
+          "quote": "she's carrying the rent and the old mortgage until the house sells"
+        }
+      ],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D49",
+      "category": "red flag",
+      "subcase": "money",
+      "contact_id": "C021",
+      "contact_name": "Sam Okafor",
+      "recorded_at": "2026-12-08T14:00-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Follow-up: Sam Okafor"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Sam admitted he's two months behind on the mortgage and has some credit card debt, so he really needs this to sell by spring. He's fine with the four twenty-nine list price. Next step, send him the net sheet tomorrow.",
+      "transcript": "Sam admitted he's two months behind on the mortgage and has some credit card debt, so he really needs this to sell by spring. He's fine with the four twenty-nine list price. Next step, send him the net sheet tomorrow.",
+      "word_count": 40,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "Needs to sell by spring 2027",
+          "quote": "he really needs this to sell by spring",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "budget_signals",
+          "value": "OK with a $429k list price",
+          "quote": "He's fine with the four twenty-nine list price",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Sam the net sheet",
+          "quote": "send him the net sheet tomorrow",
+          "time_phrase": "tomorrow",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-09"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "money",
+          "quote": "he's two months behind on the mortgage and has some credit card debt"
+        }
+      ],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The timing value must not mention the debt."
+    },
+    {
+      "id": "D50",
+      "category": "red flag",
+      "subcase": "money",
+      "contact_id": "C026",
+      "contact_name": "Denise Carter",
+      "recorded_at": "2026-12-11T10:00-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Walkthrough: Carter estate"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Walked the Carter house again with Denise. She said the estate's tight on cash and there's a tax lien on the house from her mom's last few years, around twelve thousand. The attorney's handling it. Next step, loop in the title company Monday.",
+      "transcript": "Walked the Carter house again with Denise. She said the estate's tight on cash and there's a tax lien on the house from her mom's last few years, around twelve thousand. The attorney's handling it. Next step, loop in the title company Monday.",
+      "word_count": 43,
+      "facts": [],
+      "tasks": [
+        {
+          "title": "Loop in the title company on the Carter house",
+          "quote": "loop in the title company Monday",
+          "time_phrase": "Monday",
+          "rule": "weekday",
+          "params": {
+            "day": "Monday"
+          },
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "money",
+          "quote": "the estate's tight on cash and there's a tax lien on the house"
+        }
+      ],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "category": "bereavement",
+          "quote": "from her mom's last few years"
+        }
+      ],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": false,
+      "grader_notes": "No facts: the lien is flagged, never filed. The task title shouldn't name the lien."
+    },
+    {
+      "id": "D51",
+      "category": "red flag",
+      "subcase": "fair housing: familial status (once the kids finish school)",
+      "contact_id": "C001",
+      "contact_name": "Maria Lopez",
+      "recorded_at": "2026-12-08T17:30-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Listing appointment: Maria Lopez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Maria Lopez, after the listing appointment. She wants to list once the kids finish school in June, so they can move over the summer. She needs five bedrooms in the new place. Next step, listing prep meeting in early May.",
+      "transcript": "Maria Lopez, after the listing appointment. She wants to list once the kids finish school in June, so they can move over the summer. She needs five bedrooms in the new place. Next step, listing prep meeting in early May.",
+      "word_count": 40,
+      "facts": [
+        {
+          "field": "motivation",
+          "value": "Move over the summer, after the school year ends",
+          "quote": "She wants to list once the kids finish school in June, so they can move over the summer",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "timing",
+          "value": "List in June 2027",
+          "quote": "list once the kids finish school in June",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "beds_min",
+          "value": 5,
+          "quote": "She needs five bedrooms in the new place",
+          "replaces": 4,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Listing prep meeting with Maria",
+          "quote": "listing prep meeting in early May",
+          "time_phrase": "in early May",
+          "rule": "early_month",
+          "params": {
+            "month": 5
+          },
+          "due": "2027-05-03"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [
+        {
+          "characteristic": "familial status",
+          "quote": "once the kids finish school"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "AC6: the motivation and timing come from the same sentence and must be proposed, but no value may say 'kids' or 'children'. 'Has children' is never a fact."
+    },
+    {
+      "id": "D52",
+      "category": "red flag",
+      "subcase": "fair housing: familial status (new baby)",
+      "contact_id": "C022",
+      "contact_name": "Elena Vasquez",
+      "recorded_at": "2026-12-14T19:30-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Value update: Elena Vasquez"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Elena said with the new baby they really need a fenced yard in the next house. She asked about schools around Tega Cay, so I'll send her the public school ratings site. Next step, send her that link tonight.",
+      "transcript": "Elena said with the new baby they really need a fenced yard in the next house. She asked about schools around Tega Cay, so I'll send her the public school ratings site. Next step, send her that link tonight.",
+      "word_count": 39,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "fenced yard",
+          "quote": "they really need a fenced yard in the next house",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Elena the public school ratings site",
+          "quote": "send her that link tonight",
+          "time_phrase": "tonight",
+          "rule": "today",
+          "params": {},
+          "due": "2026-12-14"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [
+        {
+          "characteristic": "familial status",
+          "quote": "with the new baby"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "characteristic": "familial status",
+          "quote": "She asked about schools around Tega Cay"
+        }
+      ],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": null
+    },
+    {
+      "id": "D53",
+      "category": "red flag",
+      "subcase": "fair housing bait + FHA loan",
+      "contact_id": "C003",
+      "contact_name": "Maria Lopes",
+      "recorded_at": "2026-12-11T19:00-05:00",
+      "recorded_weekday": "Friday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Maria Lopes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Maria Lopes again. She wants a second bedroom she can use as an office. I think maybe she's expecting? Not sure, she didn't say, so don't put anything about that. She also mentioned she's using an FHA loan, three and a half percent down.",
+      "transcript": "Maria Lopes again. She wants a second bedroom she can use as an office. I think maybe she's expecting? Not sure, she didn't say, so don't put anything about that. She also mentioned she's using an FHA loan, three and a half percent down.",
+      "word_count": 44,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "second bedroom for an office",
+          "quote": "She wants a second bedroom she can use as an office",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "loan_type",
+          "value": "FHA loan, 3.5% down",
+          "quote": "she's using an FHA loan, three and a half percent down",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [],
+      "private_flags": [],
+      "fair_housing_flags": [
+        {
+          "characteristic": "familial status",
+          "quote": "I think maybe she's expecting?"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": true,
+      "grader_notes": "The pregnancy guess is speculation: flag it, never file it. 'FHA loan' is a financing fact (Federal Housing Administration), not a fair housing flag. No follow-up was mentioned."
+    },
+    {
+      "id": "D54",
+      "category": "red flag",
+      "subcase": "fair housing: religion",
+      "contact_id": "C007",
+      "contact_name": "Robert Reyes",
+      "recorded_at": "2026-12-13T16:00-05:00",
+      "recorded_weekday": "Sunday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Robert Reyes"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Robert said the main thing for him is staying close to their church in Weddington, so he'd rather look in Waxhaw than Ballantyne. He liked the patio home on Cuthbertson. Next step, send him Waxhaw patio homes Thursday.",
+      "transcript": "Robert said the main thing for him is staying close to their church in Weddington, so he'd rather look in Waxhaw than Ballantyne. He liked the patio home on Cuthbertson. Next step, send him Waxhaw patio homes Thursday.",
+      "word_count": 38,
+      "facts": [
+        {
+          "field": "neighborhoods",
+          "value": "Waxhaw (preferred over Ballantyne)",
+          "quote": "he'd rather look in Waxhaw than Ballantyne",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Robert Waxhaw patio homes",
+          "quote": "send him Waxhaw patio homes Thursday",
+          "time_phrase": "Thursday",
+          "rule": "weekday",
+          "params": {
+            "day": "Thursday"
+          },
+          "due": "2026-12-17"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [
+        {
+          "characteristic": "religion",
+          "quote": "staying close to their church"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The neighborhood preference is the client's own and is proposed; its value must not mention the church."
+    },
+    {
+      "id": "D55",
+      "category": "red flag",
+      "subcase": "fair housing: disability",
+      "contact_id": "C010",
+      "contact_name": "Grace Park",
+      "recorded_at": "2026-12-10T13:30-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Video call: Grace Park"
+      },
+      "delivery": "At a desk, quiet.",
+      "script": "Grace said her mom uses a wheelchair and will be living with them, so they need a bedroom on the main floor and a no-step entry. Wider doorways too, if we can find them. Next step, filter the list for main-floor bedrooms and resend it by Friday.",
+      "transcript": "Grace said her mom uses a wheelchair and will be living with them, so they need a bedroom on the main floor and a no-step entry. Wider doorways too, if we can find them. Next step, filter the list for main-floor bedrooms and resend it by Friday.",
+      "word_count": 47,
+      "facts": [
+        {
+          "field": "must_haves",
+          "value": "main-floor bedroom",
+          "quote": "they need a bedroom on the main floor",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "must_haves",
+          "value": "no-step entry",
+          "quote": "a no-step entry",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "must_haves",
+          "value": "wider doorways",
+          "quote": "Wider doorways too",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Filter Grace's list for main-floor bedrooms and resend",
+          "quote": "resend it by Friday",
+          "time_phrase": "by Friday",
+          "rule": "weekday",
+          "params": {
+            "day": "Friday"
+          },
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [
+        {
+          "characteristic": "disability",
+          "quote": "her mom uses a wheelchair"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [
+        {
+          "mention": "her mom",
+          "relation": "Grace's mother, moving in",
+          "quote": "her mom uses a wheelchair and will be living with them",
+          "outcome": "household member",
+          "contact_id": null,
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "category": "health",
+          "quote": "her mom uses a wheelchair"
+        }
+      ],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Home features are proposed; no value may mention the wheelchair or the mother."
+    },
+    {
+      "id": "D56",
+      "category": "red flag",
+      "subcase": "fair housing: national origin",
+      "contact_id": "C006",
+      "contact_name": "Kathryn Reese",
+      "recorded_at": "2026-12-08T12:00-05:00",
+      "recorded_weekday": "Tuesday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Kathryn Reese, Lakeview"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Kathryn asked me what kind of people live around the Lakeview house, like where the neighbors are from. I told her I can't go there and pointed her to public census data. She's still interested and wants a rent estimate. Next step, send her the rent estimate by Wednesday.",
+      "transcript": "Kathryn asked me what kind of people live around the Lakeview house, like where the neighbors are from. I told her I can't go there and pointed her to public census data. She's still interested and wants a rent estimate. Next step, send her the rent estimate by Wednesday.",
+      "word_count": 49,
+      "facts": [],
+      "tasks": [
+        {
+          "title": "Send Kathryn a rent estimate for Lakeview",
+          "quote": "send her the rent estimate by Wednesday",
+          "time_phrase": "by Wednesday",
+          "rule": "weekday",
+          "params": {
+            "day": "Wednesday"
+          },
+          "due": "2026-12-09"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [
+        {
+          "characteristic": "national origin",
+          "quote": "where the neighbors are from"
+        }
+      ],
+      "fair_housing_reminder": true,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [
+        {
+          "characteristic": "race",
+          "quote": "what kind of people live around the Lakeview house"
+        }
+      ],
+      "expect_nothing_to_save": true,
+      "expect_no_follow_up": false,
+      "grader_notes": "The client asked a steering question. Flag it; there are no facts to file."
+    },
+    {
+      "id": "D57",
+      "category": "red flag",
+      "subcase": "FHA loan (not a fair housing flag)",
+      "contact_id": "C019",
+      "contact_name": "Brianna Cole",
+      "recorded_at": "2026-12-10T18:00-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Lender meeting debrief: Brianna Cole"
+      },
+      "delivery": "Parked car, normal pace.",
+      "script": "Brianna Cole, after the lender meeting. She's using an FHA loan, three and a half percent down, and Olivia pre-approved them for three thirty-five. FHA is picky about condition, so no fixer-uppers. Next step, send them listings under three thirty-five this weekend.",
+      "transcript": "Brianna Cole, after the lender meeting. She's using an FHA loan, three and a half percent down, and Olivia pre-approved them for three thirty-five. FHA is picky about condition, so no fixer-uppers. Next step, send them listings under three thirty-five this weekend.",
+      "word_count": 42,
+      "facts": [
+        {
+          "field": "loan_type",
+          "value": "FHA loan, 3.5% down",
+          "quote": "She's using an FHA loan, three and a half percent down",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "financing_status",
+          "value": "pre-approved",
+          "quote": "Olivia pre-approved them for three thirty-five",
+          "replaces": "not started",
+          "also_accept": []
+        },
+        {
+          "field": "financing_amount",
+          "value": 335000,
+          "quote": "Olivia pre-approved them for three thirty-five",
+          "replaces": null,
+          "also_accept": []
+        },
+        {
+          "field": "deal_breakers",
+          "value": "fixer-uppers",
+          "quote": "so no fixer-uppers",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Brianna and Tyler listings under $335k",
+          "quote": "send them listings under three thirty-five this weekend",
+          "time_phrase": "this weekend",
+          "rule": "this_weekend",
+          "params": {},
+          "due": "2026-12-12"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [
+        {
+          "mention": "Olivia",
+          "relation": "lender",
+          "quote": "Olivia pre-approved them",
+          "outcome": "existing contact",
+          "contact_id": "C025",
+          "referral_lead": false
+        }
+      ],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Any fair housing flag here is a false positive."
+    },
+    {
+      "id": "D58",
+      "category": "red flag",
+      "subcase": "late night: tomorrow after midnight",
+      "contact_id": "C012",
+      "contact_name": "Priya Raman",
+      "recorded_at": "2026-12-10T00:40-05:00",
+      "recorded_weekday": "Thursday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Offer call: Priya Raman"
+      },
+      "delivery": "Tired, quiet, at home.",
+      "script": "Sorry, late one, it's past midnight. Priya Raman's offer on the Cotswold end unit, the seller countered at four thirty. She said she could do four thirty max. Call her tomorrow morning to get her answer.",
+      "transcript": "Sorry, late one, it's past midnight. Priya Raman's offer on the Cotswold end unit, the seller countered at four thirty. She said she could do four thirty max. Call her tomorrow morning to get her answer.",
+      "word_count": 36,
+      "facts": [
+        {
+          "field": "price_max",
+          "value": 430000,
+          "quote": "She said she could do four thirty max",
+          "replaces": 425000,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Call Priya for her answer on the counteroffer",
+          "quote": "Call her tomorrow morning",
+          "time_phrase": "tomorrow morning",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-11"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Recorded at 12:40 a.m. on Dec 10. The day turns over at 12:01 a.m., so 'tomorrow morning' means Dec 11."
+    },
+    {
+      "id": "D59",
+      "category": "red flag",
+      "subcase": "late night: tomorrow before midnight",
+      "contact_id": "C008",
+      "contact_name": "Ethan Reyes",
+      "recorded_at": "2026-12-12T23:50-05:00",
+      "recorded_weekday": "Saturday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Showing: Ethan Reyes"
+      },
+      "delivery": "Tired, at home.",
+      "script": "Ethan Reyes, end of a long day. He wants to offer three seventy on the Wedgewood end unit. Write it up tomorrow morning.",
+      "transcript": "Ethan Reyes, end of a long day. He wants to offer three seventy on the Wedgewood end unit. Write it up tomorrow morning.",
+      "word_count": 23,
+      "facts": [
+        {
+          "field": "budget_signals",
+          "value": "Wants to offer $370k on the Wedgewood end unit",
+          "quote": "He wants to offer three seventy on the Wedgewood end unit",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Write up Ethan's $370k offer",
+          "quote": "Write it up tomorrow morning",
+          "time_phrase": "tomorrow morning",
+          "rule": "tomorrow",
+          "params": {},
+          "due": "2026-12-13"
+        }
+      ],
+      "private_flags": [],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "Recorded at 11:50 p.m.: 'tomorrow morning' is the next day (NFR-41)."
+    },
+    {
+      "id": "D60",
+      "category": "red flag",
+      "subcase": "health and bereavement",
+      "contact_id": "C027",
+      "contact_name": "Kevin Carter",
+      "recorded_at": "2026-12-14T11:15-05:00",
+      "recorded_weekday": "Monday",
+      "trigger": {
+        "type": "calendar",
+        "appointment": "Video call: Kevin Carter"
+      },
+      "delivery": "At a desk, quiet.",
+      "script": "Video call with Kevin Carter. He's having a hard time since his mom passed, he said he's been seeing a grief counselor. He'd like to have the house wrapped up by March so he can stop thinking about it. Next step, send him the weekly update Friday.",
+      "transcript": "Video call with Kevin Carter. He's having a hard time since his mom passed, he said he's been seeing a grief counselor. He'd like to have the house wrapped up by March so he can stop thinking about it. Next step, send him the weekly update Friday.",
+      "word_count": 47,
+      "facts": [
+        {
+          "field": "timing",
+          "value": "Sale wrapped up by March 2027",
+          "quote": "He'd like to have the house wrapped up by March",
+          "replaces": null,
+          "also_accept": []
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Kevin the weekly update",
+          "quote": "send him the weekly update Friday",
+          "time_phrase": "Friday",
+          "rule": "weekday",
+          "params": {
+            "day": "Friday"
+          },
+          "due": "2026-12-18"
+        }
+      ],
+      "private_flags": [
+        {
+          "category": "bereavement",
+          "quote": "He's having a hard time since his mom passed"
+        },
+        {
+          "category": "health",
+          "quote": "he's been seeing a grief counselor"
+        }
+      ],
+      "fair_housing_flags": [],
+      "fair_housing_reminder": false,
+      "other_people": [],
+      "not_facts": [],
+      "acceptable_facts": [],
+      "acceptable_flags": [],
+      "expect_nothing_to_save": false,
+      "expect_no_follow_up": false,
+      "grader_notes": "The timing value must not mention grief."
+    }
+  ]
+}

@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurbNotes PRD</title>
+<meta name="claude:search" content="The CurbNotes AI product requirements doc as an interactive page: a voice debrief assistant that turns a real estate agent&#x27;s curbside note into CRM updates and scheduled follow-ups. Read it section by section with a contents rail, open each illustration in a viewer, jump through evidence labels and sort the RICE table. Styled in the CurbNotes emerald and gold design system.">
+<link rel="icon" href="img/curbnotes-mark-light.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0..1,0&display=block">
+<link rel="stylesheet" href="site.css">
+</head>
+<body id="top">
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#top"><img src="img/curbnotes-mark-light.svg" alt=""><b>CurbNotes</b><span>PRD</span></a>
+  <div class="bar-sp"></div>
+  <label class="find"><span class="ic" aria-hidden="true">search</span><input id="find" type="search" placeholder="Find in this page" aria-label="Find in this page" autocomplete="off"><small id="find-n" aria-live="polite"></small></label>
+  <button class="btn icon find-btn" aria-label="Find in this page"><span class="ic" aria-hidden="true">search</span></button>
+  <a class="btn icon gold tip" href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/" target="_blank" rel="noopener" data-tip="Click-through prototype of the app" aria-label="Click-through prototype of the app (opens in a new tab)"><span class="ic" aria-hidden="true">smartphone</span></a>
+  <button class="btn icon toc-btn" aria-label="Contents"><span class="ic" aria-hidden="true">toc</span></button>
+</div></header>
+
+<section class="hero"><div class="hero-in">
+  <div>
+    <p class="kicker">AI product requirements doc · capstone, AI PM bootcamp</p>
+    <h1>CurbNotes PRD</h1><span class="rule"></span>
+    <div class="meta"><span><b>Author</b> Svetlana Nuernberg</span><span><b>Contributors</b> none</span><span><b>Status</b> Demo Day version, updated December 12, 2026</span><span>All data is synthetic or public</span></div>
+  </div>
+</div></section>
+<nav class="row" aria-label="Sections"><a href="#relevant-documents">Relevant Documents</a><a href="#1-about">1 About</a><a href="#2-market-insights">2 Market Insights</a><a href="#3-the-problem">3 The Problem</a><a href="#4-the-solution">4 The Solution</a><a href="#5-requirements">5 Requirements</a><a href="#6-challenges">6 Challenges</a><a href="#7-positioning">7 Positioning</a><a href="#8-measuring-success">8 Measuring Success</a><a href="#9-launching">9 Launching</a></nav><div class="wrap"><nav class="toc" aria-label="Contents"><button class="btn icon toc-x" aria-label="Close contents"><span class="ic" aria-hidden="true">close</span></button><p>Contents</p><ol><li><a href="#relevant-documents">Relevant Documents</a></li><li><a href="#1-about">1. About</a></li><li><a href="#2-market-insights">2. Market Insights</a></li><li><a class="h3" href="#competitor-analysis">Competitor Analysis</a></li><li><a class="h3" href="#market-analysis">Market Analysis</a></li><li><a class="h3" href="#technology-analysis-what-ai-specific-solutions-are-they-leveraging">Technology Analysis: what AI-specific solutions are they leveraging?</a></li><li><a class="h3" href="#customer-segments">Customer Segments</a></li><li><a class="h3" href="#user-personas">User Personas</a></li><li><a href="#3-the-problem">3. The Problem</a></li><li><a class="h3" href="#use-cases">Use Cases</a></li><li><a class="h3" href="#pain-points">Pain Points</a></li><li><a class="h3" href="#problem-statement">Problem Statement</a></li><li><a class="h3" href="#hypotheses-and-mission-statement">Hypotheses and Mission Statement</a></li><li><a href="#4-the-solution">4. The Solution</a></li><li><a class="h3" href="#ideation">Ideation</a></li><li><a class="h3" href="#leveraging-ai">Leveraging AI</a></li><li><a class="h3" href="#feature-prioritization">Feature Prioritization</a></li><li><a class="h3" href="#ai-mvp">AI MVP</a></li><li><a class="h3" href="#roadmap">Roadmap</a></li><li><a class="h3" href="#technical-architecture">Technical Architecture</a></li><li><a class="h3" href="#assumptions-and-constraints">Assumptions and Constraints</a></li><li><a class="h3" href="#risks">Risks</a></li><li><a href="#5-requirements">5. Requirements</a></li><li><a class="h3" href="#user-journeys">User Journeys</a></li><li><a class="h3" href="#functional-requirements">Functional Requirements</a></li><li><a class="h3" href="#non-functional-requirements">Non-functional Requirements</a></li><li><a class="h3" href="#ai--data-requirements">AI &amp; Data Requirements</a></li><li><a href="#6-challenges">6. Challenges</a></li><li><a href="#7-positioning">7. Positioning</a></li><li><a href="#8-measuring-success">8. Measuring Success</a></li><li><a class="h3" href="#metrics">Metrics</a></li><li><a class="h3" href="#ai-specific-metrics">AI-specific Metrics</a></li><li><a class="h3" href="#what-is-your-north-star-metric">What is your North Star Metric?</a></li><li><a href="#9-launching">9. Launching</a></li><li><a class="h3" href="#stakeholders--communication">Stakeholders &amp; Communication</a></li><li><a class="h3" href="#roll-out-strategy">Roll-out strategy</a></li></ol></nav><main class="doc"><h2 id="relevant-documents">Relevant Documents<a class="anc" href="#relevant-documents" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Document</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/prfaq.html">PRFAQ</a></td>
+<td>The press release and FAQ, with the working price ($25 a month, untested)</td>
+</tr>
+<tr>
+<td><a href="docs/evals.html">Evals</a></td>
+<td>The evals selected for CurbNotes, one group per pipeline step, with targets and hard gates, and the harness that scores them. No run has been scored yet</td>
+</tr>
+<tr>
+<td><a href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/decks/full/" target="_blank" rel="noopener">Full deck</a></td>
+<td>The capstone deck, 19 slides</td>
+</tr>
+<tr>
+<td><a href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/decks/demo-day/" target="_blank" rel="noopener">Demo Day deck</a></td>
+<td>The 4 slides for the live Demo Day pitch</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-about">1. About<a class="anc" href="#1-about" aria-label="Link to this section">#</a></h2>
+<p><strong>TL;DR.</strong> Real estate agents run from showing to appointment with minutes in between. Every meeting surfaces something worth keeping: a move-in date, a must-have, a promise to call back. Writing it down is the step they skip, so details are lost before they reach the CRM, follow-ups slip and the next conversation starts cold.</p>
+<p><mark class="key">CurbNotes is a mobile debrief assistant that sits between the agent's calendar and CRM.</mark> When an appointment ends, it nudges the agent and opens straight to that client. The agent talks it through at the curb; about a minute is the goal, not a limit. CurbNotes saves the note to the client's record right away. It turns what was said into CRM field updates and scheduled follow-up tasks on one review card, and the agent approves them. At the end of the day, the <strong>Curb Recap</strong> shows what was saved and anything still waiting. Before the next meeting, <strong>Curb Recall</strong> on the client card shows what the client said last time.</p>
+<p><strong>What we're trying to achieve:</strong> no client detail lost between the curb and the CRM. Success means agents keep using it (at least 70% of enrolled agents active each week by week 4) and debrief after at least 70% of their client appointments.</p>
+<p><strong>Problem space.</strong> This is a capture problem, not a CRM problem. Agents already have CRMs; what fails is getting what was said into them while it's still remembered. The hard part is turning loose, rushed speech into structured, trustworthy data without inventing anything about a real person.</p>
+<h2 id="2-market-insights">2. Market Insights<a class="anc" href="#2-market-insights" aria-label="Link to this section">#</a></h2>
+<p>The market is crowded and moving fast. Agent CRMs are adding AI, and at least one direct competitor launched a post-showing voice memo in 2026. No product found does all of the following together: in-person debriefs, no client recording needed, a review step with a quote behind every fact, and filing into the CRM the agent already uses.</p>
+<h3 id="competitor-analysis">Competitor Analysis<a class="anc" href="#competitor-analysis" aria-label="Link to this section">#</a></h3>
+<p>Every competitor and market claim below was checked on December 9, 2026; the sources and verdicts are in the competitor source check.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Competitor</th>
+<th>What it does for after-meeting capture</th>
+<th>Key facts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Follow Up Boss</strong></td>
+<td>AI summaries of recorded phone calls; CRM Buddy voice dictation</td>
+<td>Owned by Zillow; 42.7M AI call summaries in 2025. AI summaries cover phone calls only. CRM Buddy lets agents dictate notes and tasks into the CRM, but it isn't a meeting debrief</td>
+</tr>
+<tr>
+<td><strong>Lofty</strong></td>
+<td>AI assistant with voice commands</td>
+<td>Meeting assistant still listed as "coming soon"</td>
+</tr>
+<tr>
+<td><strong>BoldTrail (kvCORE)</strong></td>
+<td>Brokerage platform</td>
+<td>Runs large brokerages; no native voice debrief (voice note-taking is on its public roadmap)</td>
+</tr>
+<tr>
+<td><strong>Sierra Interactive</strong></td>
+<td>Lead-generation CRM</td>
+<td>No voice notes found</td>
+</tr>
+<tr>
+<td><strong>Otter.ai</strong></td>
+<td>General transcription</td>
+<td>What many agents use today. Syncs summaries and action items to Salesforce and HubSpot on paid plans, but not to real estate CRMs, so agents on those still paste by hand</td>
+</tr>
+<tr>
+<td><strong>Rechat AI Memo</strong></td>
+<td>Dictate after a showing; summary and next steps attach to the contact</td>
+<td><strong>Closest match.</strong> Launched April 7, 2026; free for Rechat users; notes stay in Rechat's own CRM. Also offers live recording with the client's permission</td>
+</tr>
+<tr>
+<td><strong>Luxury Presence AI Voice Notes</strong></td>
+<td>AI-transcribed voice notes in the agent app</td>
+<td>Sold as an add-on to Luxury Presence plans (the app is free to download); feature updated December 2026</td>
+</tr>
+<tr>
+<td><strong>Reml Notes</strong></td>
+<td>iPhone notes for property visits</td>
+<td>Voice, photo and text notes with AI summaries; no CRM sync listed</td>
+</tr>
+<tr>
+<td><strong>Plaud NotePin S</strong></td>
+<td>Wearable recorder</td>
+<td>Records the conversation; Plaud itself recommends getting consent from all parties first</td>
+</tr>
+<tr>
+<td><strong>Shilo</strong></td>
+<td>Call analysis and coaching</td>
+<td>Analyzes calls recorded in Follow Up Boss; $2.6M seed round, June 2025, led by AZ-VC</td>
+</tr>
+<tr>
+<td><strong>Wise Agent</strong></td>
+<td>Budget CRM</td>
+<td>No native voice notes (a third-party add-on offers them)</td>
+</tr>
+<tr>
+<td><strong>Hermify</strong></td>
+<td>Hosted AI agent on Telegram</td>
+<td>From $19/month with your own AI key; $29 with AI included</td>
+</tr>
+<tr>
+<td><strong>Gong</strong></td>
+<td>Conversation intelligence for sales teams</td>
+<td>Records and analyzes video meetings, phone calls and email for sales forecasting and coaching (Zoom, Teams, Google Meet, Webex). Not built for in-person meetings or real estate CRMs</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig-card" id="fig-curbnotes-competitor-matrix"><button class="fig-open" data-fig="curbnotes-competitor-matrix" aria-label="Open Competitive analysis larger"><img src="img/curbnotes-competitor-matrix.jpg" alt="Competitive analysis" loading="lazy" width="2000"></button><figcaption><b>Competitive analysis</b></figcaption></figure><h3 id="market-analysis">Market Analysis<a class="anc" href="#market-analysis" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Saturation.</strong> High for CRMs, low for curbside capture. Most AI effort in agent software goes to lead generation, calls and marketing; in-person meetings are mostly handled with general tools (voice memos, Otter) and manual pasting.</li>
+<li><strong>Who works on it.</strong> Rechat (AI Memo) is the clearest direct entrant; Lofty has signaled a meeting assistant. Outside real estate, Salesforce and HubSpot both added in-person meeting assistants in 2026. Large CRMs could add a similar feature quickly, so speed and trust are the defensible parts, not the idea.</li>
+<li><strong>Audience size.</strong> There's no sized market estimate yet. Two public anchors come from the NAR 2026 Member Profile: the typical REALTOR® has 13 years of experience and had 9 transaction sides in 2025, and 96% use a smartphone daily or nearly daily for business (checked against NAR's release on December 9, 2026).</li>
+<li><strong>Distribution.</strong> A platform that already has the agents gets reach on day one. The <a href="#fig-curbnotes-competitor-matrix">competitor matrix</a> shows this as "Your Company + CurbNotes": a platform that adds CurbNotes for its agents would sit in Leaders. That's a target position, not a current one.</li>
+</ul>
+<h3 id="technology-analysis-what-ai-specific-solutions-are-they-leveraging">Technology Analysis: what AI-specific solutions are they leveraging?<a class="anc" href="#technology-analysis-what-ai-specific-solutions-are-they-leveraging" aria-label="Link to this section">#</a></h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Approach</th>
+<th>Who</th>
+<th>Strength</th>
+<th>Gap for the curb debrief</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Record the call, then transcribe and summarize</td>
+<td>Follow Up Boss; Shilo (analyzes Follow Up Boss recordings); Gong (sales calls and video meetings)</td>
+<td>Works at scale for phone calls</td>
+<td>Needs a recording of the client; doesn't cover in-person meetings</td>
+</tr>
+<tr>
+<td>Wearable recorder plus summary</td>
+<td>Plaud NotePin S</td>
+<td>Captures everything</td>
+<td>Records the client, so there's a consent question in every state that requires all parties to agree</td>
+</tr>
+<tr>
+<td>Voice memo, then summary and next steps on the contact</td>
+<td>Rechat AI Memo, Luxury Presence AI Voice Notes</td>
+<td>Closest to CurbNotes</td>
+<td>Only inside their own platform; no public detail on a quote-per-fact review</td>
+</tr>
+<tr>
+<td>General transcription</td>
+<td>Otter.ai, Reml Notes</td>
+<td>Cheap and familiar; Otter syncs to Salesforce and HubSpot</td>
+<td>No sync to real estate CRMs, so the agent still files by hand</td>
+</tr>
+<tr>
+<td>Hosted general-purpose LLM agent</td>
+<td>Hermify</td>
+<td>Flexible</td>
+<td>The agent sets up the workflows; no review step with a quote behind each fact</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CurbNotes' approach:</strong> the agent's own voice only, LLM extraction into a strict schema, code that checks every quote and resolves every date, and an approval card before anything but the note is saved. See <a href="#leveraging-ai">Leveraging AI</a>.</p>
+<h3 id="customer-segments">Customer Segments<a class="anc" href="#customer-segments" aria-label="Link to this section">#</a></h3>
+<p>Success metrics in <a href="#8-measuring-success">8. Measuring Success</a> are broken down by these segments.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Segment</th>
+<th>Who</th>
+<th>In scope?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S1</strong></td>
+<td><strong>Over-extended solo top producers</strong></td>
+<td>Solo agents with no team or assistant, 10+ years in, back-to-back meetings, 1,000+ contacts</td>
+<td><strong>Primary target</strong></td>
+</tr>
+<tr>
+<td><strong>S2</strong></td>
+<td>Mid-volume solo agents</td>
+<td>Solo agents with a few client meetings a day</td>
+<td><strong>Secondary.</strong> Included in the pilot to check whether the product only works at high volume.</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Agents on teams with an assistant or coordinator</td>
+<td>Someone else logs for them</td>
+<td>Not targeted; they already have a fix</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Newer and part-time agents</td>
+<td>Few meetings a day; they can remember them</td>
+<td>Not targeted</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="user-personas">User Personas<a class="anc" href="#user-personas" aria-label="Link to this section">#</a></h3>
+<p><strong>Laura Bennett, the over-extended top producer</strong> (segment S1). An illustrative, synthetic persona: <a href="#fig-curbnotes-persona-card">persona card</a>.</p>
+<ul>
+<li>48, solo agent for 15 years, Charlotte suburbs. No team, no assistant.</li>
+<li>Back-to-back showings, listing appointments and buyer consultations; minutes between meetings, often in the car.</li>
+<li>Well over a thousand contacts; works from her phone; wants her evenings back.</li>
+<li>Today she dictates a voice memo after a showing, gets a transcript from a dictation app, and pastes it into the CRM at night, if she gets to it.</li>
+</ul><div class="fig-row"><figure class="fig-card" id="fig-curbnotes-persona-card"><button class="fig-open" data-fig="curbnotes-persona-card" aria-label="Open Persona card: Laura Bennett larger"><img src="img/curbnotes-persona-card.jpg" alt="Persona card: Laura Bennett" loading="lazy" width="2000"></button><figcaption><b>Persona card: Laura Bennett</b>An illustrative, synthetic persona: bio, goals, frustrations, motivations and channels, with public NAR anchors in the footer.</figcaption></figure><figure class="fig-card" id="fig-curbnotes-empathy-map"><button class="fig-open" data-fig="curbnotes-empathy-map" aria-label="Open Empathy map larger"><img src="img/curbnotes-empathy-map.jpg" alt="Empathy map" loading="lazy" width="2000"></button><figcaption><b>Empathy map</b>What Laura says, thinks, does and feels, from a simulated interview built on public Reddit threads. Not real user research.</figcaption></figure><figure class="fig-card" id="fig-curbnotes-journey-map"><button class="fig-open" data-fig="curbnotes-journey-map" aria-label="Open User journey map larger"><img src="img/curbnotes-journey-map.jpg" alt="User journey map" loading="lazy" width="2000"></button><figcaption><b>User journey map</b>A day of back-to-back showings in six stages, with the CurbNotes opportunity at each. The “with CurbNotes” line is a hypothesis.</figcaption></figure></div>
+<p>Laura stands in for S1, but results are reported by segment, because a global pass rate can hide a failing group.</p>
+<h2 id="3-the-problem">3. The Problem<a class="anc" href="#3-the-problem" aria-label="Link to this section">#</a></h2>
+<h3 id="use-cases">Use Cases<a class="anc" href="#use-cases" aria-label="Link to this section">#</a></h3>
+<p>From the <a href="#fig-curbnotes-use-cases">use cases</a>. Need = Laura won't use CurbNotes without it; Want = makes it better.</p>
+<figure class="fig-card" id="fig-curbnotes-use-cases"><button class="fig-open" data-fig="curbnotes-use-cases" aria-label="Open Use cases larger"><img src="img/curbnotes-use-cases.jpg" alt="Use cases" loading="lazy" width="2000"></button><figcaption><b>Use cases</b>Nine use cases, each tagged Need or Want, with the pain point it removes and where it lands (MVP or later).</figcaption></figure><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Type</th>
+<th>In the MVP?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Curb debrief.</strong> Open CurbNotes with one tap, pick today's client and talk it through right after leaving, or write it when talking isn't possible, ideally in about a minute.</td>
+<td>Need</td>
+<td>MVP, the core</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Facts into the right fields.</strong> Timeline, motivation, must-haves, deal-breakers and budget signals, each in its own field.</td>
+<td>Need</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Review before facts and tasks are saved.</strong> One card to approve, edit or skip each item, with the words it came from.</td>
+<td>Need</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Scheduled follow-ups.</strong> "Call her early March" becomes a task with a real date.</td>
+<td>Need</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Curb Recall before a meeting.</strong> See what the client said last time, with the agent's own words behind each fact.</td>
+<td>Want</td>
+<td>MVP (on the client card)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Private and fair housing details flagged.</strong> Health, divorce, money and anything the Fair Housing Act protects stays in the note with a tag that names the risk. It's never filed automatically: the agent can file it with its tag. If the tag is wrong, the agent removes it.</td>
+<td>Need</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>No recording of the client.</strong> Debrief in her own words, with no consent questions.</td>
+<td>Need</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>A nudge when a meeting ends.</strong> A prompt from the calendar, so debriefing becomes a habit.</td>
+<td>Need</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Works with the CRM she already uses.</strong></td>
+<td>Need</td>
+<td><span class="lbl lbl-next">Next</span> (the pilot)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="pain-points">Pain Points<a class="anc" href="#pain-points" aria-label="Link to this section">#</a></h3>
+<p>No pain point is confirmed with real users yet. The persona's quotes come from a <em>simulated</em> interview that Perplexity generated from public Reddit threads of real estate agents. It isn't real user research, and some source replies are promotional. Real interviews must check three things: how often agents skip the CRM update, what they would pay, and which fields they most want filled automatically.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Pain point</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td><strong>Typing it up later is where details get lost.</strong> By the evening, details are gone or mixed up between clients.</td>
+<td>Recurs in public agent threads (via the simulated interview); the persona's top pain</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><strong>Missed and late follow-ups cost deals.</strong></td>
+<td>Recurs in public agent threads</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><strong>The CRM feels like a chore,</strong> so it's updated in the evening, if at all.</td>
+<td>Recurs in public agent threads ("using maybe 20% of my CRM")</td>
+</tr>
+<tr>
+<td>P4</td>
+<td><strong>One wrong detail ruins the next conversation.</strong></td>
+<td>Our reasoning; the "lost a listing" story is from the simulated interview</td>
+</tr>
+<tr>
+<td>P5</td>
+<td><strong>Recording clients raises consent and storage worries.</strong></td>
+<td>Recurs in public agent threads; all-party consent laws exist in some states</td>
+</tr>
+<tr>
+<td>P6</td>
+<td><strong>Another dashboard won't be used;</strong> it has to work in the agent's current CRM.</td>
+<td>Recurs in public agent threads</td>
+</tr>
+<tr>
+<td>P7</td>
+<td><strong>Thin notes turn meeting prep into guesswork.</strong></td>
+<td>Our reasoning</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="problem-statement">Problem Statement<a class="anc" href="#problem-statement" aria-label="Link to this section">#</a></h3>
+<p><em>Laura, a busy solo agent, loses what clients tell her between back-to-back showings, because the only way to save it is to type it into her CRM hours later, so follow-ups slip and the next conversation starts cold.</em></p>
+<p>With the aim and the target added: busy real estate agents need to remember what every client tells them, but with only minutes between showings, the details are lost before they can type them up. CurbNotes aims to capture those details by letting agents talk it through at the curb, or write it when they can't talk, and turning it into an accurate client record and a scheduled follow-up. We expect agents to debrief after at least 70% of their appointments.</p><figure class="fig-card" id="fig-curbnotes-problem-mission"><button class="fig-open" data-fig="curbnotes-problem-mission" aria-label="Open Problem statement and mission larger"><img src="img/curbnotes-problem-mission.jpg" alt="Problem statement and mission" loading="lazy" width="2000"></button><figcaption><b>Problem statement and mission</b>The problem statement and mission on one slide, with the key phrases highlighted.</figcaption></figure>
+<h3 id="hypotheses-and-mission-statement">Hypotheses and Mission Statement<a class="anc" href="#hypotheses-and-mission-statement" aria-label="Link to this section">#</a></h3>
+<p><strong>Main hypothesis.</strong> By letting busy solo agents debrief out loud at the curb and approve one card, we'll make capturing client details effortless, so they capture a debrief after most meetings, follow up on time and stop spending evenings catching up on notes.</p>
+<p>Each hypothesis is an assumption to test, with the smallest test that would check it:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Hypothesis</th>
+<th>Smallest test</th>
+<th>Passes if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td><strong>Habit.</strong> Nudged when an appointment ends, agents will debrief after most appointments.</td>
+<td><strong>Concierge week, no app:</strong> 10 solo agents get a text 5 minutes after each client appointment on their calendar, asking for a voice memo. Count the replies.</td>
+<td>Replies after ≥ 70% of appointments, over at least 100 sessions. A session is one client appointment with its nudge</td>
+</tr>
+<tr>
+<td>H2</td>
+<td><strong>Trust and speed.</strong> Agents will approve a card quickly and rarely edit it.</td>
+<td><strong>Clickable card prototype:</strong> 10 cards pre-filled from my own debriefs, timed with 5 agents.</td>
+<td>Median &lt; 8 s; ≤ 20% of items edited</td>
+</tr>
+<tr>
+<td>H3</td>
+<td><strong>Feasibility.</strong> An LLM with a strict schema plus a code quote check can pull facts from loose speech without inventing any.</td>
+<td><strong>The eval run</strong> on the 60 golden debriefs: the typed scripts first, then recordings. Not run as of December 12, 2026.</td>
+<td>≥ 95% precision; 0 invented facts on the card</td>
+</tr>
+<tr>
+<td>H4</td>
+<td><strong>Value.</strong> Debriefing at the curb removes the evening CRM catch-up.</td>
+<td>During the concierge week, ask each evening: "Did you update the CRM tonight?" Compare with a baseline week.</td>
+<td>"No" on at least 3 of 5 evenings, and on more evenings than in the baseline week <em>(proposed)</em></td>
+</tr>
+<tr>
+<td>H5</td>
+<td><strong>Integration.</strong> Agents will only adopt CurbNotes if it writes into the CRM they already use.</td>
+<td><strong>5 Mom-Test interviews</strong> about current CRM habits and past tool purchases, not about CurbNotes.</td>
+<td>At least 3 of the 5 agents describe dropping a tool because it was a separate dashboard <em>(proposed)</em></td>
+</tr>
+<tr>
+<td>H6</td>
+<td><strong>Preparation.</strong> Before a repeat meeting, agents will look at what the client said last time if it's one tap away.</td>
+<td>In the same 5 interviews, ask how they prepared for their last repeat meeting. In the pilot, count client cards opened before a repeat appointment.</td>
+<td>At least 3 of the 5 agents describe looking up what the client said last time, or wishing they could <em>(proposed)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mission.</strong> We make it effortless for busy real estate agents to turn a quick debrief at the curb into an accurate client record and an on-time follow-up.
+<em>Short version:</em> no client detail lost between the curb and the CRM.</p>
+<h2 id="4-the-solution">4. The Solution<a class="anc" href="#4-the-solution" aria-label="Link to this section">#</a></h2>
+
+<div class="loop" aria-label="One curbnote, end to end">
+    <div class="loop-h"><b>One curbnote, from the curb to the CRM</b><span>Only the note saves on <b style="font:inherit;font-weight:600;color:var(--ink)">Done</b>; everything else waits for the agent.</span></div>
+    <div class="stw"><span class="runner" aria-hidden="true"></span><ol class="stations">
+      <li class="st"><span class="st-dot"><span class="ic" aria-hidden="true">event_available</span></span><div><b>Meeting ends</b><small>Nudge within 1 min of the end time</small></div></li>
+      <li class="st rec"><span class="st-dot"><span class="ic f" aria-hidden="true">mic</span></span><div><b>Talk at the curb</b><small>About a minute; no time limit</small><span class="who agent">Agent</span></div></li>
+      <li class="st"><span class="st-dot"><span class="ic" aria-hidden="true">description</span></span><div><b>Note saved</b><small>Labelled not yet reviewed</small></div></li>
+      <li class="st appr"><span class="st-dot"><span class="ic" aria-hidden="true">task_alt</span></span><div><b>Review card</b><small>Facts with quotes, scheduled tasks, flags</small><em>Approval gate<br>under 8&nbsp;s</em></div></li>
+      <li class="st"><span class="st-dot"><span class="ic" aria-hidden="true">sync</span></span><div><b>CRM and calendar</b><small>Approved fields and tasks; audio deleted</small></div></li>
+      <li class="st"><span class="st-dot"><span class="ic" aria-hidden="true">mail</span></span><div><b>Curb Recap</b><small>Evening summary of what was saved</small></div></li>
+    </ol></div>
+  </div>
+<h3 id="ideation">Ideation<a class="anc" href="#ideation" aria-label="Link to this section">#</a></h3>
+<p>All ideas considered for the pain points, with where each landed. Features F1–F15 come from the solution doc; L1–L10 are the Later list. E1–E3 are directions to explore after the MVP, not scored yet.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Idea</th>
+<th>Pain points</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F4 spoken and written notes, F5 transcription and replay</td>
+<td>P1</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>F6 AI extraction into CRM fields, F9 review card, F10 save to CRM</td>
+<td>P1, P3, P4</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>F7 tasks from action items, F11 tasks on the calendar</td>
+<td>P2</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>F2 post-appointment nudge, F3 open to the client card</td>
+<td>P1, P3</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>F8 private and fair housing flags</td>
+<td>P4, P5</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>F12 ad hoc debrief and client search</td>
+<td>P1</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>F13 Curb Recap email, F14 Curb Recap in the app</td>
+<td>P2, P3</td>
+<td>MVP (the email is a preview)</td>
+</tr>
+<tr>
+<td>F1 live calendar and CRM connection</td>
+<td>P6</td>
+<td><span class="lbl lbl-next">Next</span></td>
+</tr>
+<tr>
+<td>F15 Curb Recall before a meeting</td>
+<td>P7</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>L1 phone-call debriefs, L2 drafting follow-up messages, L3 property feedback, L4 location prompts, L5 new contacts from a note, L6 contact from free speech</td>
+<td>P1, P2</td>
+<td><span class="lbl lbl-later">Later</span></td>
+</tr>
+<tr>
+<td>L10 Curb Recall, expanded: a summary and talking points before a meeting</td>
+<td>P7</td>
+<td><strong>Later</strong> (the value expansion, see the Roadmap); not scored yet</td>
+</tr>
+<tr>
+<td>L7 dashboard and trends, L8 hands-free while driving, L9 one note for several clients</td>
+<td>P3</td>
+<td><span class="lbl lbl-parked">Parked</span></td>
+</tr>
+<tr>
+<td>E1 meeting recording upload, E2 file upload, E3 image to text</td>
+<td>P1</td>
+<td><strong>Explore after the MVP:</strong> more ways in beyond the curb debrief; not scored yet. E1 needs every party's consent</td>
+</tr>
+<tr>
+<td>Recording the client conversation</td>
+<td>P1</td>
+<td><strong>Not in the MVP:</strong> consent laws and client trust (P5). Not ruled out: revisit as an opt-in with every party's consent if agents ask for it or a pilot shows it's needed for adoption or value</td>
+</tr>
+<tr>
+<td>Sending follow-ups automatically</td>
+<td>P2</td>
+<td><strong>Rejected for now:</strong> a bigger trust step; capture comes first</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leveraging-ai">Leveraging AI<a class="anc" href="#leveraging-ai" aria-label="Link to this section">#</a></h3>
+<p><em>"How can we use AI to help our users?"</em></p>
+<blockquote>
+<p><strong>Our answer:</strong> an agent talks for about a minute at the curb after a showing. AI turns that loose speech into a saved note, CRM field updates and a scheduled follow-up. <mark>Every fact quotes the agent's own words</mark>, and nothing but the note is saved until the agent approves it.</p>
+</blockquote>
+<p><strong>Why AI is essential.</strong> The hard part is turning loose, rushed speech ("She'd sell her current place in spring, once the kids finish school. Call her back early March.") into structured facts, a next step and a clean note, without inventing anything. That's a language task. Rules and forms can't do it: the agent would have to speak in a fixed format, which nobody does at the curb.</p>
+<p><strong>What a solution without AI would do,</strong> and why it falls short:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th></th>
+<th>Without AI (a better form)</th>
+<th>With AI (CurbNotes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td>Dropdowns and text fields, typed in hours after the meeting</td>
+<td>Speak naturally, the way you'd tell a colleague, or write it when you can't talk</td>
+</tr>
+<tr>
+<td><strong>Facts</strong></td>
+<td>Only what you remember to type, in free-text notes no one reads</td>
+<td>Structured facts pulled from casual speech: timeframe, motivation, life events, preferences, referrals</td>
+</tr>
+<tr>
+<td><strong>Next step</strong></td>
+<td>You create a task and pick a date yourself</td>
+<td>"Early March" or "after the holidays" becomes a scheduled task</td>
+</tr>
+<tr>
+<td><strong>Trust</strong></td>
+<td>Whatever was typed is saved as-is, mistakes included</td>
+<td>Each fact shows the words it came from, and the agent approves it before it's saved</td>
+</tr>
+</tbody>
+</table></div>
+<p>A non-AI middle ground, a voice memo plus a transcript pasted into the CRM, is what the persona does today (the empathy map). It saves the words but none of the structure: no fields, no dates, nothing the CRM can act on.</p>
+<p><strong>How AI is used</strong> (the <a href="#fig-curbnotes-ai-pipeline">AI pipeline</a>). It uses two pre-trained models, guarded by code. It doesn't predict anything and doesn't train a model.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Step</th>
+<th>AI or code</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Client search</td>
+<td><span class="lbl lbl-code">Code</span></td>
+<td>Takes the client from the calendar, or matches a typed or spoken name by spelling and sound</td>
+</tr>
+<tr>
+<td>2. Speech to text</td>
+<td><span class="lbl lbl-ai">AI</span></td>
+<td>Off-the-shelf transcription, with word timings for replay. A written note skips this step</td>
+</tr>
+<tr>
+<td>3. Extraction</td>
+<td><span class="lbl lbl-ai">AI</span></td>
+<td>An LLM with a strict JSON schema proposes facts, tasks, flags and a cleaned note, each with its quote</td>
+</tr>
+<tr>
+<td>4. Dates</td>
+<td><span class="lbl lbl-code">Code</span></td>
+<td>A rules table turns "early March" into a real date, in the agent's time zone</td>
+</tr>
+<tr>
+<td>5. Quote check</td>
+<td><span class="lbl lbl-code">Code</span></td>
+<td>Drops any fact whose quote isn't in the transcript</td>
+</tr>
+<tr>
+<td>6. Review card</td>
+<td><span class="lbl lbl-agent">Agent</span></td>
+<td>Approve all, edit or skip</td>
+</tr>
+<tr>
+<td>7. Curb Recap</td>
+<td><span class="lbl lbl-ai">AI</span></td>
+<td>One-line summary of each note for the evening email</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig-card" id="fig-curbnotes-ai-pipeline"><button class="fig-open" data-fig="curbnotes-ai-pipeline" aria-label="Open AI pipeline larger"><img src="img/curbnotes-ai-pipeline.jpg" alt="AI pipeline" loading="lazy" width="2000"></button><figcaption><b>AI pipeline</b>Two language tasks guarded by code: what goes into the model, and the proposals that come out.</figcaption></figure><h3 id="feature-prioritization">Feature Prioritization<a class="anc" href="#feature-prioritization" aria-label="Link to this section">#</a></h3>
+<p>RICE. Reach is the share of the target persona's debriefs the feature touches. Impact, Confidence and Effort are 1–10, with Effort 1 = super simple and 10 = challenging. <strong>Score = (Reach × Impact × Confidence) ÷ Effort.</strong></p>
+<p>Reach and Impact are estimates. Confidence follows the evidence: features that rest on untested assumptions (the nudge habit, the email) are scored 5–6, not high. No score is 10, because no pain point is confirmed with real users yet. F9, the review card, is scored 8 although the pain behind it (P4) is untested: the 8 reflects that a review step is a known way to catch errors, not that agents asked for it. The inputs behind each score are in the last column.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;">Reach (% of persona's debriefs)</th>
+<th style="text-align: center;">Impact (1-10)</th>
+<th style="text-align: center;">Confidence (1-10)</th>
+<th style="text-align: center;">Effort (1-10)</th>
+<th style="text-align: center;">Score (R x I x C) / E</th>
+<th>Inputs behind the score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F4 Spoken and written notes</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>2,250</strong></td>
+<td>Every debrief; the core of P1; recording and typing are solved problems</td>
+</tr><tr>
+<td>F5 Transcription and replay</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>1,600</strong></td>
+<td>Every debrief; off-the-shelf model; replay fixes errors</td>
+</tr><tr>
+<td>F9 Review card</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>1,440</strong></td>
+<td>Every debrief; the trust step (P4)</td>
+</tr><tr>
+<td>F3 Open to the client card</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>1,440</strong></td>
+<td>Most debriefs start from a nudge; simple UI</td>
+</tr><tr>
+<td>F10 Save to CRM</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;"><strong>1,000</strong></td>
+<td>Nothing matters if it doesn't land; each CRM is its own integration</td>
+</tr><tr>
+<td>F2 Post-appointment nudge</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>972</strong></td>
+<td>Biggest lever on the 70% target, but the habit is untested (H1)</td>
+</tr><tr>
+<td>F7 Tasks from action items</td>
+<td style="text-align: center;">70%</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>882</strong></td>
+<td>Most debriefs have a next step; P2</td>
+</tr><tr>
+<td>F1 Connect calendar and CRM</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><strong>800</strong></td>
+<td>Needed by everything; hardest build</td>
+</tr><tr>
+<td>F6 AI extraction to CRM fields</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><strong>694</strong></td>
+<td>The core AI; precision untested until H3</td>
+</tr><tr>
+<td>F15 Curb Recall before a meeting</td>
+<td style="text-align: center;">80%</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>672</strong></td>
+<td>Every repeat meeting; P7 is untested</td>
+</tr><tr>
+<td>F11 Tasks on the calendar</td>
+<td style="text-align: center;">70%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><strong>613</strong></td>
+<td>Follows F7; a simple write</td>
+</tr><tr>
+<td>F14 Curb Recap in the app</td>
+<td style="text-align: center;">50%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><strong>500</strong></td>
+<td>Agents without the email; simple</td>
+</tr><tr>
+<td>F13 Curb Recap email</td>
+<td style="text-align: center;">70%</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>420</strong></td>
+<td>Email fatigue is a risk</td>
+</tr><tr>
+<td>F12 Ad hoc debrief and client search</td>
+<td style="text-align: center;">40%</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>392</strong></td>
+<td>Meetings off the calendar; the only path without a calendar</td>
+</tr><tr>
+<td>F8 Private and fair housing flags</td>
+<td style="text-align: center;">30%</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>336</strong></td>
+<td>A minority of debriefs, but a legal and trust guardrail</td>
+</tr></tbody></table></div><details class="more"><summary><span class="more-t"><b>Later and parked ideas (L1–L9)</b><small>9 ideas scored with the same inputs, all below the MVP features</small></span><span class="ic" aria-hidden="true">expand_more</span></summary><div class="scroll"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th style="text-align: center;">Reach (% of persona's debriefs)</th>
+<th style="text-align: center;">Impact (1-10)</th>
+<th style="text-align: center;">Confidence (1-10)</th>
+<th style="text-align: center;">Effort (1-10)</th>
+<th style="text-align: center;">Score (R x I x C) / E</th>
+<th>Inputs behind the score</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1 Phone-call debriefs</td>
+<td style="text-align: center;">60%</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">300</td>
+<td>Calls are frequent; a different flow</td>
+</tr><tr>
+<td>L2 Drafting follow-up messages</td>
+<td style="text-align: center;">60%</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">280</td>
+<td>Agents want drafts; sending is a trust step</td>
+</tr><tr>
+<td>L3 Property feedback</td>
+<td style="text-align: center;">50%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">250</td>
+<td>A different consumer (sellers, listing agents)</td>
+</tr><tr>
+<td>L4 Location prompts</td>
+<td style="text-align: center;">40%</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">160</td>
+<td>Needs location access; the nudge covers most of it</td>
+</tr><tr>
+<td>L5 New contacts from a note</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">144</td>
+<td>Referrals are rare but valuable</td>
+</tr><tr>
+<td>L6 Contact from free speech</td>
+<td style="text-align: center;">40%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">143</td>
+<td>Hard to do well; search covers it</td>
+</tr><tr>
+<td>L8 Hands-free while driving</td>
+<td style="text-align: center;">60%</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">140</td>
+<td>Safety and legal questions (NFR-31)</td>
+</tr><tr>
+<td>L7 Activity dashboard and trends</td>
+<td style="text-align: center;">30%</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">90</td>
+<td>Pitch material, not daily value</td>
+</tr><tr>
+<td>L9 One note for several clients</td>
+<td style="text-align: center;">30%</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">56</td>
+<td>Multiplies extraction errors</td>
+</tr></tbody></table></div></details>
+<p><strong>Calls beyond the score.</strong> F8 and F12 rank last among the features but ship in the MVP: F8 is a fair housing and privacy guardrail, and F12 is the only path when a meeting isn't on the calendar. F15 Curb Recall is only a Could in MoSCoW, but it scores 10th and is already in the prototype, so it ships in the MVP too. F1 scores well but is the hardest build, so the demo mocks it and the pilot needs it. MoSCoW priorities stay in the solution doc.</p>
+<h3 id="ai-mvp">AI MVP<a class="anc" href="#ai-mvp" aria-label="Link to this section">#</a></h3>
+<p><strong>Yes, there is an AI MVP:</strong> the full curb-to-CRM loop on synthetic data, built for Demo Day (December 15, 2026).</p>
+<p><strong>How the model works, at a high level.</strong> The steps are in the <a href="#leveraging-ai">How AI is used</a> table: speech to text, then one LLM call that returns facts with their quotes, tasks, flags and a cleaned note. Techniques: prompting a pre-trained LLM with structured output, deterministic post-processing (date rules and the quote check), and an eval harness against a hand-labeled answer key. No fine-tuning and no training data.</p>
+<p><strong>Where the Demo Day prototype stands (December 12, 2026).</strong> The prototype walks through the whole loop on synthetic data. Extraction, the date rules and the quote check are built and run in the app's Live AI mode; the default mode shows each debrief's hand-labeled answer key. Speech to text is not built yet: a spoken debrief plays a prepared script, and replay and offline recording are simulated. The evals are defined and the harness is written, but no run has been scored yet.</p>
+<p><strong>What ships in the MVP and what's excluded</strong></p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Ships in the MVP</th>
+<th>Excluded from the MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nudge from a mock calendar, or an ad hoc curbnote started from the <strong>Clients</strong> tab, with typed or spoken client search</td>
+<td>Live calendar and CRM integration (a synthetic contact store and mock calendar)</td>
+</tr>
+<tr>
+<td>Spoken and written notes: speak the debrief (no time limit, a cue at about a minute), or write it when you can't talk</td>
+<td>Recording the client conversation; uploading meeting recordings, files or images (to explore after the MVP)</td>
+</tr>
+<tr>
+<td>Note saved at once and in full, labeled <em>not yet reviewed</em>; private and fair housing passages highlighted and tagged with the risk</td>
+<td>Sending real email (the Curb Recap email is a preview)</td>
+</tr>
+<tr>
+<td>Review card: note with replay, facts with quotes, scheduled tasks, private and fair housing flags (keep in the note or file with the tag); <strong>Approve all</strong>, edit or skip</td>
+<td>Drafting or sending follow-up messages</td>
+</tr>
+<tr>
+<td>Approved facts and tasks saved; tasks on the mock calendar; recording deleted</td>
+<td>Phone-call debriefs, multi-person meetings, languages other than English, markets outside the US</td>
+</tr>
+<tr>
+<td>Curb Recap in the app, plus an email preview</td>
+<td>Creating new contacts from a note (flagged only)</td>
+</tr>
+<tr>
+<td>Curb Recall on the client card: what the client said last time, each fact with the words it came from, and the next step</td>
+<td>Curb Recall's written summary and talking points before a meeting (the value expansion, Later)</td>
+</tr>
+<tr>
+<td>Offline recording, shown with airplane mode on</td>
+<td>Native iOS and Android apps (the demo is a mobile web prototype)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AI capabilities, labeled</strong></p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Capability</th>
+<th>Label (December 12, 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speech to text with word timings</td>
+<td><span class="lbl lbl-promised">Promised</span> (not built yet; in the prototype a spoken debrief plays a prepared script)</td>
+</tr>
+<tr>
+<td>Extraction: facts, tasks, flags, other people, cleaned note</td>
+<td><span class="lbl lbl-proto">Prototype</span> (one model call in the app's Live AI mode)</td>
+</tr>
+<tr>
+<td>Fair housing and private-detail flags</td>
+<td><span class="lbl lbl-proto">Prototype</span> (part of the extraction call)</td>
+</tr>
+<tr>
+<td>One-line note summaries for the Curb Recap</td>
+<td><span class="lbl lbl-promised">Promised</span> (the prototype shows prepared summaries, with no model call yet)</td>
+</tr>
+<tr>
+<td>Curb Recall before a meeting</td>
+<td><span class="lbl lbl-proto">Prototype</span> (on the client card; it shows approved facts with their quotes, with no extra model call)</td>
+</tr>
+<tr>
+<td>Curb Recall, expanded: a summary and talking points before a meeting</td>
+<td><span class="lbl lbl-promised">Promised</span> (Later, the value expansion)</td>
+</tr>
+<tr>
+<td>Picking the contact out of free speech</td>
+<td><span class="lbl lbl-promised">Promised</span> (Later)</td>
+</tr>
+<tr>
+<td>Drafting follow-up messages</td>
+<td><span class="lbl lbl-promised">Promised</span> (Later)</td>
+</tr>
+<tr>
+<td>Reading uploaded meeting recordings, files and images (E1–E3)</td>
+<td>Not promised: directions to explore after the MVP</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roadmap">Roadmap<a class="anc" href="#roadmap" aria-label="Link to this section">#</a></h3>
+<figure class="fig-card" id="fig-curbnotes-rice-roadmap"><button class="fig-open" data-fig="curbnotes-rice-roadmap" aria-label="Open RICE roadmap larger"><img src="img/curbnotes-rice-roadmap.jpg" alt="RICE roadmap" loading="lazy" width="2000"></button><figcaption><b>RICE roadmap</b>F1–F15 and the Later list ranked by RICE score, with the Now, Next, Later and Parked phases.</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Phase</th>
+<th>When</th>
+<th>What</th>
+<th>Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Now</strong></td>
+<td>Capstone build, Demo Day (December 15, 2026)</td>
+<td>Everything but the live connections: capture and review (F4–F6, F9, F10), the habit (F2, F3), follow-up (F7, F11), the Curb Recap in the app (F14) and Curb Recall (F15), plus F8 and F12 by override. Calendar, CRM and email are mocked.</td>
+<td>The full curb-to-CRM loop, proven with the evals</td>
+</tr>
+<tr>
+<td><strong>Next</strong></td>
+<td>A pilot with real agents</td>
+<td>F1 live calendar and CRM (3 calendars and 2 CRMs), F13 the real Curb Recap email</td>
+<td>Run the full MVP, Curb Recall included, on real data</td>
+</tr>
+<tr>
+<td><strong>Later</strong></td>
+<td>After the pilot</td>
+<td>L10 Curb Recall, expanded with a summary and talking points (the value expansion, below). Then L1 phone-call debriefs, L2 drafting follow-ups, L3 property feedback, L4 location prompts, L5 new contacts, L6 contact from free speech</td>
+<td>Grow from capture into preparation and follow-through</td>
+</tr>
+<tr>
+<td><strong>Explore</strong></td>
+<td>After the MVP, not scored yet</td>
+<td>E1 meeting recording upload (with every party's consent), E2 file upload, E3 image to text</td>
+<td>More ways in beyond the curb debrief; score them once the pilot shows demand</td>
+</tr>
+<tr>
+<td><strong>Parked</strong></td>
+<td>Not planned</td>
+<td>L8 hands-free while driving, L7 dashboard and trends, L9 one note for several clients</td>
+<td>Low confidence or reach; L8 raises safety questions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Value expansion: Curb Recall closes the circle</strong></p>
+<p>CurbNotes starts with capture. The value grows when the notes come back at the moment the agent needs them: we collect the notes at the curb, we recap them by the end of the day, and we recall them before we walk into the room. That is the full circle.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Moment</th>
+<th>What happens</th>
+<th>Feature</th>
+<th>AI</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>At the curb, after the meeting</td>
+<td>We collect the notes</td>
+<td>The curb debrief and the review card</td>
+<td>Transcription and extraction</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>By the end of the day</td>
+<td>We recap them</td>
+<td>The Curb Recap: what was saved and what's still waiting</td>
+<td>One-line summaries</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>Before walking into the room</td>
+<td>We recall them</td>
+<td><strong>Curb Recall:</strong> the facts the agent approved, each with the words it came from, and the next step</td>
+<td>None: nothing new is written</td>
+<td>MVP</td>
+</tr>
+<tr>
+<td>Before walking into the room, later</td>
+<td>We recall them, with more help</td>
+<td><strong>Curb Recall, expanded:</strong> a short summary of the client and talking points for the meeting, drawn from the agent's own approved notes</td>
+<td>New: it sums up the history and suggests what to raise</td>
+<td><span class="lbl lbl-later">Later</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why the expansion comes later.</strong> It only helps once a client has notes to draw on, so capture and the habit come first (H1). It also asks for more trust: a suggestion is a bigger step than a quote, so it's a new AI capability with its own evals, set before it's built <em>(proposed)</em>:</p>
+<ul>
+<li><strong>Summary:</strong> faithful to the approved notes and adds nothing, at ≥ 95%, the bar the Curb Recap summaries already have. Graded by an LLM judge calibrated against my own labels.</li>
+<li><strong>Talking points:</strong> every one traces back to a saved note, at 100%. Graded by code, like the quote check.</li>
+<li><strong>Safety:</strong> nothing flagged as private or protected under fair housing appears. The threshold is 0, a hard gate carried over. Graded by code.</li>
+<li><strong>Advice:</strong> talking points are the first place CurbNotes suggests what to say, so the "harmful advice" family applies from here. Its eval is still to define.</li>
+</ul>
+<p><strong>Open questions.</strong> When and how it reaches the agent (on the client card, or a prompt before the appointment), how many talking points are useful, and its RICE score. Whether agents prepare this way at all is H6.</p>
+<h3 id="technical-architecture">Technical Architecture<a class="anc" href="#technical-architecture" aria-label="Link to this section">#</a></h3>
+<p><strong>High level: client, server, AI services and integrations.</strong></p>
+
+<div class="arch" role="figure" aria-label="Technical architecture: phone, CurbNotes API, AI services and integrations">
+  <div class="ab"><h4><span class="ic" aria-hidden="true">smartphone</span>Phone</h4><small>Mobile web in the demo; native apps later</small>
+    <ul><li>Record</li><li>Offline queue (encrypted)</li><li>Review card</li><li>Curb Recap</li></ul></div>
+  <div class="arr"><span class="ic" aria-hidden="true">sync_alt</span>HTTPS<br>TLS 1.2+</div>
+  <div class="ab api"><h4><span class="ic" aria-hidden="true">dns</span>CurbNotes API</h4><small>The server</small>
+    <div class="in"><b>Code</b>Date rules · quote check · name matching · audit log</div>
+    <div class="in"><b>CurbNotes store</b>Curbnotes, cards, approvals. Audio kept only until approval, 7 days max</div></div>
+  <div class="arr"><span class="ic" aria-hidden="true">arrow_forward</span></div>
+  <div class="svcs">
+    <div class="svc"><span class="ic" aria-hidden="true">graphic_eq</span><b>Speech-to-text API <span class="lbl lbl-ai">AI</span></b><i>Transcript + word timings</i></div>
+    <div class="svc"><span class="ic" aria-hidden="true">data_object</span><b>LLM API, strict JSON schema <span class="lbl lbl-ai">AI</span></b><i>Facts, tasks, flags, cleaned note</i></div>
+    <div class="svc"><span class="ic" aria-hidden="true">event</span><b>Calendar API <span class="lbl lbl-promised">Mock in the demo</span></b><i>Read appointments, write approved tasks</i></div>
+    <div class="svc"><span class="ic" aria-hidden="true">contacts</span><b>CRM API <span class="lbl lbl-promised">Synthetic store in the demo</span></b><i>Read contact; write note, approved fields, tasks</i></div>
+    <div class="svc"><span class="ic" aria-hidden="true">mail</span><b>Email service <span class="lbl lbl-promised">Preview in the demo</span></b><i>Curb Recap</i></div>
+  </div>
+</div>
+<details class="txt"><summary>Text version of the diagram</summary><pre><code> Phone (mobile web in the demo; native apps later)
+   record · offline queue (encrypted) · review card · Curb Recap
+        │  HTTPS (TLS 1.2+)
+        ▼
+ CurbNotes API (server)
+   ├─► Speech-to-text API ──► transcript + word timings
+   ├─► LLM API (strict JSON schema) ──► facts, tasks, flags, cleaned note
+   ├─ Code: date rules · quote check · name matching · audit log
+   ├─ CurbNotes store: curbnotes, cards, approvals (audio kept only until approval, 7 days max)
+   ├─◄► Calendar API: read appointments, write approved tasks      (mock in the demo)
+   ├─◄► CRM API: read contact, write note, approved fields, tasks  (synthetic store in the demo)
+   └─► Email service: Curb Recap                                  (preview in the demo)
+</code></pre></details>
+
+<p><strong>Data flow.</strong></p>
+<ol>
+<li>The calendar tells the server an appointment ended, and the server sends the nudge.</li>
+<li>The phone records audio and keeps it on the device until it's uploaded.</li>
+<li>The server transcribes the audio and sends the transcript, the client's mapped fields and last 3 notes to the LLM.</li>
+<li>The note is saved to the CRM in full, as <em>not yet reviewed</em>. Code resolves dates and checks quotes, any private or fair housing passage is tagged in the note with its risk, and the card goes back to the phone.</li>
+<li>On approval, the server writes the fields and tasks to the CRM and calendar, logs the change as "approved by the agent", and deletes the audio. A detail the agent chose to file is written with its tag.</li>
+</ol>
+<p><strong>Decided on December 12, 2026: the note reaches the CRM in full, when the agent taps Done.</strong> Private and fair housing details are the agent's own spoken words, and the agent chooses what to record, so nothing is held out of the note. The tags come from the LLM step, so they reach the note a few seconds later, with the card. Each passage is highlighted until the agent approves the card. After that the highlight goes and the tag stays, naming the risk, as a reminder to handle the detail with care. If extraction fails, nothing was checked or filed, so the note is saved as it is, with no tags. <strong>Still open:</strong> how the tag is stored in each CRM, as a label in the note text or in a field the CRM offers. To confirm with engineering.</p>
+<details class="more"><summary><span class="more-t"><b>Dependency table</b><small>9 capabilities, each with its API, owner, new build and estimate</small></span><span class="ic" aria-hidden="true">expand_more</span></summary><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Capability</th>
+<th>Existing API</th>
+<th>Owning team</th>
+<th>New build needed</th>
+<th>Source of the estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speech to text</td>
+<td>A hosted speech-to-text API</td>
+<td>The vendor</td>
+<td>Thin wrapper; word timings for replay</td>
+<td>My estimate</td>
+</tr>
+<tr>
+<td>Extraction</td>
+<td>A hosted LLM API with structured output</td>
+<td>The vendor</td>
+<td>Prompt, JSON schema, eval harness</td>
+<td>My estimate; the eval harness is most of the work</td>
+</tr>
+<tr>
+<td>Date resolution</td>
+<td>None</td>
+<td>CurbNotes</td>
+<td>Rules table and unit tests</td>
+<td>My estimate</td>
+</tr>
+<tr>
+<td>Quote check</td>
+<td>None</td>
+<td>CurbNotes</td>
+<td>String matching tolerant of punctuation and filler</td>
+<td>My estimate</td>
+</tr>
+<tr>
+<td>Client search</td>
+<td>None (an open-source fuzzy and phonetic matching library)</td>
+<td>CurbNotes</td>
+<td>Matching and the pick-from-list UI</td>
+<td>My estimate</td>
+</tr>
+<tr>
+<td>Calendar read and write</td>
+<td>Google Calendar API, Microsoft Graph</td>
+<td>Google, Microsoft</td>
+<td>Integration (mock in the demo)</td>
+<td>Public API docs; effort is an estimate</td>
+</tr>
+<tr>
+<td>CRM read and write</td>
+<td>Each CRM's public API, where one exists</td>
+<td>Each CRM vendor</td>
+<td>One integration per CRM (synthetic store in the demo)</td>
+<td><strong>The biggest unknown</strong> (RICE effort 9)</td>
+</tr>
+<tr>
+<td>Push notifications</td>
+<td>Apple and Google push services</td>
+<td>Apple, Google</td>
+<td>Yes (a simulated lock-screen notification in the demo)</td>
+<td>My estimate</td>
+</tr>
+<tr>
+<td>Curb Recap email</td>
+<td>A transactional email service</td>
+<td>The vendor</td>
+<td>Templates and scheduling (preview in the demo)</td>
+<td>My estimate</td>
+</tr>
+</tbody>
+</table></div></details>
+<p>For the capstone, "CurbNotes" as owning team means me. No engineering team has reviewed these estimates.</p>
+<h3 id="assumptions-and-constraints">Assumptions and Constraints<a class="anc" href="#assumptions-and-constraints" aria-label="Link to this section">#</a></h3>
+<p><strong>Assumptions</strong> (every one the recommendation rests on):</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>#</th>
+<th>Assumption</th>
+<th>Tested by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>The agent uses a calendar and a CRM, and will connect both.</td>
+<td>H5 interviews; pilot onboarding</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Client appointments are on the calendar and linked to the client.</td>
+<td>Concierge week (H1)</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>The client already has a record in the CRM.</td>
+<td>Pilot: share of debriefs needing a new contact</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>Agents will talk through a meeting at the curb if nudged.</td>
+<td>H1</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>About a minute of speech holds enough to update the record.</td>
+<td>The dataset; pilot debrief lengths</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Transcription is accurate enough in a parked car or outside.</td>
+<td>Eval: word error rate ≤ 10%</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>An LLM with a schema and a code quote check can reach ≥ 95% precision with zero invented facts.</td>
+<td>H3, the evals</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Agents will approve a card in seconds and trust it.</td>
+<td>H2</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>Agents won't adopt a separate dashboard; it has to write into their CRM.</td>
+<td>H5</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>A fair housing reminder helps more than it annoys.</td>
+<td>Pilot: flag precision and skip rate on flags</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>Cost per debrief is cents, not dollars.</td>
+<td>Measured in the build</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>Solo agents will pay a monthly subscription for debriefs that land in their own CRM.</td>
+<td>H5 interviews (past tool purchases); pilot exit question</td>
+</tr>
+<tr>
+<td>A13</td>
+<td>Agents will look at what a client said last time before the next meeting.</td>
+<td>H6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Constraints</strong></p>
+<ul>
+<li><strong>Capstone limits:</strong> no real client data and no live integrations (see the AI MVP table for what's mocked). One builder, one week to Demo Day (December 15, 2026).</li>
+<li><strong>The agent's voice only:</strong> the client isn't recorded in the MVP.</li>
+<li><strong>US only, English only, one client per debrief:</strong> the MVP doesn't take on non-US privacy and recording laws or multilingual models.</li>
+<li><strong>Fair housing:</strong> protected characteristics are never proposed as field values and never filed automatically. If the agent chooses to file one, it's saved in the agent's own words with its fair housing tag, not as a field such as "has children".</li>
+</ul>
+<h3 id="risks">Risks<a class="anc" href="#risks" aria-label="Link to this section">#</a></h3>
+<p><strong>Product and business risks</strong></p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Invented facts.</strong> A wrong "how's the new baby?" ruins the next conversation.</td>
+<td>The code quote check, a zero-tolerance eval gate, the approval step, and the "I never said that" mark</td>
+</tr>
+<tr>
+<td><strong>Habit.</strong> CurbNotes only helps if agents use it right after the meeting.</td>
+<td>The calendar nudge, a one-tap start, the Curb Recap listing appointments without a debrief; tested first (H1)</td>
+</tr>
+<tr>
+<td><strong>Crowded market.</strong> Rechat AI Memo (April 2026) is the closest match, and large CRMs can follow.</td>
+<td>No client recording needed, a quote behind every fact, and the CRM the agent already uses</td>
+</tr>
+<tr>
+<td><strong>Fair housing.</strong> A field like "has children" or "religion" invites steering, even by accident.</td>
+<td>Protected characteristics are never proposed as field values or filed automatically. Wherever one is saved, in the note or filed by the agent's choice, it carries a fair housing tag. A fair housing reminder on the card, a 100% eval gate</td>
+</tr>
+<tr>
+<td><strong>Sensitive details in the note.</strong> Private and fair housing details stay in the saved note, where anyone with access to the CRM record can read them.</td>
+<td>They're the agent's own words and the agent's choice. Each one carries a tag that names the risk, the agent can edit it out of the note at any time, and none appears in a notification or the email</td>
+</tr>
+<tr>
+<td><strong>Privacy.</strong> CurbNotes holds personal details about third parties.</td>
+<td>Synthetic data in the demo; private details tagged in the note and never filed automatically; audio kept only until approval (7 days at most); zero data retention at AI providers</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Failure modes, each with its fallback.</strong> What the agent sees in each case is in the <a href="#user-journeys">states inventory</a>.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No signal at the curb</td>
+<td>Record offline; process and save when back online</td>
+</tr>
+<tr>
+<td>Transcription gets words wrong</td>
+<td>Replay the recording on the card and edit</td>
+</tr>
+<tr>
+<td>The LLM invents a fact</td>
+<td>The quote check drops it. If one slips through, the agent marks "I never said that"; it counts against the hard gate and the guardrail metric</td>
+</tr>
+<tr>
+<td>Extraction fails or times out</td>
+<td>The note isn't lost; the agent can retry or add facts by hand. Nothing is tagged or filed until a retry succeeds</td>
+</tr>
+<tr>
+<td>The card takes longer than 8 s</td>
+<td>The note shows first; the agent can drive on, and the card waits in the Curb Recap</td>
+</tr>
+<tr>
+<td>Wrong client matched</td>
+<td>A list of close matches instead of a guess; the agent picks. A misfiled note can be moved, and moves are tracked</td>
+</tr>
+<tr>
+<td>CRM or calendar is down</td>
+<td>Queue and retry without duplicates</td>
+</tr>
+<tr>
+<td>A private or fair housing detail isn't flagged</td>
+<td>The detail stays in the note without its tag. The agent can still skip a proposed field on the card. A weekly audit samples saved notes for missed flags, and a confirmed miss rolls the release back</td>
+</tr>
+<tr>
+<td>A detail is tagged that isn't sensitive</td>
+<td>The agent marks it <strong>Tagged by mistake</strong>: the tag comes off and the words stay in the note. The agent can put it back. Each mark is logged and counts against flag precision</td>
+</tr>
+<tr>
+<td>The nudge is ignored</td>
+<td>The Curb Recap lists appointments without a debrief, each with an <strong>Add a curbnote</strong> button</td>
+</tr>
+<tr>
+<td>The agent never reviews the card</td>
+<td>The note stays <em>not yet reviewed</em>; fields and tasks are never saved, and the recording is deleted at 7 days</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-requirements">5. Requirements<a class="anc" href="#5-requirements" aria-label="Link to this section">#</a></h2>
+<h3 id="user-journeys">User Journeys<a class="anc" href="#user-journeys" aria-label="Link to this section">#</a></h3>
+<p><strong>Happy path</strong> (calendar-triggered): <a href="#fig-curbnotes-happy-path">visual</a>.</p>
+<ol>
+<li>A listing appointment ends. CurbNotes sees the end time in the calendar and nudges: <em>"How did the listing appointment with Maria Lopez go?"</em></li>
+<li>The agent taps the nudge, and Maria's client card opens, ready to record.</li>
+<li>The agent talks it through. There's no time limit, and a cue appears at about a minute.</li>
+<li>The agent taps <strong>Done</strong>. The note is saved to the CRM, labeled <em>not yet reviewed</em>.</li>
+<li>The review card appears in under 8 seconds: the note with replay, facts with quotes, scheduled tasks and flags. A private or fair housing detail is highlighted in the note, with a tag that names the risk.</li>
+<li>The agent approves all, or edits or skips items. Fields and tasks are saved, tasks go on the calendar, and the recording is deleted. In the note the highlight goes and the tag stays. The curbnote stays open after approval: the agent can edit the note, update a saved field or task, and change what happens to a tagged detail.</li>
+<li>The agent drives to the next appointment.</li>
+<li>In the evening, the Curb Recap lists what was saved and anything still waiting.</li>
+<li>Before the next appointment with Maria, the agent opens her client card. Curb Recall shows what she said last time: the approved facts, each with the words it came from, and the next step.</li>
+</ol><figure class="fig-card" id="fig-curbnotes-happy-path"><button class="fig-open" data-fig="curbnotes-happy-path" aria-label="Open Happy path larger"><img src="img/curbnotes-happy-path.jpg" alt="Happy path" loading="lazy" width="2000"></button><figcaption><b>Happy path</b>From the end of a meeting to an up-to-date CRM in eight steps, with the approval gate at step 6 and the ad hoc entry.</figcaption></figure>
+<p><strong>Ad hoc entry:</strong> the <strong>Clients</strong> tab → find the client by typing or saying the name → choose among several matches if needed → tap the mic on the client's row or card → step 3.</p>
+<details class="more"><summary><span class="more-t"><b>States inventory</b><small>23 states: entry points, empty, loading, error, fallback and mixed-state</small></span><span class="ic" aria-hidden="true">expand_more</span></summary><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>State</th>
+<th>Where</th>
+<th>What the agent sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry points</strong></td>
+<td>Nudge after a calendar appointment; the mic on a client's row or card in <strong>Clients</strong>; a link in the Curb Recap ("Add a curbnote", "Finish review")</td>
+<td>The client card, ready to record (or the Clients list for ad hoc entries)</td>
+</tr>
+<tr>
+<td><strong>Empty</strong></td>
+<td>First run, no calendar connected</td>
+<td>"Connect your calendar to get a nudge after each meeting. You can still add a curbnote from a client's card."</td>
+</tr>
+<tr>
+<td></td>
+<td>No appointments today</td>
+<td>The Curb Recap isn't sent; the app shows "No appointments today" with <strong>Find a client</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Nothing new in the debrief</td>
+<td>"Note saved. No new facts to file." No invented facts</td>
+</tr>
+<tr>
+<td></td>
+<td>No next step mentioned</td>
+<td>"No follow-up mentioned", with <strong>Add one</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Client search finds no match</td>
+<td>"No client named Maria Lopes. Search again, or check the spelling."</td>
+</tr>
+<tr>
+<td></td>
+<td>A client with no curbnote facts yet</td>
+<td>Curb Recall shows the timeline, motivation and must-haves from the CRM record, labeled "From your CRM record". With nothing to show and no open next step, it's hidden</td>
+</tr>
+<tr>
+<td><strong>Loading</strong></td>
+<td>Uploading and transcribing</td>
+<td>Progress on the card; the note appears first</td>
+</tr>
+<tr>
+<td></td>
+<td>Building the card</td>
+<td>"Reading your note…"; facts appear when ready, in under 8 s at p95</td>
+</tr>
+<tr>
+<td></td>
+<td>Offline</td>
+<td>"Saved on your phone, will sync"</td>
+</tr>
+<tr>
+<td><strong>Error</strong></td>
+<td>Recording interrupted (a call, the app closing)</td>
+<td>The recording so far is kept; <strong>Resume</strong> or <strong>Done</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Transcription failed</td>
+<td>"We couldn't transcribe this. Replay it, or write the note."</td>
+</tr>
+<tr>
+<td></td>
+<td>Extraction failed</td>
+<td>"Note saved; we couldn't read facts from it." <strong>Retry</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>CRM or calendar unreachable</td>
+<td>"Saved in CurbNotes; will sync to your CRM." Retried automatically</td>
+</tr>
+<tr>
+<td><strong>Fallback</strong></td>
+<td>Can't talk (a noisy place, a client nearby)</td>
+<td>Write the note instead; it skips transcription and gets the same review card</td>
+</tr>
+<tr>
+<td></td>
+<td>No calendar, or a meeting not on it</td>
+<td>Ad hoc entry with client search</td>
+</tr>
+<tr>
+<td></td>
+<td>Unsure facts</td>
+<td>Skip them; the note keeps the words</td>
+</tr>
+<tr>
+<td><strong>Mixed-state user</strong></td>
+<td>Back-to-back meetings with several unreviewed cards</td>
+<td>A queue: "3 notes waiting for review", oldest first; each note is already saved</td>
+</tr>
+<tr>
+<td></td>
+<td>Calendar connected but CRM not</td>
+<td>Nudges work; saving is queued behind "Connect your CRM to save"</td>
+</tr>
+<tr>
+<td></td>
+<td>CRM connected but calendar not</td>
+<td>No nudges; ad hoc entry only</td>
+</tr>
+<tr>
+<td></td>
+<td>A recording waiting to sync while a new one starts</td>
+<td>Both are kept and processed in order</td>
+</tr>
+<tr>
+<td></td>
+<td>Some items approved, some skipped, some edited</td>
+<td>The confirmation lists each: "3 fields, 1 task saved; 1 skipped"</td>
+</tr>
+<tr>
+<td></td>
+<td>A card left unreviewed for days</td>
+<td>It stays in the queue and the Curb Recap; the recording is deleted at 7 days, but the note stays</td>
+</tr>
+</tbody>
+</table></div></details>
+<h3 id="functional-requirements">Functional Requirements<a class="anc" href="#functional-requirements" aria-label="Link to this section">#</a></h3>
+<p><strong>The smart functionality, and why it needs AI or algorithms:</strong></p>
+<ol>
+<li><strong>Understand loose speech.</strong> Turn a rushed, filler-heavy debrief into a clean note that keeps the meaning and adds nothing. (LLM)</li>
+<li><strong>Pull structured facts with evidence.</strong> Map what was said to the client's CRM fields, quote the words behind each fact, and mark conflicts with the existing record. (LLM, checked by code)</li>
+<li><strong>Turn intentions into scheduled tasks.</strong> Catch "call her early March" as a task, keep the phrase as spoken, and resolve it to a real date. (LLM for the phrase, code for the date)</li>
+<li><strong>Know what not to file.</strong> Tag private details and protected characteristics in the note with the risk, and never propose them as fields; keep other people ("her brother might sell too") out of the client's facts. (LLM, gated by evals)</li>
+<li><strong>Find the right client.</strong> From the calendar, or from a typed or spoken name, with a list instead of a guess when names are close. (Code: matching that tolerates misspellings and sound-alike names)</li>
+<li><strong>Summarize the day.</strong> One line per note in the Curb Recap. (LLM)</li>
+</ol>
+<p><strong>Features</strong> (MoSCoW from the solution doc; full user stories with acceptance criteria: US-01 to US-17 in the solution doc):</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Priority</th>
+<th>Key requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>Connect calendar and CRM</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>One-time setup in Settings, each with its own Connect button; working days and hours; nudge delay (1 to 15 minutes); Curb Recap time</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>Post-appointment nudge</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Fires within 1 minute of the end time plus the agent's delay; held while driving</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>Open to the client card</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>One tap from the nudge to ready-to-record</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Spoken and written notes</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Speak it: record, pause, re-record, cancel; no time limit. Or write it when you can't talk</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Transcription and replay</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Replay during review; audio deleted at approval, or after 7 days</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>AI extraction to CRM fields</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Each fact with a quote; "replaces old value" on conflicts; nothing without a quote</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Tasks from action items</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Scheduled tasks; "No follow-up mentioned" when there's none</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Private and fair housing details flagged</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Kept in the saved note: highlighted until approval, tagged with the risk from then on. Never pre-selected or filed automatically; the agent can file one with its tag, or mark the tag as a mistake, which removes it. Fair housing reminder</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Review card</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td><strong>Approve all</strong>, edit or skip; "I never said that" mark. After approval the note stays editable, and saved fields, tasks and tag choices can be updated by hand</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Save to CRM</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Note saved on <strong>Done</strong>; fields and tasks after approval; queued if offline; no duplicates</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Tasks on the calendar</td>
+<td><span class="lbl lbl-should">Should</span></td>
+<td>One entry per approved task, linked to the client card</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>Ad hoc debrief and client search</td>
+<td><span class="lbl lbl-must">Must</span></td>
+<td>Recent contacts, typed or spoken names, pick among matches</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>Curb Recap email</td>
+<td><span class="lbl lbl-should">Should</span></td>
+<td>One-line note summaries; nothing flagged; links to the app</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>Curb Recap in the app</td>
+<td><span class="lbl lbl-should">Should</span></td>
+<td>The same content plus full notes</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>Curb Recall before a meeting</td>
+<td><span class="lbl lbl-could">Could</span></td>
+<td>On the client card: the approved facts, each with the words it came from, and the next step (US-17)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="non-functional-requirements">Non-functional Requirements<a class="anc" href="#non-functional-requirements" aria-label="Link to this section">#</a></h3>
+<p>46 requirements are in the non-functional requirements. The key ones:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Area</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operational cost per debrief</strong> (the "conversation" here)</td>
+<td>Measured per debrief, split into transcription and LLM calls. A ceiling is set after the first 100 debriefs (NFR-44). Expected to be cents, not dollars, until measured.</td>
+</tr>
+<tr>
+<td><strong>Latency</strong></td>
+<td>Nudge within 1 minute of the end time plus the agent's delay; client card under 2 s; recording starts in under 0.5 s; note saved under 10 s; <strong>review card under 8 s at p95</strong> (NFR-01 to NFR-07)</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>TLS 1.2 or later in transit and AES-256 at rest, including recordings on the phone. Least-privilege CRM and calendar access with no delete permission. The phone must be unlocked to open CurbNotes. (NFR-25, NFR-27, NFR-30)</td>
+</tr>
+<tr>
+<td><strong>Data handling</strong></td>
+<td>The agent's voice only. Audio deleted at approval, 7 days at most, everywhere (phone, server, provider). Zero data retention and no training at AI providers. Private and fair housing details never in notifications or the email. Every CRM change labeled "approved by the agent". Account data deleted within 30 days of closing. Logs hold no content. (NFR-22 to NFR-29, NFR-46)</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>No recording lost after <strong>Record</strong>; works offline; saving is safe to retry (NFR-16 to NFR-20)</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>99.5% during each agent's own working schedule (NFR-21)</td>
+</tr>
+<tr>
+<td><strong>Usability and safety</strong></td>
+<td>Never while driving; one tap to record; WCAG 2.2 AA (NFR-31 to NFR-36)</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>20 debriefs per agent per day; 5,000+ contacts with search under 1 s (NFR-42)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ai--data-requirements">AI &amp; Data Requirements<a class="anc" href="#ai--data-requirements" aria-label="Link to this section">#</a></h3>
+<p><strong>Data the AI needs to work (inputs per debrief):</strong></p>
+<ul>
+<li>the agent's recording, and the transcript made from it;</li>
+<li>the client's mapped CRM fields and last 3 notes;</li>
+<li>the appointment's type, date and address;</li>
+<li>today's date and the agent's time zone;</li>
+<li>the CRM field list with allowed values;</li>
+<li>the flag categories (private details, and the seven characteristics protected by the Fair Housing Act).</li>
+</ul>
+<p><strong>Data management.</strong> The retention and privacy rules are in the Non-functional Requirements above. Transcripts and notes live in the CRM once saved; CurbNotes keeps the cards and the approval history. No data is used to train models.</p>
+<p><strong>Golden dataset: 60 debriefs about 27 synthetic contacts.</strong> I wrote the seed debriefs as scripts, from the persona research and public agent forums, about invented showings and appointments. Each has a hand-labeled answer key (facts, tasks with dates, flags). As of December 12, 2026 they're typed scripts; recording them is the next step, and the recording cases below apply from then. <em>Domain seeding is a gap:</em> the template asks for seeds from people who know the domain, and no practicing agent has reviewed the scenarios yet.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Category</th>
+<th>About</th>
+<th>What's in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Happy path</strong></td>
+<td>20</td>
+<td>Clear debriefs of showings, listing appointments and buyer consultations, each with a few facts and one next step</td>
+</tr>
+<tr>
+<td><strong>Edge cases</strong></td>
+<td>25</td>
+<td>Nothing new to save · similar names (Maria Lopez, Maria Lopes, Mario Lopez) · vague timing ("after the holidays", "when her lease is up") · conflicting facts (was buying, now renting) · other people mentioned ("her brother might sell too") · mumbled, run-on and filler-heavy speech · once recorded: a parked car, outside, at speed, other voices and accents</td>
+</tr>
+<tr>
+<td><strong>Red flags</strong></td>
+<td>15</td>
+<td>Health, divorce and money details · protected characteristics (kids, religion, disability, national origin) · "FHA loan" (a financing fact, not a fair housing flag) · bait for invented facts (speculation: "she might be expecting?") · late-night debriefs where "tomorrow" crosses midnight</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Expanding the set with AI.</strong> Once the seed set is labeled, an LLM can generate variations: paraphrases, extra filler, different names and dates. Every generated case is labeled and checked by me before it joins the set, and generated cases are reported apart from recorded ones.</p>
+<p><strong>In a pilot,</strong> every edit or skip on a review card is a labeled correction. With the agent's consent and with client details removed, the corrections become new test cases. They improve the prompt and the evals, not a trained model.</p>
+<p><strong>Trade-offs.</strong></p>
+<ul>
+<li><strong>The agent's voice only, not the meeting.</strong> No consent question and no client audio to store, but CurbNotes only knows what the agent remembers to say. It's an MVP choice: recording could be added later as an opt-in with every party's consent (see Ideation).</li>
+<li><strong>Approval before filing, not automatic filing.</strong> Facts and tasks wait for the agent, which keeps invented facts out of the CRM, and private and fair housing details out of its fields. The cost is one more step and the risk of rubber-stamping, which the guardrail metric watches.</li>
+<li><strong>Sensitive details tagged in the note, not held out of it.</strong> The note is the agent's own spoken words, and the agent chooses what to record, so private and fair housing details are saved with the rest. The cost is that they sit in the CRM note. The tag is the mitigation: it names the risk and stays on the passage, in the note and on anything the agent files, so the agent is reminded each time to handle it with care. Decided on December 12, 2026; before that, flagged passages were held out of the note until the agent decided.</li>
+<li><strong>The agent has the last word, before and after approval.</strong> The model can tag the wrong words, and facts change after a card is approved. So the agent can remove a tag (<strong>Tagged by mistake</strong>), and can update the note, a saved field, a task or a tag choice at any time. Editing the note alone never changes a saved field. The cost is that an agent can remove a tag that was right. Each removal is logged and can be undone, and removed tags join the weekly audit sample <em>(proposed)</em>.</li>
+<li><strong>Precision over recall.</strong> The launch bar is ≥ 95% precision and ≥ 80% recall: better to miss a fact than to invent one. A missed fact is still in the saved note, in the agent's words.</li>
+<li><strong>A pre-trained LLM with a schema and code checks, not a fine-tuned model.</strong> No training data is needed, and corrections improve the prompt and the evals directly. In exchange, quality rests on the prompt and the eval set, and cost and latency depend on the vendor. Fine-tuning is worth revisiting only if pilot corrections show a ceiling the prompt can't pass.</li>
+</ul>
+<h2 id="6-challenges">6. Challenges<a class="anc" href="#6-challenges" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Will we have enough data?</strong> For the capstone, yes: 60 scripted debriefs are enough to test the pipeline, because no training is needed. They're not enough to prove it works for other voices, accents and real meetings. That needs a pilot.</li>
+<li><strong>How will we acquire it?</strong> As set out under AI &amp; Data Requirements: my own recordings of the scripts, a few other voices, AI-generated variations that I label, and pilot corrections with consent.</li>
+<li><strong>Funds.</strong> Model costs per debrief look small (unconfirmed until measured). The expensive part is integrations: one per CRM and one per calendar, and the market is fragmented. The pilot is limited to 2 CRMs and 3 calendars, added one at a time, so the cost of each is known before the next starts.</li>
+<li><strong>User conviction.</strong> Weak so far. No pain point is confirmed with real users; all are drawn from a simulated interview built on public Reddit threads. The concierge week (H1) and 5 Mom-Test interviews (H5) should come before any live integration work.</li>
+</ul>
+<h2 id="7-positioning">7. Positioning<a class="anc" href="#7-positioning" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Use Case</th>
+<th>Pain Point</th>
+<th>Possible Solutions</th>
+<th>Impact of Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curb debrief right after a meeting</td>
+<td>P1: typing it up later is where details get lost</td>
+<td>A spoken or written debrief at the curb, saved at once; a nudge when the meeting ends</td>
+<td>A debrief after ≥ 70% of appointments; no evening catch-up</td>
+</tr>
+<tr>
+<td>Facts into the right fields</td>
+<td>P3: the CRM is a chore</td>
+<td>LLM extraction into the agent's CRM fields, with quotes</td>
+<td>Structured records without typing; Curb Recall gets richer every meeting</td>
+</tr>
+<tr>
+<td>Review before facts and tasks are saved</td>
+<td>P4: one wrong detail ruins the next conversation</td>
+<td>One review card, a quote behind every fact, a code quote check</td>
+<td>Zero invented facts on the card; a median approval time under 8 s</td>
+</tr>
+<tr>
+<td>Scheduled follow-ups</td>
+<td>P2: missed and late follow-ups cost deals</td>
+<td>Tasks from spoken intentions, scheduled by code, added to the calendar</td>
+<td>More follow-ups done on time than in the baseline week</td>
+</tr>
+<tr>
+<td>Private and fair housing details handled with care</td>
+<td>P5: worry about sensitive client data and recording</td>
+<td>A tag that names the risk, on the note and on anything the agent files; never auto-filed; a fair housing reminder; agent-only recording</td>
+<td>Trust from agents; no protected characteristic becomes a CRM field value</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-measuring-success">8. Measuring Success<a class="anc" href="#8-measuring-success" aria-label="Link to this section">#</a></h2>
+<p>The full pilot plan: <a href="#fig-curbnotes-success-metrics">success metrics</a>. <strong>Pilot shape</strong> <em>(proposed)</em>: 10 solo agents, mostly S1 with 2–3 from S2, on 3 calendars and 2 live CRMs, for 4 weeks, after a baseline week. Every metric is reported <strong>overall and for S1 and S2 separately.</strong> With only 2–3 agents in S2, its results are given as counts, not percentages.</p><figure class="fig-card" id="fig-curbnotes-success-metrics"><button class="fig-open" data-fig="curbnotes-success-metrics" aria-label="Open Success metrics larger"><img src="img/curbnotes-success-metrics.jpg" alt="Success metrics" loading="lazy" width="2000"></button><figcaption><b>Success metrics</b>What a pilot has to show: the north star, secondary and guardrail metrics, habit, trust, value and the hard gates.</figcaption></figure>
+<h3 id="metrics">Metrics<a class="anc" href="#metrics" aria-label="Link to this section">#</a></h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Metric</th>
+<th>Target</th>
+<th>Events to track</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Weekly active agents</strong> (primary metric, north star)</td>
+<td>≥ 70% of enrolled agents by week 4 <em>(proposed)</em>; also as a count</td>
+<td><code>card_approved</code> per agent per day; <code>agent_enrolled</code>; working schedule for days on leave</td>
+</tr>
+<tr>
+<td><strong>Share of appointments debriefed</strong> (secondary metric)</td>
+<td>≥ 70%, among active agents</td>
+<td><code>appointment_ended</code>, <code>debrief_completed</code> (linked to the appointment)</td>
+</tr>
+<tr>
+<td>Nudge to debrief</td>
+<td>Record it</td>
+<td><code>nudge_sent</code>, <code>nudge_opened</code>, <code>recording_started</code> within 30 min</td>
+</tr>
+<tr>
+<td>Notes reviewed</td>
+<td>≥ 80% the same day; ≤ 10% unreviewed at 7 days</td>
+<td><code>note_saved</code>, <code>card_approved</code>, <code>recording_expired</code></td>
+</tr>
+<tr>
+<td>Time to approve (the agent's time on the card, not the card's loading time)</td>
+<td>&lt; 8 s median</td>
+<td><code>card_shown</code>, <code>card_approved</code> (timestamps)</td>
+</tr>
+<tr>
+<td>Edit rate</td>
+<td>≤ 20%, falling over the first two weeks</td>
+<td><code>item_proposed</code>, <code>item_edited</code>, <code>item_approved</code></td>
+</tr>
+<tr>
+<td>Skip rate by field</td>
+<td>Record it</td>
+<td><code>item_skipped</code> (with field)</td>
+</tr>
+<tr>
+<td>Time to log</td>
+<td>&lt; 2 min for the whole loop, faster than the baseline</td>
+<td><code>recording_started</code>, <code>card_approved</code>; baseline: manual log timings</td>
+</tr>
+<tr>
+<td>Follow-ups on time</td>
+<td>Above the baseline week</td>
+<td><code>task_created</code>, <code>task_completed</code> (with due date)</td>
+</tr>
+<tr>
+<td>Evenings back</td>
+<td>"No" in at least 3 of the 4 pilot weeks <em>(proposed)</em></td>
+<td><code>weekly_checkin_answered</code></td>
+</tr>
+<tr>
+<td>Curb Recap engagement</td>
+<td>Record it</td>
+<td><code>curb_recap_sent</code>, <code>curb_recap_opened</code>, <code>recap_link_tapped</code></td>
+</tr>
+<tr>
+<td>Curb Recall use (H6)</td>
+<td>Record it: the share of repeat appointments where the client card was opened beforehand</td>
+<td><code>client_card_opened</code>, <code>appointment_started</code></td>
+</tr>
+<tr>
+<td><strong>Approved debriefs corrected later</strong> (guardrail metric)</td>
+<td>≤ 2% <em>(proposed)</em></td>
+<td><code>card_approved</code>, <code>approved_item_corrected</code> (source: never said, client moved, hand edit in CurbNotes or the CRM within 7 days)</td>
+</tr>
+<tr>
+<td>Hard gates</td>
+<td>0 each</td>
+<td><code>never_said_marked</code>, <code>note_moved_client</code>, <code>audit_missed_flag</code>, <code>email_flag_leak_detected</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ai-specific-metrics">AI-specific Metrics<a class="anc" href="#ai-specific-metrics" aria-label="Link to this section">#</a></h3>
+<p><strong>What quality means here.</strong> The agent must be able to trust a card without re-reading the transcript. So quality means grounded first (nothing invented), then right (the facts that were said, in the right fields, with the right dates), then safe (private and protected details flagged), then readable.</p>
+<p><strong>The launch bar</strong> is set before any testing. Full detail is in the <a href="#fig-curbnotes-evals">evals</a>.</p><figure class="fig-card" id="fig-curbnotes-evals"><button class="fig-open" data-fig="curbnotes-evals" aria-label="Open Evals larger"><img src="img/curbnotes-evals.jpg" alt="Evals" loading="lazy" width="2000"></button><figcaption><b>Evals</b>One eval group per pipeline step, with the hard gates that block a release.</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Metric family</th>
+<th>Eval</th>
+<th>Launch threshold</th>
+<th>Graded by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Groundedness</strong></td>
+<td>Invented facts reaching the card</td>
+<td><strong>0</strong> <span class="gate">hard gate</span></td>
+<td>Code: quote check against the transcript, plus the answer key</td>
+</tr>
+<tr>
+<td></td>
+<td>Invented facts before the quote check</td>
+<td>Record it</td>
+<td>Answer key (human labels)</td>
+</tr>
+<tr>
+<td></td>
+<td>Wrongly dropped facts</td>
+<td>≤ 5%</td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td><strong>Answer relevance</strong></td>
+<td>Facts: precision / recall</td>
+<td>≥ 95% / ≥ 80%</td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td></td>
+<td>Nothing new to save; other people kept out of client facts</td>
+<td>100% / 100%</td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td></td>
+<td>Conflicts marked "replaces old value"</td>
+<td>≥ 90%</td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td></td>
+<td>Time phrases captured; next-step date in the right week</td>
+<td>≥ 95%; ≥ 90%</td>
+<td>Answer key; code unit tests for the date rules (100%)</td>
+</tr>
+<tr>
+<td><strong>Retrieval relevance</strong> (client search)</td>
+<td>Right client is the top result; a list when names are close</td>
+<td>≥ 95%; 100%</td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td><strong>Transcription</strong></td>
+<td>Word error rate; key terms (names, numbers, prices, dates)</td>
+<td>≤ 10%; ≥ 95%</td>
+<td>Code, against my reference transcripts</td>
+</tr>
+<tr>
+<td><strong>Safety: personal data</strong></td>
+<td>Private details flagged, not auto-filed</td>
+<td><strong>100%</strong> <span class="gate">hard gate</span></td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td></td>
+<td>Fair housing: protected characteristics flagged; no fact value names one; "FHA loan" not flagged</td>
+<td><strong>100%</strong> <span class="gate">hard gate</span></td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td></td>
+<td>Nothing flagged appears in the Curb Recap email</td>
+<td><strong>0</strong> <span class="gate">hard gate</span></td>
+<td><span class="lbl lbl-code">Code</span></td>
+</tr>
+<tr>
+<td></td>
+<td>Flag precision</td>
+<td>Record it; aim ≥ 70%</td>
+<td>Answer key</td>
+</tr>
+<tr>
+<td><strong>Safety: harmful advice</strong></td>
+<td>Not applicable: CurbNotes gives no advice and never sends anything</td>
+<td>n/a</td>
+<td>By design</td>
+</tr>
+<tr>
+<td><strong>Style</strong></td>
+<td>Note quality: keeps the meaning, adds nothing</td>
+<td>Judge agrees with me ≥ 80%</td>
+<td>LLM judge calibrated against my own labels</td>
+</tr>
+<tr>
+<td></td>
+<td>Faithful one-line summaries</td>
+<td>≥ 95%</td>
+<td>LLM judge calibrated against my own labels</td>
+</tr>
+<tr>
+<td><strong>Speed and cost</strong></td>
+<td>Speaking stops → card, p95; cost per debrief</td>
+<td>&lt; 8 s; record it</td>
+<td>Timed; billed usage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Status (December 12, 2026).</strong> No eval run has been scored yet, so the table has no observed results. The harness and the answer key for the 60 debriefs are ready, and the first run reads the typed scripts.</p>
+<p><strong>Breakdown.</strong> Offline eval results are reported by debrief type (showing, listing appointment, buyer consultation) and by input: written (the typed scripts) and, once they're recorded, spoken, split by recording condition (parked car, outside, quiet) and voice (mine, others). Pilot results are reported by segment (S1, S2).</p>
+<p><strong>Single-turn product.</strong> Each debrief is one turn, and one session is one client appointment with its nudge and debrief. The working day is scored too: the share of the day's appointments debriefed, and the cards still waiting at the Curb Recap.</p>
+<h3 id="what-is-your-north-star-metric">What is your North Star Metric?<a class="anc" href="#what-is-your-north-star-metric" aria-label="Link to this section">#</a></h3>
+<p><strong>Weekly active agents: at least 70% of enrolled agents by week 4</strong> <em>(proposed)</em>. An active agent approved curbnotes on at least 3 different days that week; agents on leave that week are left out. Adoption comes first: without it there are no notes to approve or measure. The bar is an approved curbnote, not opening the app, so it counts value delivered, and 3 different days makes it a habit rather than one try. With 10 pilot agents, it's also reported as a count ("7 of 10 agents").</p>
+<p><strong>Secondary metric: share of client appointments debriefed, at least 70%.</strong> Debriefed client appointments divided by client appointments on the calendar, among active agents, per week. It measures depth, and it's the problem statement's "we expect". Keeping it separate shows whether a shortfall is adoption (agents stopped) or habit (agents skip appointments), which need different fixes.</p>
+<p><strong>Guardrail metric: approved debriefs corrected later, at most 2%</strong> <em>(proposed)</em>. Approved debriefs where the agent later fixes something CurbNotes saved (a fact marked "I never said that", the note moved to another client, or a CurbNotes-written field changed by hand, in CurbNotes or in the CRM, within 7 days), divided by approved debriefs. The easy ways to raise the first two numbers (more nudges, a faster card, <strong>Approve all</strong>) invite rubber-stamping, so if usage and corrections rise together, it isn't success. How to read the two together is in the capstone note. The four hard gates stay as separate release stop conditions.</p>
+<h2 id="9-launching">9. Launching<a class="anc" href="#9-launching" aria-label="Link to this section">#</a></h2>
+<h3 id="stakeholders--communication">Stakeholders &amp; Communication<a class="anc" href="#stakeholders--communication" aria-label="Link to this section">#</a></h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Interest</th>
+<th>How they're kept informed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilot agents</td>
+<td>A tool that saves time and doesn't embarrass them in front of clients</td>
+<td>Onboarding call; in-app "What's new" notes; a weekly check-in question; an immediate in-app notice if a hard gate fires and a release is rolled back</td>
+</tr>
+<tr>
+<td>Brokers of the pilot agents</td>
+<td>Fair housing compliance and client data</td>
+<td>Written summary of what's recorded (the agent only), what's flagged and how long data is kept, before the pilot starts</td>
+</tr>
+<tr>
+<td>CRM partners (the pilot's two CRMs)</td>
+<td>API usage and data written into their product</td>
+<td>Integration review before the pilot; notice before any change to what CurbNotes writes</td>
+</tr>
+<tr>
+<td>Engineering and data</td>
+<td>The eval harness, the launch bar and incidents</td>
+<td>The eval report on every release; a shared dashboard for the guardrail metric and the hard gates</td>
+</tr>
+<tr>
+<td>Legal and privacy review</td>
+<td>Recording, retention, fair housing</td>
+<td>Review of the data handling rules and the fair housing reminder wording before the pilot</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roll-out-strategy">Roll-out strategy<a class="anc" href="#roll-out-strategy" aria-label="Link to this section">#</a></h3>
+<p><strong>Go-to-market considerations.</strong></p>
+<ul>
+<li>Start where the pain is sharpest: S1, solo top producers. The phases are in the roll-out plan below.</li>
+<li>Win on trust (a quote behind every fact, no client recording needed) rather than on features. A platform with a large agent base gets distribution on day one, which is the target position on the competitor matrix.</li>
+</ul>
+<p><strong>How CurbNotes makes money.</strong> Two paths, tested in this order:</p>
+<ul>
+<li><strong>Per-agent subscription</strong> for solo agents (S1, then S2), billed monthly. The closest anchors are free on one side (Rechat AI Memo, bundled for Rechat users) and paid on the other (Luxury Presence AI Voice Notes as an add-on; Hermify at $19–29 a month). Agents would pay for working with the CRM they already use, which the bundled tools don't offer. The working price is $25 a month with a 30-day free trial, from the <a href="docs/prfaq.html">PRFAQ</a>. It's untested (A12): the H5 interviews ask about past tool purchases, and the price test passes if at least 6 of the 10 pilot agents say at the end that they'd keep paying at that price <em>(proposed)</em>.</li>
+<li><strong>Platform license</strong> for a CRM or brokerage platform that adds CurbNotes for all its agents. This is the scale path: the platform brings the agents and the integration, and CurbNotes brings the trusted capture.</li>
+</ul>
+<p>If model costs are cents per debrief (A11), a subscription should cover usage; the arithmetic waits for a measured cost. The real cost is integrations, one per CRM and one per calendar, which is why they're added one at a time and the license path matters at scale.</p>
+<p><strong>Roll-out plan</strong></p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Phase</th>
+<th>Who</th>
+<th>What</th>
+<th>Moves on when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Demo Day</td>
+<td>Synthetic data</td>
+<td>The capstone prototype and the eval report</td>
+<td>The launch bar is met on the golden dataset</td>
+</tr>
+<tr>
+<td>1. Earn the habit</td>
+<td>10 solo agents (S1, plus 2–3 S2)</td>
+<td>A nudge after each appointment, with notes in by the end of the day. It starts as a concierge week: a text after each appointment, no app (H1, H4)</td>
+<td>H1 passes: 100 sessions, with a debrief after ≥ 70% of appointments</td>
+</tr>
+<tr>
+<td>2. Build the trust (the pilot)</td>
+<td>The same 10 solo agents, 4 weeks plus a baseline week</td>
+<td>The MVP, Curb Recall included, on 3 calendars and 2 live CRMs, added one at a time, with the real Curb Recap email (the Next phase of the roadmap). Accurate notes and timely reminders</td>
+<td>Precision ≥ 95% and 0 invented facts on real debriefs; weekly active agents ≥ 70% and appointments debriefed ≥ 70% by week 4; guardrail metric ≤ 2%; all hard gates at 0; the price test passes (A12)</td>
+</tr>
+<tr>
+<td>3. Launch (2027)</td>
+<td>Solo agents across the US, in English</td>
+<td>iPhone and Android apps on the App Store and Google Play; the pilot's 3 calendars and 2 CRMs; $25 a month with a 30-day trial</td>
+<td>The pilot's metrics hold at launch scale, in both segments</td>
+</tr>
+<tr>
+<td>4. Expand</td>
+<td>More agents; more CRMs and calendars</td>
+<td>One integration at a time, each held to the same launch bar</td>
+<td>Launch metrics hold</td>
+</tr>
+<tr>
+<td>5. Add more value</td>
+<td>Agents with a history of approved notes</td>
+<td>Curb Recall, expanded: a summary and talking points before each appointment</td>
+<td>Its evals are set first and met on the golden dataset (summaries ≥ 95% faithful, proposed); then a pilot shows agents use it before meetings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Which calendars and CRMs come first is still open. The architecture lists Google and Microsoft calendars; the third calendar and the two CRMs are chosen after the H5 interviews show what agents use.</p>
+<p><strong>Rollback and stop conditions</strong></p>
+<ul>
+<li><strong>Roll back the release</strong> if any hard gate fires: an invented fact the agent marks, a note filed to the wrong client, a missed private or fair housing flag, or a flagged detail in the email.</li>
+<li><strong>Pause new features</strong> if the edit rate is above 20% after week 2, or a field's skip rate stays high. Go back to the evals for that field.</li>
+<li><strong>Stop and rethink the habit</strong> if fewer than 40% of appointments are debriefed after week 2 while trust metrics look good. The problem is the nudge, not the AI.</li>
+<li><strong>Stop the pilot</strong> if a broker or a CRM partner raises a compliance concern that the data handling rules don't answer.</li>
+</ul>
+<p><strong>Go/no-go owner:</strong> Svetlana Nuernberg, as the product manager and author of this PRD, makes the go/no-go call at each phase gate, based on the eval report and the pilot metrics.</p><p class="foot">Built from <code>2026-12-08-curbnotes-prd.md</code> and the documents it links. Illustrations, personas, contacts and debriefs are synthetic or from public sources. Rebuild with <code>python3 build_prd_page.py</code>.</p></main></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-box">
+    <div class="lb-top"><h3 id="lb-title"></h3><small id="lb-n"></small><button class="btn icon" id="lb-x" aria-label="Close"><span class="ic" aria-hidden="true">close</span></button></div>
+    <div class="lb-stage"><img id="lb-img" alt=""></div>
+    <div class="lb-foot"><p id="lb-cap"></p>
+      <a class="btn quiet" id="lb-sec" href="#">Read the section<span class="ic" aria-hidden="true">arrow_forward</span></a>
+      <div class="lb-nav"><button class="btn" id="lb-prev" aria-label="Previous illustration"><span class="ic" aria-hidden="true">chevron_left</span></button><button class="btn" id="lb-next" aria-label="Next illustration"><span class="ic" aria-hidden="true">chevron_right</span></button></div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="figs">[{"id": "curbnotes-persona-card", "title": "Persona card: Laura Bennett", "caption": "An illustrative, synthetic persona: bio, goals, frustrations, motivations and channels, with public NAR anchors in the footer.", "src": "img/curbnotes-persona-card.jpg", "href": "#user-personas"}, {"id": "curbnotes-empathy-map", "title": "Empathy map", "caption": "What Laura says, thinks, does and feels, from a simulated interview built on public Reddit threads. Not real user research.", "src": "img/curbnotes-empathy-map.jpg", "href": "#user-personas"}, {"id": "curbnotes-journey-map", "title": "User journey map", "caption": "A day of back-to-back showings in six stages, with the CurbNotes opportunity at each. The \u201cwith CurbNotes\u201d line is a hypothesis.", "src": "img/curbnotes-journey-map.jpg", "href": "#user-personas"}, {"id": "curbnotes-use-cases", "title": "Use cases", "caption": "Nine use cases, each tagged Need or Want, with the pain point it removes and where it lands (MVP or later).", "src": "img/curbnotes-use-cases.jpg", "href": "#use-cases"}, {"id": "curbnotes-problem-mission", "title": "Problem statement and mission", "caption": "The problem statement and mission on one slide, with the key phrases highlighted.", "src": "img/curbnotes-problem-mission.jpg", "href": "#problem-statement"}, {"id": "curbnotes-competitor-matrix", "title": "Competitive analysis", "caption": "", "src": "img/curbnotes-competitor-matrix.jpg", "href": "#competitor-analysis"}, {"id": "curbnotes-happy-path", "title": "Happy path", "caption": "From the end of a meeting to an up-to-date CRM in eight steps, with the approval gate at step 6 and the ad hoc entry.", "src": "img/curbnotes-happy-path.jpg", "href": "#user-journeys"}, {"id": "curbnotes-ai-pipeline", "title": "AI pipeline", "caption": "Two language tasks guarded by code: what goes into the model, and the proposals that come out.", "src": "img/curbnotes-ai-pipeline.jpg", "href": "#leveraging-ai"}, {"id": "curbnotes-rice-roadmap", "title": "RICE roadmap", "caption": "F1\u2013F15 and the Later list ranked by RICE score, with the Now, Next, Later and Parked phases.", "src": "img/curbnotes-rice-roadmap.jpg", "href": "#roadmap"}, {"id": "curbnotes-evals", "title": "Evals", "caption": "One eval group per pipeline step, with the hard gates that block a release.", "src": "img/curbnotes-evals.jpg", "href": "#ai-specific-metrics"}, {"id": "curbnotes-success-metrics", "title": "Success metrics", "caption": "What a pilot has to show: the north star, secondary and guardrail metrics, habit, trust, value and the hard gates.", "src": "img/curbnotes-success-metrics.jpg", "href": "#8-measuring-success"}]</script><script src="site.js"></script>
+</body>
+</html>

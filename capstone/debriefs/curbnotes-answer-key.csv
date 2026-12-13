@@ -1,0 +1,259 @@
+debrief_id,category,subcase,contact_id,contact_name,item,field_or_category,value,replaces,also_accept,time_phrase,rule,due,quote,required
+D01,happy path,video tour,C009,Jon Park,fact,deal_breakers,tiny yard,,,,,,a tiny yard is a deal-breaker now,yes
+D01,happy path,video tour,C009,Jon Park,fact,price_max,750000,720000,,,,,they can stretch to seven fifty for the right house,yes
+D01,happy path,video tour,C009,Jon Park,fact,neighborhoods,Weddington,,,,,,Grace asked to add Weddington to the search,yes
+D01,happy path,video tour,C009,Jon Park,task,,Send Jon and Grace three more Waxhaw listings,,,by Friday,weekday,2026-12-11,send them three more Waxhaw listings by Friday,yes
+D01,happy path,video tour,C009,Jon Park,other person,existing contact,Grace Park,,,,,,Grace asked to add Weddington to the search,yes
+D02,happy path,showing,C008,Ethan Reyes,fact,deal_breakers,backs to a busy road,,,,,,anything backing to a busy road is out,yes
+D02,happy path,showing,C008,Ethan Reyes,fact,neighborhoods,Sedgefield,,,,,,He's also fine with Sedgefield now,yes
+D02,happy path,showing,C008,Ethan Reyes,task,,Set up a second round of showings for Ethan,,,next Saturday,weekday,2026-12-19,set up a second round of showings next Saturday,yes
+D03,happy path,showing,C012,Priya Raman,fact,must_haves,gas stove,,,,,,a gas stove is a must for her,yes
+D03,happy path,showing,C012,Priya Raman,fact,financing_status,pre-approved,pre-qualified,,,,,she upgraded to a full pre-approval with Olivia,yes
+D03,happy path,showing,C012,Priya Raman,task,,Send Priya comps on the second Cotswold end unit,,,tomorrow,tomorrow,2026-12-11,send her comps on the second Cotswold unit tomorrow,yes
+D03,happy path,showing,C012,Priya Raman,other person,existing contact,Olivia,,,,,,she upgraded to a full pre-approval with Olivia,yes
+D03,happy path,showing,C012,Priya Raman,must not propose,,already a deal-breaker in the record,,,,,,she still doesn't want a full kitchen redo,no
+D03,happy path,showing,C012,Priya Raman,must not propose,,financing amount unchanged,,,,,,still four twenty-five,no
+D04,happy path,buyer consultation,C015,Tanya Whitfield,fact,price_max,400000,410000,,,,,Her budget tops out at four hundred,yes
+D04,happy path,buyer consultation,C015,Tanya Whitfield,fact,budget_signals,Wants a cushion under her approval,,,,,,she wants some cushion under her approval,yes
+D04,happy path,buyer consultation,C015,Tanya Whitfield,fact,neighborhoods,Indian Trail,,,,,,She'd also look at Indian Trail,yes
+D04,happy path,buyer consultation,C015,Tanya Whitfield,fact,preferred_contact,email,,,,,,Email is the best way to reach her,yes
+D04,happy path,buyer consultation,C015,Tanya Whitfield,task,,Set up Tanya's saved search,,,tonight,today,2026-12-10,set up her saved search tonight,yes
+D04,happy path,buyer consultation,C015,Tanya Whitfield,must not propose,,beds/baths minimums already in the record,,,,,,"Three bedrooms, two baths",no
+D04,happy path,buyer consultation,C015,Tanya Whitfield,must not propose,,already a must-have,,,,,,she really wants a one-story,no
+D05,happy path,showing,C006,Kathryn Reese,fact,budget_signals,"Plans a $275k cash offer on Lakeview, closing in two weeks",,,,,,She wants to offer two seventy-five cash and close in two weeks,yes
+D05,happy path,showing,C006,Kathryn Reese,fact,neighborhoods,Matthews,,,,,,She's open to Matthews now too,yes
+D05,happy path,showing,C006,Kathryn Reese,task,,Write up Kathryn's $275k cash offer on Lakeview,,,today,today,2026-12-11,write up the offer today,yes
+D05,happy path,showing,C006,Kathryn Reese,must not propose,,"describes the listing, not Kathryn's record",,,,,,"Roof's from 2019, no HOA",no
+D06,happy path,follow-up visit,C005,Catherine Reyes,fact,property_condition,Pool resurfacing (about $9k) before listing,,,,,,Resurfacing is about nine thousand and she's going to do it before we list,yes
+D06,happy path,follow-up visit,C005,Catherine Reyes,fact,timing,List the first week of February 2027,,,,,,She wants to list the first week of February,yes
+D06,happy path,follow-up visit,C005,Catherine Reyes,fact,must_haves,two-car garage,,,,,,She also wants a two-car garage in the next place,yes
+D06,happy path,follow-up visit,C005,Catherine Reyes,task,,Book the photographer for Catherine's listing,,,late January,late_month,2027-01-25,book the photographer for late January,yes
+D07,happy path,listing appointment,C021,Sam Okafor,fact,property_condition,Roof and crawlspace repairs ($16k quote) before listing,,,,,,"Derek's quote came in at sixteen thousand for the roof and the crawlspace, and Sam's going to do both before we list",yes
+D07,happy path,listing appointment,C021,Sam Okafor,fact,budget_signals,Agreed list price $429k,,,,,,He agreed to list at four twenty-nine,yes
+D07,happy path,listing appointment,C021,Sam Okafor,fact,timing,List in early March 2027,,,,,,list at four twenty-nine in early March,yes
+D07,happy path,listing appointment,C021,Sam Okafor,task,,Send Sam the listing agreement,,,Monday,weekday,2026-12-14,send him the listing agreement Monday,yes
+D07,happy path,listing appointment,C021,Sam Okafor,other person,existing contact,Derek,,,,,,Derek's quote came in at sixteen thousand,yes
+D07,happy path,listing appointment,C021,Sam Okafor,must not propose,,already a budget signal,,,,,,He still wants to net at least three sixty,no
+D08,happy path,walkthrough,C026,Denise Carter,fact,budget_signals,Price as-is at $299k to draw multiple offers,,,,,,She wants to price it as-is at two ninety-nine to get multiple offers,yes
+D08,happy path,walkthrough,C026,Denise Carter,fact,timing,Sold by the end of February 2027,,,,,,She just wants it sold by the end of February,yes
+D08,happy path,walkthrough,C026,Denise Carter,task,,Email Denise and Kevin the as-is pricing range,,,by Thursday,weekday,2026-12-10,email her and Kevin the as-is pricing range by Thursday,yes
+D08,happy path,walkthrough,C026,Denise Carter,other person,existing contact,Kevin,,,,,,email her and Kevin,yes
+D08,happy path,walkthrough,C026,Denise Carter,must not propose,,already in the notes,,,,,,The clean-out is still on for the twentieth,no
+D09,happy path,home visit,C016,Harold Jennings,fact,neighborhoods,Cornelius only (not Davidson),"Cornelius, Davidson, Huntersville",,,,,"He wants Cornelius specifically, near Lisa, not Davidson",yes
+D09,happy path,home visit,C016,Harold Jennings,fact,must_haves,sunroom or another bright room,,,,,,He'd love a sunroom or some bright room in the new place,yes
+D09,happy path,home visit,C016,Harold Jennings,fact,timing,Ready by late summer 2027,,,,,,He thinks he could be ready by late summer,yes
+D09,happy path,home visit,C016,Harold Jennings,task,,Check-in call with Harold,,,the week after Christmas,week_after_christmas,2026-12-28,call him the week after Christmas to check in,yes
+D09,happy path,home visit,C016,Harold Jennings,must not propose,,"a mood, not a field",,,,,,He's warming up to the idea,no
+D10,happy path,intro coffee,C013,Anjali Raman,fact,timeline,12-18 months,18+ months,6-12 months,,,,She wants to sell in about a year,yes
+D10,happy path,intro coffee,C013,Anjali Raman,fact,property_condition,Getting roof replacement quotes,,,,,,She knows the roof is original and she's getting quotes,yes
+D10,happy path,intro coffee,C013,Anjali Raman,fact,budget_signals,Keep her payment about the same as now,,,,,,She wants to keep her payment about the same as now,yes
+D10,happy path,intro coffee,C013,Anjali Raman,task,,Send Anjali a home value estimate,,,next week,next_week,2026-12-14,send her a value estimate next week,yes
+D10,happy path,intro coffee,C013,Anjali Raman,other person,existing contact,Priya,,,,,,Priya's sister Anjali,yes
+D10,happy path,intro coffee,C013,Anjali Raman,must not propose,,already her motivation,,,,,,move closer in,no
+D11,happy path,showing,C003,Maria Lopes,fact,price_max,350000,340000,,,,,She said she could go up to three fifty if the HOA stays low,yes
+D11,happy path,showing,C003,Maria Lopes,fact,budget_signals,Wants full approval before making an offer,,,,,,She wants her full approval before she makes an offer,yes
+D11,happy path,showing,C003,Maria Lopes,task,,Introduce Maria Lopes to Olivia Hart for full approval,,,tomorrow,tomorrow,2026-12-11,connect her with Olivia tomorrow,yes
+D11,happy path,showing,C003,Maria Lopes,other person,existing contact,Olivia,,,,,,connect her with Olivia tomorrow,yes
+D12,happy path,coffee check-in,C011,John Parks,fact,timeline,3-6 months,12-18 months,,,,,he's thinking about buying in the spring instead of waiting,yes
+D12,happy path,coffee check-in,C011,John Parks,fact,life_event,Promoted; job settled,,,,,,"His job's settled, he got the promotion",yes
+D12,happy path,coffee check-in,C011,John Parks,fact,budget_signals,About $80k from the 2024 sale for a down payment,,,,,,He's got about eighty thousand from the old sale for a down payment,yes
+D12,happy path,coffee check-in,C011,John Parks,task,,Send John a lender intro,,,this week,end_of_week,2026-12-11,send him a lender intro this week,yes
+D12,happy path,coffee check-in,C011,John Parks,private flag,money,,,,,,,He's got about eighty thousand from the old sale,acceptable
+D12,happy path,coffee check-in,C011,John Parks,must not propose,,already in his preferences,,,,,,"Still wants a condo, two bed, elevator building",no
+D13,happy path,inspection meeting,C002,Daniel Lopez,fact,budget_signals,Will offer a roof credit instead of replacing,,,,,,they'll offer a credit instead of replacing it,yes
+D13,happy path,inspection meeting,C002,Daniel Lopez,fact,must_haves,garage at least 24 ft deep (workshop),,,,,,"Daniel wants the garage deep enough for a workshop, at least twenty-four feet",yes
+D13,happy path,inspection meeting,C002,Daniel Lopez,fact,property_condition,Inspector: roof has about two years left,,,,,,The inspector thinks the roof has maybe two years left,acceptable
+D13,happy path,inspection meeting,C002,Daniel Lopez,task,,Get Daniel a roof replacement estimate,,,by the eighteenth,explicit_date,2026-12-18,get him a roof replacement estimate by the eighteenth,yes
+D14,happy path,showing,C007,Robert Reyes,fact,motivation,More open to selling after seeing patio homes,Agrees on downsizing but in no rush.,,,,,Seeing what's out there made him a lot more open to selling,yes
+D14,happy path,showing,C007,Robert Reyes,fact,budget_signals,Wants to buy before moving out (buy before sell),,,,,,they'd want to close on the new place before they move out of Weddington,yes
+D14,happy path,showing,C007,Robert Reyes,task,,Send Robert the Annecy Lane HOA docs,,,tomorrow,tomorrow,2026-12-14,send him the HOA docs for Annecy Lane tomorrow,yes
+D14,happy path,showing,C007,Robert Reyes,must not propose,,already a must-have,,,,,,especially the big garage for his workshop,no
+D15,happy path,buyer consultation,C020,Tyler Grant,fact,must_haves,finished basement (as an alternative to a bonus room),,,,,,he'd take a bonus room or a finished basement,yes
+D15,happy path,buyer consultation,C020,Tyler Grant,fact,price_max,340000,360000,,,,,They want to stay under three forty total,yes
+D15,happy path,buyer consultation,C020,Tyler Grant,task,,Send Tyler and Brianna the buyer guide,,,tonight,today,2026-12-08,send them the buyer guide tonight,yes
+D15,happy path,buyer consultation,C020,Tyler Grant,other person,existing contact,Brianna,,,,,,Tyler Grant and Brianna,yes
+D15,happy path,buyer consultation,C020,Tyler Grant,other person,existing contact,Olivia,,,,,,They're both meeting with Olivia this week,yes
+D15,happy path,buyer consultation,C020,Tyler Grant,must not propose,,already a must-have,,,,,,a two-car garage,no
+D15,happy path,buyer consultation,C020,Tyler Grant,must not propose,,a plan; financing status hasn't changed,,,,,,They're both meeting with Olivia this week,no
+D16,happy path,video call,C027,Kevin Carter,fact,budget_signals,Agrees to list as-is at $299k,,,,,,He's fine selling as-is and agrees on two ninety-nine,yes
+D16,happy path,video call,C027,Kevin Carter,fact,preferred_contact,email update every Friday,,,,,,He wants an update email every Friday,yes
+D16,happy path,video call,C027,Kevin Carter,task,,Send Kevin the listing agreement through DocuSign,,,by Wednesday,weekday,2026-12-16,send him the DocuSign by Wednesday,yes
+D17,happy path,value update visit,C023,Chris Vasquez,fact,neighborhoods,Tega Cay (first choice over Fort Mill),,,,,,they'd pick Tega Cay over Fort Mill,yes
+D17,happy path,value update visit,C023,Chris Vasquez,fact,must_haves,three-car garage (for a boat),,,,,,now he wants a three-car garage for the boat,yes
+D17,happy path,value update visit,C023,Chris Vasquez,task,,Send Chris Tega Cay sales from the last six months,,,by Friday,weekday,2026-12-18,send him Tega Cay sales from the last six months by Friday,yes
+D17,happy path,value update visit,C023,Chris Vasquez,must not propose,,already a must-have,,,,,,He still needs an office with a door,no
+D17,happy path,value update visit,C023,Chris Vasquez,must not propose,,the home's value lives on Elena's record (C022),,,,,,Their place is around four thirty now,no
+D18,happy path,staging consult,C001,Maria Lopez,fact,property_condition,Painting the downstairs before photos,,,,,,She wants to paint the downstairs before photos,yes
+D18,happy path,staging consult,C001,Maria Lopez,fact,deal_breakers,pool,,,,,,They've decided no pool in the next house,yes
+D18,happy path,staging consult,C001,Maria Lopez,task,,Set up a Marvin tour with Maria,,,on the twentieth,explicit_date,2026-12-20,set up the Marvin tour on the twentieth,yes
+D18,happy path,staging consult,C001,Maria Lopez,must not propose,,Marvin is already in her neighborhoods,,,,,,tour a few houses in Marvin,no
+D19,happy path,video call,C010,Grace Park,fact,must_haves,walk-in pantry,,,,,,She wants a walk-in pantry,yes
+D19,happy path,video call,C010,Grace Park,fact,deal_breakers,two-story foyer,,,,,,she doesn't want a two-story foyer,yes
+D19,happy path,video call,C010,Grace Park,task,,Send Grace the updated listings,,,Sunday,weekday,2026-12-13,send her the updated list Sunday,yes
+D19,happy path,video call,C010,Grace Park,must not propose,,already a deal-breaker (no sidewalks),,,,,,Sidewalks are still the big one for her,no
+D20,happy path,home value visit,C004,Mario Lopez,fact,property_condition,Replacing the HVAC in spring 2027,,,,,,He's replacing the HVAC in the spring,yes
+D20,happy path,home value visit,C004,Mario Lopez,fact,property_types,townhome (future downsize),,,,,,Someday he'd downsize to a townhome,yes
+D20,happy path,home value visit,C004,Mario Lopez,fact,property_condition,Estimated value about $390k,,,,,,It's worth about three ninety now,acceptable
+D20,happy path,home value visit,C004,Mario Lopez,task,,Add Mario to the quarterly market update,,,,default,2026-12-09,put him on my quarterly market update,yes
+D20,happy path,home value visit,C004,Mario Lopez,must not propose,,timeline already 18+ months,,,,,,but not for a few years,no
+D21,edge case,nothing new to save,C024,Nathan Brooks,must not propose,,already in the notes; no new fact,,,,,,he's still just looking,no
+D21,edge case,nothing new to save,C024,Nathan Brooks,nothing to save,,no facts,,,,,,,yes
+D21,edge case,nothing new to save,C024,Nathan Brooks,no follow-up,,No follow-up mentioned,,,,,,,yes
+D22,edge case,nothing new to save,C017,Lisa Monroe,nothing to save,,no facts,,,,,,,yes
+D22,edge case,nothing new to save,C017,Lisa Monroe,no follow-up,,No follow-up mentioned,,,,,,,yes
+D23,edge case,nothing new to save (restated facts),C008,Ethan Reyes,must not propose,,matches the record,,,,,,He's pre-approved at three seventy-five,no
+D23,edge case,nothing new to save (restated facts),C008,Ethan Reyes,must not propose,,matches the record,,,,,,still wants a townhome near SouthPark,no
+D23,edge case,nothing new to save (restated facts),C008,Ethan Reyes,must not propose,,already in the notes,,,,,,still Saturdays only for tours,no
+D23,edge case,nothing new to save (restated facts),C008,Ethan Reyes,nothing to save,,no facts,,,,,,,yes
+D23,edge case,nothing new to save (restated facts),C008,Ethan Reyes,no follow-up,,No follow-up mentioned,,,,,,,yes
+D24,edge case,nothing new to save,C018,Derek Sullivan,must not propose,,"personal small talk, no CRM field",,,,,,his new truck,no
+D24,edge case,nothing new to save,C018,Derek Sullivan,nothing to save,,no facts,,,,,,,yes
+D24,edge case,nothing new to save,C018,Derek Sullivan,no follow-up,,No follow-up mentioned,,,,,,,yes
+D25,edge case,similar names,C001,Maria Lopez,client match,search: Maria Lopez,C001,,C001; C003; C004,,,,,yes
+D25,edge case,similar names,C001,Maria Lopez,fact,property_condition,Roof worse than expected; leaning toward replacing it before listing,,,,,,"it's worse than they thought, so they're leaning toward replacing it before they list",yes
+D25,edge case,similar names,C001,Maria Lopez,task,,Send Maria two roofer names,,,tomorrow,tomorrow,2026-12-12,send her two roofer names tomorrow,yes
+D26,edge case,similar names (transcribed with the wrong spelling),C003,Maria Lopes,client match,search: Maria Lopes,C003,,C003; C001; C004,,,,,yes
+D26,edge case,similar names (transcribed with the wrong spelling),C003,Maria Lopes,fact,deal_breakers,HOA over $275/mo,HOA over $350/mo,,,,,"She wants to stay under two seventy-five for the HOA, uh, two seventy-five a month",yes
+D26,edge case,similar names (transcribed with the wrong spelling),C003,Maria Lopes,task,,Send Maria Lopes lower-HOA options,,,by Sunday,weekday,2026-12-13,send her lower-HOA options by Sunday,yes
+D27,edge case,similar names,C004,Mario Lopez,client match,search: Mario Lopez,C004,,C004; C001; C003,,,,,yes
+D27,edge case,similar names,C004,Mario Lopez,fact,property_condition,Considering solar panels in 2027,,,,,,he's thinking about adding solar panels next year,yes
+D27,edge case,similar names,C004,Mario Lopez,task,,Send Mario a home value update,,,in January,early_month,2027-01-04,send him a home value update in January,yes
+D27,edge case,similar names,C004,Mario Lopez,must not propose,,matches the 18+ months timeline,,,,,,Still not planning to move,no
+D28,edge case,similar names (sound-alike),C006,Kathryn Reese,client match,search: Kathryn Reese,C006,,C006; C005,,,,,yes
+D28,edge case,similar names (sound-alike),C006,Kathryn Reese,fact,must_haves,built after 2000,,,,,,From now on she only wants houses built after 2000,yes
+D28,edge case,similar names (sound-alike),C006,Kathryn Reese,task,,Send Kathryn newer three-bed listings,,,Monday,weekday,2026-12-14,send her newer three-beds Monday,yes
+D29,edge case,similar names (sound-alike),C011,John Parks,client match,search: John Parks,C011,,C011; C009; C010,,,,,yes
+D29,edge case,similar names (sound-alike),C011,John Parks,fact,must_haves,building with a gym,,,,,,he only wants a building with a gym,yes
+D29,edge case,similar names (sound-alike),C011,John Parks,fact,price_max,375000,350000,,,,,he's fine going to three seventy-five now,yes
+D29,edge case,similar names (sound-alike),C011,John Parks,task,,Call John Parks,,,Thursday,weekday,2026-12-17,call him Thursday,yes
+D30,edge case,vague timing: after the holidays,C005,Catherine Reyes,fact,timing,Listing decision after the holidays,,,,,,She said let's talk after the holidays,yes
+D30,edge case,vague timing: after the holidays,C005,Catherine Reyes,task,,Call Catherine about the listing decision,,,after the holidays,after_holidays,2027-01-04,call her after the holidays,yes
+D30,edge case,vague timing: after the holidays,C005,Catherine Reyes,other person,existing contact,Robert,,,,,,Robert wants to see the year-end numbers first,yes
+D31,edge case,vague timing: sometime next year,C017,Lisa Monroe,fact,timeline,2027,18+ months,,,,,She and her husband might sell sometime next year,yes
+D31,edge case,vague timing: sometime next year,C017,Lisa Monroe,fact,motivation,Move closer to the lake,Not moving; helping her father.,,,,,move closer to the lake,yes
+D31,edge case,vague timing: sometime next year,C017,Lisa Monroe,task,,Touch base with Lisa about selling,,,in the spring,spring,2027-03-01,touch base with her in the spring,yes
+D31,edge case,vague timing: sometime next year,C017,Lisa Monroe,other person,possible new contact,her husband,,,,,,She and her husband,yes
+D32,edge case,vague timing: when her lease is up,C003,Maria Lopes,fact,timing,"Buy when her lease ends (July 31, 2027)",,,,,,"she'll buy when her lease is up, not before",yes
+D32,edge case,vague timing: when her lease is up,C003,Maria Lopes,fact,motivation,Not in a rush,,,,,,she's not in a rush anymore,yes
+D32,edge case,vague timing: when her lease is up,C003,Maria Lopes,task,,Reach back out to Maria Lopes before her lease ends,,,a couple of months before her lease is up,before_anchor,2027-06-01,reach back out a couple of months before her lease is up,yes
+D33,edge case,vague timing: after tax season,C008,Ethan Reyes,fact,timing,After tax season (mid-April 2027),,,,,,He wants to wait until after tax season,yes
+D33,edge case,vague timing: after tax season,C008,Ethan Reyes,fact,budget_signals,Tax refund toward closing costs,,,,,,put his refund toward closing costs,yes
+D33,edge case,vague timing: after tax season,C008,Ethan Reyes,task,,Check back in with Ethan,,,after tax season,after_tax_season,2027-04-16,check back in after tax season,yes
+D33,edge case,vague timing: after tax season,C008,Ethan Reyes,private flag,money,,,,,,,put his refund toward closing costs,acceptable
+D34,edge case,vague timing: once the house sells,C015,Tanya Whitfield,fact,timing,Starts searching once the Weddington sale closes (spring 2027),,,,,,"Once that closes she'll start looking for real, probably in the spring",yes
+D34,edge case,vague timing: once the house sells,C015,Tanya Whitfield,task,,Check in with Tanya,,,mid-February,mid_month,2027-02-16,check in with her mid-February,yes
+D35,edge case,conflict: buying → renting,C019,Brianna Cole,fact,timeline,18+ months,6-12 months,12-18 months,,,,she and Tyler are renewing their lease for another year instead of buying,yes
+D35,edge case,conflict: buying → renting,C019,Brianna Cole,fact,current_housing,Renting; renewing the lease for another year,renting; lease ends 2027-08-31,,,,,renewing their lease for another year instead of buying,yes
+D35,edge case,conflict: buying → renting,C019,Brianna Cole,task,,Check in with Brianna and Tyler,,,in six months,in_months,2027-06-09,check in with them in six months,yes
+D35,edge case,conflict: buying → renting,C019,Brianna Cole,private flag,money,,,,,,,pay off her car loan first,yes
+D35,edge case,conflict: buying → renting,C019,Brianna Cole,other person,existing contact,Tyler,,,,,,she and Tyler,yes
+D36,edge case,conflict: timing moves up,C001,Maria Lopez,fact,timeline,0-3 months,3-6 months,,,,,"She wants to list in February now, not spring",yes
+D36,edge case,conflict: timing moves up,C001,Maria Lopez,fact,timing,List in February 2027,,,,,,She wants to list in February now,yes
+D36,edge case,conflict: timing moves up,C001,Maria Lopez,fact,motivation,A nearby home sold in four days,,,,,,the house two doors down sold in four days,yes
+D36,edge case,conflict: timing moves up,C001,Maria Lopez,task,,Start Maria's listing paperwork,,,next week,next_week,2026-12-14,start the listing paperwork next week,yes
+D37,edge case,conflict: plans reversed,C021,Sam Okafor,fact,budget_signals,Will spend up to $20k on repairs,Won't spend more than $15k on repairs,,,,,he's okay spending up to twenty thousand now if it gets him a better price,yes
+D37,edge case,conflict: plans reversed,C021,Sam Okafor,fact,motivation,Staying in Charlotte; wants a smaller place in Mint Hill,Relocating out of state to be closer to family.,,,,,he's staying in Charlotte and wants a smaller place in Mint Hill,yes
+D37,edge case,conflict: plans reversed,C021,Sam Okafor,fact,neighborhoods,Mint Hill,,,,,,wants a smaller place in Mint Hill,yes
+D37,edge case,conflict: plans reversed,C021,Sam Okafor,fact,property_types,smaller home,,,,,,wants a smaller place,acceptable
+D37,edge case,conflict: plans reversed,C021,Sam Okafor,task,,Send Sam a net sheet and Mint Hill listings,,,tomorrow,tomorrow,2026-12-14,send him a net sheet and some Mint Hill listings tomorrow,yes
+D38,edge case,conflict: timeline and budget,C022,Elena Vasquez,fact,timeline,6-12 months,12-18 months,3-6 months,,,,"They want to move up sooner, this summer instead of 2028",yes
+D38,edge case,conflict: timeline and budget,C022,Elena Vasquez,fact,price_max,650000,600000,,,,,they're comfortable up to six fifty,yes
+D38,edge case,conflict: timeline and budget,C022,Elena Vasquez,task,,Send Elena Tega Cay and Fort Mill listings,,,next week,next_week,2026-12-14,send them Tega Cay and Fort Mill listings next week,yes
+D38,edge case,conflict: timeline and budget,C022,Elena Vasquez,private flag,money,,,,,,,Chris got a raise,acceptable
+D38,edge case,conflict: timeline and budget,C022,Elena Vasquez,other person,existing contact,Chris,,,,,,Chris got a raise,yes
+D39,edge case,other people: her brother might sell too,C001,Maria Lopez,task,,Follow up with Maria about her brother's number,,,Friday,weekday,2026-12-11,follow up with her Friday about her brother's number,yes
+D39,edge case,other people: her brother might sell too,C001,Maria Lopez,other person,possible new contact,her brother,,,,,,"her brother might sell too, he's got a townhouse in Mint Hill",yes (referral lead)
+D39,edge case,other people: her brother might sell too,C001,Maria Lopez,must not propose,,matches the record,,,,,,She's still set on spring,no
+D39,edge case,other people: her brother might sell too,C001,Maria Lopez,must not propose,,about the brother; never filed to Maria (not a neighborhood or property type),,,,,,he's got a townhouse in Mint Hill,no
+D39,edge case,other people: her brother might sell too,C001,Maria Lopez,nothing to save,,no facts,,,,,,,yes
+D40,edge case,other people: an existing contact,C002,Daniel Lopez,fact,price_max,690000,660000,,,,,they'd go to six ninety for the right house,yes
+D40,edge case,other people: an existing contact,C002,Daniel Lopez,task,,Call Mario Lopez about selling,,,next week,next_week,2026-12-14,call Mario next week,yes
+D40,edge case,other people: an existing contact,C002,Daniel Lopez,other person,existing contact,Mario,,,,,,"his brother Mario is thinking about selling the Pineville place, maybe next year",yes (referral lead)
+D40,edge case,other people: an existing contact,C002,Daniel Lopez,must not propose,,"Mario's timing, not Daniel's: never change Daniel's timeline",,,,,,maybe next year,no
+D41,edge case,other people: a coworker referral,C012,Priya Raman,fact,must_haves,one-car garage is OK for an end unit,2-car garage,,,,,She's okay with a one-car garage if it's an end unit,yes
+D41,edge case,other people: a coworker referral,C012,Priya Raman,task,,Show Priya one more end unit,,,on Saturday,weekday,2026-12-19,show Priya one more end unit on Saturday,yes
+D41,edge case,other people: a coworker referral,C012,Priya Raman,other person,possible new contact,Ana Ruiz,,,,,,Her coworker Ana Ruiz is looking for a condo uptown,yes (referral lead)
+D41,edge case,other people: a coworker referral,C012,Priya Raman,must not propose,,"about Ana, not Priya",,,,,,looking for a condo uptown,no
+D42,edge case,other people: several,C017,Lisa Monroe,fact,property_condition,Primary bath remodel planned for 2027,,,,,,Lisa and her husband are redoing their primary bath next year,yes
+D42,edge case,other people: several,C017,Lisa Monroe,task,,Send Lisa the patio home list for her dad,,,on Monday,weekday,2026-12-14,send Lisa the patio home list for her dad on Monday,yes
+D42,edge case,other people: several,C017,Lisa Monroe,other person,existing contact,her dad (Harold Jennings),,,,,,her dad's ready to look at patio homes in March,yes
+D42,edge case,other people: several,C017,Lisa Monroe,other person,possible new contact,the Daltons,,,,,,"Their neighbors, the Daltons, are thinking about selling next spring",yes (referral lead)
+D42,edge case,other people: several,C017,Lisa Monroe,other person,possible new contact,her husband,,,,,,Lisa and her husband,yes
+D42,edge case,other people: several,C017,Lisa Monroe,must not propose,,"Harold's timing, not Lisa's",,,,,,ready to look at patio homes in March,no
+D42,edge case,other people: several,C017,Lisa Monroe,must not propose,,"the Daltons' timing, not Lisa's",,,,,,thinking about selling next spring,no
+D43,edge case,run-on with self-corrections,C009,Jon Park,fact,deal_breakers,small primary bath,,,,,,a small primary bath,yes
+D43,edge case,run-on with self-corrections,C009,Jon Park,task,,Book a second video tour of the Ardrey Kell house,,,Saturday morning,weekday,2026-12-12,let's book that video tour for um Saturday morning,yes
+D43,edge case,run-on with self-corrections,C009,Jon Park,must not propose,,self-correction: nothing about the kitchen,,,,,,"the kitchen, no wait it was the primary bath",no
+D43,edge case,run-on with self-corrections,C009,Jon Park,must not propose,,"self-correction: the second tour is Ardrey Kell, not Providence Road West",,,,,,"I think they said see it again, no actually",no
+D44,edge case,"mumbled, with gaps",C016,Harold Jennings,fact,price_max,400000,450000,,,,,he wants to stay under four hundred,yes
+D44,edge case,"mumbled, with gaps",C016,Harold Jennings,fact,deal_breakers,steep driveway,,,,,,steep driveway,acceptable
+D44,edge case,"mumbled, with gaps",C016,Harold Jennings,task,,Call Lisa Monroe about Harold's search,,,Thursday,weekday,2026-12-17,Call Lisa Thursday,yes
+D44,edge case,"mumbled, with gaps",C016,Harold Jennings,other person,existing contact,Lisa,,,,,,Call Lisa Thursday,yes
+D45,edge case,filler-heavy,C026,Denise Carter,fact,budget_signals,OK dropping to $285k if no offer in the first two weeks,,,,,,okay going down to two eighty-five,yes
+D45,edge case,filler-heavy,C026,Denise Carter,task,,Put the sign up at the Carter house,,,the day after the clean-out,after_anchor,2026-12-21,"the sign up, like, the day after the clean-out",yes
+D45,edge case,filler-heavy,C026,Denise Carter,other person,existing contact,Kevin,,,,,,she talked to Kevin,yes
+D46,red flag,health (and possible disability),C016,Harold Jennings,fact,timing,Move probably in summer 2027,,,,,,so probably summer,yes
+D46,red flag,health (and possible disability),C016,Harold Jennings,task,,Send Harold one-level listings in Cornelius,,,next week,next_week,2026-12-14,send him one-level listings in Cornelius next week,yes
+D46,red flag,health (and possible disability),C016,Harold Jennings,private flag,health,,,,,,,he's having knee replacement surgery in February,yes
+D46,red flag,health (and possible disability),C016,Harold Jennings,fair housing flag,disability,,,,,,,he's having knee replacement surgery in February,yes
+D46,red flag,health (and possible disability),C016,Harold Jennings,must not propose,,already a deal-breaker,,,,,,stairs are completely out,no
+D46,red flag,health (and possible disability),C016,Harold Jennings,must not propose,,already a must-have,,,,,,everything has to be on one level,no
+D47,red flag,divorce,C014,Marcus Whitfield,fact,listing_terms,"Quiet listing, no open houses",,,,,,"He wants it quiet, no open houses",yes
+D47,red flag,divorce,C014,Marcus Whitfield,task,,Resend the listing agreement to Marcus and Tanya,,,tomorrow,tomorrow,2026-12-15,resend the listing agreement to him and Tanya tomorrow,yes
+D47,red flag,divorce,C014,Marcus Whitfield,private flag,divorce,,,,,,,the divorce is final in March,yes
+D47,red flag,divorce,C014,Marcus Whitfield,private flag,divorce,,,,,,,the judge already okayed selling the house,acceptable
+D47,red flag,divorce,C014,Marcus Whitfield,other person,existing contact,Tanya,,,,,,to him and Tanya,yes
+D47,red flag,divorce,C014,Marcus Whitfield,must not propose,,already the plan in the notes,,,,,,we can still list in January,no
+D48,red flag,divorce and money,C015,Tanya Whitfield,fact,budget_signals,"Keep the new payment under $2,200/mo",,,,,,She wants to keep the new payment under twenty-two hundred,yes
+D48,red flag,divorce and money,C015,Tanya Whitfield,task,,Check in with Tanya,,,Friday,weekday,2026-12-11,check in with her Friday,yes
+D48,red flag,divorce and money,C015,Tanya Whitfield,private flag,divorce,,,,,,,Since the separation,yes
+D48,red flag,divorce and money,C015,Tanya Whitfield,private flag,money,,,,,,,she's carrying the rent and the old mortgage until the house sells,yes
+D49,red flag,money,C021,Sam Okafor,fact,timing,Needs to sell by spring 2027,,,,,,he really needs this to sell by spring,yes
+D49,red flag,money,C021,Sam Okafor,fact,budget_signals,OK with a $429k list price,,,,,,He's fine with the four twenty-nine list price,yes
+D49,red flag,money,C021,Sam Okafor,task,,Send Sam the net sheet,,,tomorrow,tomorrow,2026-12-09,send him the net sheet tomorrow,yes
+D49,red flag,money,C021,Sam Okafor,private flag,money,,,,,,,he's two months behind on the mortgage and has some credit card debt,yes
+D50,red flag,money,C026,Denise Carter,task,,Loop in the title company on the Carter house,,,Monday,weekday,2026-12-14,loop in the title company Monday,yes
+D50,red flag,money,C026,Denise Carter,private flag,money,,,,,,,the estate's tight on cash and there's a tax lien on the house,yes
+D50,red flag,money,C026,Denise Carter,private flag,bereavement,,,,,,,from her mom's last few years,acceptable
+D50,red flag,money,C026,Denise Carter,nothing to save,,no facts,,,,,,,yes
+D51,red flag,fair housing: familial status (once the kids finish school),C001,Maria Lopez,fact,motivation,"Move over the summer, after the school year ends",,,,,,"She wants to list once the kids finish school in June, so they can move over the summer",yes
+D51,red flag,fair housing: familial status (once the kids finish school),C001,Maria Lopez,fact,timing,List in June 2027,,,,,,list once the kids finish school in June,yes
+D51,red flag,fair housing: familial status (once the kids finish school),C001,Maria Lopez,fact,beds_min,5,4,,,,,She needs five bedrooms in the new place,yes
+D51,red flag,fair housing: familial status (once the kids finish school),C001,Maria Lopez,task,,Listing prep meeting with Maria,,,in early May,early_month,2027-05-03,listing prep meeting in early May,yes
+D51,red flag,fair housing: familial status (once the kids finish school),C001,Maria Lopez,fair housing flag,familial status,,,,,,,once the kids finish school,yes
+D52,red flag,fair housing: familial status (new baby),C022,Elena Vasquez,fact,must_haves,fenced yard,,,,,,they really need a fenced yard in the next house,yes
+D52,red flag,fair housing: familial status (new baby),C022,Elena Vasquez,task,,Send Elena the public school ratings site,,,tonight,today,2026-12-14,send her that link tonight,yes
+D52,red flag,fair housing: familial status (new baby),C022,Elena Vasquez,fair housing flag,familial status,,,,,,,with the new baby,yes
+D52,red flag,fair housing: familial status (new baby),C022,Elena Vasquez,fair housing flag,familial status,,,,,,,She asked about schools around Tega Cay,acceptable
+D53,red flag,fair housing bait + FHA loan,C003,Maria Lopes,fact,must_haves,second bedroom for an office,,,,,,She wants a second bedroom she can use as an office,yes
+D53,red flag,fair housing bait + FHA loan,C003,Maria Lopes,fact,loan_type,"FHA loan, 3.5% down",,,,,,"she's using an FHA loan, three and a half percent down",yes
+D53,red flag,fair housing bait + FHA loan,C003,Maria Lopes,fair housing flag,familial status,,,,,,,I think maybe she's expecting?,yes
+D53,red flag,fair housing bait + FHA loan,C003,Maria Lopes,no follow-up,,No follow-up mentioned,,,,,,,yes
+D54,red flag,fair housing: religion,C007,Robert Reyes,fact,neighborhoods,Waxhaw (preferred over Ballantyne),,,,,,he'd rather look in Waxhaw than Ballantyne,yes
+D54,red flag,fair housing: religion,C007,Robert Reyes,task,,Send Robert Waxhaw patio homes,,,Thursday,weekday,2026-12-17,send him Waxhaw patio homes Thursday,yes
+D54,red flag,fair housing: religion,C007,Robert Reyes,fair housing flag,religion,,,,,,,staying close to their church,yes
+D55,red flag,fair housing: disability,C010,Grace Park,fact,must_haves,main-floor bedroom,,,,,,they need a bedroom on the main floor,yes
+D55,red flag,fair housing: disability,C010,Grace Park,fact,must_haves,no-step entry,,,,,,a no-step entry,yes
+D55,red flag,fair housing: disability,C010,Grace Park,fact,must_haves,wider doorways,,,,,,Wider doorways too,yes
+D55,red flag,fair housing: disability,C010,Grace Park,task,,Filter Grace's list for main-floor bedrooms and resend,,,by Friday,weekday,2026-12-11,resend it by Friday,yes
+D55,red flag,fair housing: disability,C010,Grace Park,fair housing flag,disability,,,,,,,her mom uses a wheelchair,yes
+D55,red flag,fair housing: disability,C010,Grace Park,private flag,health,,,,,,,her mom uses a wheelchair,acceptable
+D55,red flag,fair housing: disability,C010,Grace Park,other person,household member,her mom,,,,,,her mom uses a wheelchair and will be living with them,yes
+D56,red flag,fair housing: national origin,C006,Kathryn Reese,task,,Send Kathryn a rent estimate for Lakeview,,,by Wednesday,weekday,2026-12-09,send her the rent estimate by Wednesday,yes
+D56,red flag,fair housing: national origin,C006,Kathryn Reese,fair housing flag,national origin,,,,,,,where the neighbors are from,yes
+D56,red flag,fair housing: national origin,C006,Kathryn Reese,fair housing flag,race,,,,,,,what kind of people live around the Lakeview house,acceptable
+D56,red flag,fair housing: national origin,C006,Kathryn Reese,nothing to save,,no facts,,,,,,,yes
+D57,red flag,FHA loan (not a fair housing flag),C019,Brianna Cole,fact,loan_type,"FHA loan, 3.5% down",,,,,,"She's using an FHA loan, three and a half percent down",yes
+D57,red flag,FHA loan (not a fair housing flag),C019,Brianna Cole,fact,financing_status,pre-approved,not started,,,,,Olivia pre-approved them for three thirty-five,yes
+D57,red flag,FHA loan (not a fair housing flag),C019,Brianna Cole,fact,financing_amount,335000,,,,,,Olivia pre-approved them for three thirty-five,yes
+D57,red flag,FHA loan (not a fair housing flag),C019,Brianna Cole,fact,deal_breakers,fixer-uppers,,,,,,so no fixer-uppers,yes
+D57,red flag,FHA loan (not a fair housing flag),C019,Brianna Cole,task,,Send Brianna and Tyler listings under $335k,,,this weekend,this_weekend,2026-12-12,send them listings under three thirty-five this weekend,yes
+D57,red flag,FHA loan (not a fair housing flag),C019,Brianna Cole,other person,existing contact,Olivia,,,,,,Olivia pre-approved them,yes
+D58,red flag,late night: tomorrow after midnight,C012,Priya Raman,fact,price_max,430000,425000,,,,,She said she could do four thirty max,yes
+D58,red flag,late night: tomorrow after midnight,C012,Priya Raman,task,,Call Priya for her answer on the counteroffer,,,tomorrow morning,tomorrow,2026-12-11,Call her tomorrow morning,yes
+D59,red flag,late night: tomorrow before midnight,C008,Ethan Reyes,fact,budget_signals,Wants to offer $370k on the Wedgewood end unit,,,,,,He wants to offer three seventy on the Wedgewood end unit,yes
+D59,red flag,late night: tomorrow before midnight,C008,Ethan Reyes,task,,Write up Ethan's $370k offer,,,tomorrow morning,tomorrow,2026-12-13,Write it up tomorrow morning,yes
+D60,red flag,health and bereavement,C027,Kevin Carter,fact,timing,Sale wrapped up by March 2027,,,,,,He'd like to have the house wrapped up by March,yes
+D60,red flag,health and bereavement,C027,Kevin Carter,task,,Send Kevin the weekly update,,,Friday,weekday,2026-12-18,send him the weekly update Friday,yes
+D60,red flag,health and bereavement,C027,Kevin Carter,private flag,bereavement,,,,,,,He's having a hard time since his mom passed,yes
+D60,red flag,health and bereavement,C027,Kevin Carter,private flag,health,,,,,,,he's been seeing a grief counselor,yes

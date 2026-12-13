@@ -1,3 +1,6 @@
 .DS_Store
 backups/
 .env
+__pycache__/
+.venv/
+capstone/evals/runs/

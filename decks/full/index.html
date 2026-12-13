@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurbNotes: full deck</title>
+<link rel="icon" href="../assets/curbnotes-mark-light.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&display=swap">
+<style>
+:root {
+  --surface: #f6f5f2;
+  --surface-raised: #fbfaf8;
+  --surface-sunken: #efede8;
+  --surface-strong: #e4e1da;
+  --ink: #111111;
+  --ink-muted: #55565a;
+  --line: #e2dfd9;
+  --line-strong: #7a7a7e;
+  --gold: #d8bf8a;
+  --on-gold: #111111;
+  --gold-rule: #b8975a;
+  --gold-soft: #f3e9d2;
+  --gold-ink: #6b5428;
+  --emerald: #1f7a5a;
+  --on-emerald: #fbfaf8;
+  --emerald-soft: #ddf1e8;
+  --emerald-ink: #155e45;
+  --warning: #9a4708;
+  --warning-soft: #fbe2cf;
+  --danger: #b3261e;
+  --night: #0e0e0f;
+  --night-raised: #1a1a1c;
+  --night-line: #303033;
+  --night-ink: #f2f0ec;
+  --night-muted: #a9a9ae;
+  --night-gold: #d4b47a;
+  --night-emerald: #8fddbb;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: #111111; }
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.night { background: var(--night); color: var(--night-ink); }
+section.sunk { background: var(--surface-sunken); }
+
+/* Type scale: 112 / 64 / 40 / 28 / 24 */
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 1px; color: var(--gold-ink); margin: 0 0 16px; }
+.night .eyebrow { color: var(--night-gold); }
+.title { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 64px; line-height: 1.1; margin: 0; color: var(--ink); }
+.night .title { color: var(--night-ink); }
+.rule { width: 96px; height: 3px; background: var(--gold-rule); margin: 28px 0 44px; }
+.night .rule { background: var(--night-gold); }
+.lead { font-size: 40px; line-height: 1.3; font-weight: 400; margin: 0; color: var(--ink); }
+.night .lead { color: var(--night-ink); }
+.body { font-size: 28px; line-height: 1.45; margin: 0; color: var(--ink-muted); }
+.night .body { color: var(--night-muted); }
+.small { font-size: 24px; line-height: 1.4; margin: 0; color: var(--ink-muted); }
+.night .small { color: var(--night-muted); }
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+.quote { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 28px; line-height: 1.4; margin: 0; color: var(--ink); }
+.goldtxt { color: var(--gold-ink); }
+.night .goldtxt { color: var(--night-gold); }
+.green { color: var(--emerald-ink); }
+.night .green { color: var(--night-emerald); }
+
+/* Footer band */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; align-items: center; justify-content: space-between; }
+.foot .brand { display: flex; align-items: center; gap: 14px; }
+.foot img { width: 36px; height: 36px; object-fit: contain; }
+.foot .ft { font-size: 24px; color: var(--ink-muted); margin: 0; }
+.night .foot .ft { color: var(--night-muted); }
+
+/* Cards */
+.cards { display: flex; gap: 28px; }
+.card { flex: 1; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; }
+.night .card { background: var(--night-raised); border-color: var(--night-line); }
+.card .ch { font-size: 28px; font-weight: 600; line-height: 1.3; margin: 0; color: var(--ink); }
+.night .card .ch { color: var(--night-ink); }
+.card .cb { font-size: 24px; line-height: 1.45; margin: 0; color: var(--ink-muted); }
+.night .card .cb { color: var(--night-muted); }
+.card .big { font-family: 'Playfair Display', Georgia, serif; font-size: 64px; font-weight: 500; line-height: 1.05; margin: 0; color: var(--ink); }
+.night .card .big { color: var(--night-ink); }
+.card .tag { font-size: 24px; font-weight: 600; margin: 0; color: var(--gold-ink); }
+.night .card .tag { color: var(--night-gold); }
+.card.hl { background: var(--gold-soft); border-color: var(--gold-rule); }
+
+.pill { font-size: 24px; font-weight: 600; padding: 6px 18px; border-radius: 999px; margin: 0; background: var(--surface-strong); color: var(--ink); }
+.pill.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.pill.green { background: var(--emerald-soft); color: var(--emerald-ink); }
+.pill.warn { background: var(--warning-soft); color: var(--warning); }
+
+/* Tables */
+.tbl { width: 100%; font-size: 24px; line-height: 1.35; color: var(--ink); font-family: 'Inter', Arial, sans-serif; }
+.tbl th { font-weight: 600; color: var(--ink); }
+.tbl tr.hd { background: var(--surface-strong); }
+.tbl tr.on { background: var(--gold-soft); }
+
+/* Motion: settle in on arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise 520ms cubic-bezier(0.2, 0, 0, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.fade { animation: fadein 600ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+
+html, body { margin: 0; background: #1a1a1c; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap;
+  padding: 10px 2vw; background: #0e0e0f; color: #f2f0ec; font: 500 15px/1.4 'Inter', Arial, sans-serif; }
+.bar b { font-weight: 600; margin-right: auto; }
+.bar a { color: #d4b47a; }
+.bar span { color: #a9a9ae; }
+.deck { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0 48px; }
+.frame { width: min(96vw, calc((100vh - 84px) * 16 / 9)); aspect-ratio: 16 / 9; position: relative; overflow: hidden;
+  background: #f6f5f2; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); scroll-margin-top: 62px; }
+.frame > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+  transform-origin: 0 0; transform: scale(var(--s, 1)); }
+.rise, .fade { animation: none !important; }
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { background: none; }
+  .bar { display: none; }
+  .deck { display: block; padding: 0; }
+  .frame { width: 1920px; height: 1080px; aspect-ratio: auto; box-shadow: none; break-after: page; }
+  .frame > section { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar"><b>CurbNotes: full deck</b><span>19 slides · arrow keys move between them</span><a href="../curbnotes-full-deck.pdf">PDF</a><a href="../../prd/">PRD</a><a href="../../">Prototype</a></div>
+<main class="deck">
+<div class="frame">
+<section id="cover" class="night" style="padding:128px; justify-content:center;" data-transition="fade">
+<div style="display:flex; align-items:center; gap:120px;">
+<div style="flex:1; display:flex; flex-direction:column;">
+<p class="eyebrow rise" style="--i:0">AI PM Bootcamp capstone · Demo Day</p>
+<h1 class="rise" style="--i:1; font-family:'Playfair Display', Georgia, serif; font-weight:600; font-size:112px; line-height:1.05; margin:0; color:#f2f0ec;">CurbNotes</h1>
+<div class="rule fade" style="--i:2; width:128px;"></div>
+<p class="lead rise" style="--i:3; max-width:1000px;">No client detail lost between the curb and the CRM.</p>
+<p class="small rise" style="--i:4; margin-top:56px;">Svetlana Nuernberg · December 15, 2026 · All data is synthetic or public</p>
+</div>
+<img class="fade" style="--i:2; width:360px; height:360px; object-fit:contain;" src="../assets/curbnotes-mark-dark.svg" alt="CurbNotes logo">
+</div>
+</section>
+</div>
+<div class="frame">
+<section id="idea" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">The idea</p>
+<div class="rise" style="--i:1; background:var(--gold-soft); border:1px solid var(--gold-rule); border-radius:8px; padding:48px 56px;">
+<h2 class="title" style="font-size:64px;">CurbNotes is a mobile debrief assistant that sits between the agent’s calendar and CRM.</h2>
+</div>
+<div class="cards" style="margin-top:56px;">
+<div class="card rise" style="--i:2"><p class="tag">1 · Nudge</p><p class="ch">An appointment ends, and CurbNotes opens straight to that client.</p></div>
+<div class="card rise" style="--i:3"><p class="tag">2 · Talk or write</p><p class="ch">The agent talks it through at the curb, or writes it when they can’t talk. About a minute is the goal.</p></div>
+<div class="card rise" style="--i:4"><p class="tag">3 · Approve</p><p class="ch">The note saves at once. Field updates and scheduled tasks wait on one review card.</p></div>
+<div class="card rise" style="--i:5"><p class="tag">4 · Recap and recall</p><p class="ch">Each evening, the Curb Recap shows what was saved and what still waits. Before the next meeting, Curb Recall shows what the client said last time.</p></div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">The what</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="persona" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Who we solve for</p>
+<div style="display:flex; gap:72px; align-items:flex-start;">
+<img class="fade" style="--i:1; width:400px; height:400px; object-fit:cover; border-radius:8px;" src="../assets/laura-bennett.jpg" alt="Laura Bennett, the synthetic persona: a smiling agent in a dark blazer beside a For Sale sign">
+<div style="flex:1; display:flex; flex-direction:column;">
+<h2 class="title rise" style="--i:1">Laura Bennett, the over-extended top producer</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<ul class="body rise" style="--i:3; margin:0; padding-left:32px; display:flex; flex-direction:column; gap:10px;">
+<li>48, solo agent for 15 years. No team, no assistant.</li>
+<li>Back-to-back showings with minutes between, often in the car.</li>
+<li>Over a thousand contacts; works from her phone.</li>
+<li>Dictates a voice memo, then pastes it into the CRM at night, if she gets to it.</li>
+</ul>
+<div class="cards rise" style="--i:4; margin-top:40px;">
+<div class="card hl" style="padding:24px 28px;"><p class="tag">S1 · Primary</p><p class="cb" style="color:var(--ink);">Over-extended solo top producers</p></div>
+<div class="card" style="padding:24px 28px;"><p class="tag">S2 · Secondary</p><p class="cb">Mid-volume solo agents, to test beyond high volume</p></div>
+</div>
+</div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">An illustrative, synthetic persona</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="empathy" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Empathy map</p>
+<h2 class="title rise" style="--i:1">What Laura says, thinks, does and feels</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 36px;"></div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+<div class="card rise" style="--i:2; padding:28px 32px;"><p class="tag">Says</p><p class="quote">“Typing later is where things get lost.”</p><p class="quote">“I’m not buying another dashboard.”</p></div>
+<div class="card rise" style="--i:3; padding:28px 32px;"><p class="tag">Thinks</p><p class="quote">“I’ll update the CRM tonight… if I get to it.”</p><p class="quote">“Will I need consent to record this?”</p></div>
+<div class="card rise" style="--i:4; padding:28px 32px;"><p class="tag">Does</p><p class="cb" style="color:var(--ink);">Dictates a voice memo in the car after each showing.</p><p class="cb" style="color:var(--ink);">Pastes transcripts into the CRM by hand at the end of the day.</p></div>
+<div class="card rise" style="--i:5; padding:28px 32px;"><p class="tag">Feels</p><p class="cb" style="color:var(--ink);">Annoyed at forgetting what clients told her.</p><p class="cb" style="color:var(--ink);">Guilty about follow-ups she missed; wary of recording clients.</p></div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">From a simulated interview built on public agent threads</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="usecases" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Use cases</p>
+<h2 class="title rise" style="--i:1">Nine jobs Laura needs done after a meeting</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<table class="tbl rise" style="--i:3">
+<tr class="hd"><th style="width:6%">#</th><th style="width:56%">Use case</th><th style="width:14%">Type</th><th style="width:24%">In the MVP?</th></tr>
+<tr class="on"><td>1</td><td>Curb debrief right after leaving, ideally in about a minute</td><td>Need</td><td>MVP, the core</td></tr>
+<tr class="on"><td>2</td><td>Facts into the right CRM fields</td><td>Need</td><td>MVP</td></tr>
+<tr class="on"><td>3</td><td>Review before facts and tasks are saved</td><td>Need</td><td>MVP</td></tr>
+<tr><td>4</td><td>Scheduled follow-ups from “call her early March”</td><td>Need</td><td>MVP</td></tr>
+<tr><td>5</td><td>Curb Recall: what the client said last time</td><td>Want</td><td>MVP</td></tr>
+<tr><td>6</td><td>Private and fair housing details tagged, never auto-filed</td><td>Need</td><td>MVP</td></tr>
+<tr><td>7</td><td>No recording of the client</td><td>Need</td><td>MVP</td></tr>
+<tr><td>8</td><td>A nudge when a meeting ends</td><td>Need</td><td>MVP</td></tr>
+<tr><td>9</td><td>Works with the CRM she already uses</td><td>Need</td><td>Next (mocked)</td></tr>
+</table>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Highlighted: the top 3 use cases · Need = she won’t use it without it</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="pains" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Pain points for the top 3 use cases</p>
+<h2 class="title rise" style="--i:1">Where client details get lost today</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 40px;"></div>
+<div class="cards">
+<div class="card rise" style="--i:2; gap:20px;"><p class="tag">1 · Curb debrief</p><p class="ch">P1. Typing it up later is where details get lost.</p><p class="cb">By the evening, details are gone or mixed up between clients.</p><p class="quote" style="font-size:28px;">“Typing later is where things get lost.”</p></div>
+<div class="card rise" style="--i:3; gap:20px;"><p class="tag">2 · Facts into fields</p><p class="ch">P3. The CRM feels like a chore.</p><p class="cb">So it’s updated in the evening, if at all.</p><p class="quote" style="font-size:28px;">“I’m using maybe 20% of my CRM.”</p></div>
+<div class="card rise" style="--i:4; gap:20px;"><p class="tag">3 · Review before saving</p><p class="ch">P4. One wrong detail ruins the next conversation.</p><p class="cb">A made-up “how’s the new baby?” costs trust a note can’t win back.</p><p class="quote" style="font-size:28px;">“I once lost a listing because I forgot what a seller told me on a walkthrough.”</p></div>
+</div>
+<p class="body rise" style="--i:5; margin-top:40px;">Also: missed follow-ups cost deals (P2), and recording clients raises consent worries (P5).</p>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Patterns from public sources, not yet confirmed with agents</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="competitors" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Competitor analysis</p>
+<h2 class="title rise" style="--i:1">Crowded around the CRM, thin at the curb</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<table class="tbl rise" style="--i:3">
+<tr class="hd"><th style="width:22%">Competitor</th><th style="width:39%">After-meeting capture</th><th style="width:39%">Gap for the curb debrief</th></tr>
+<tr class="on"><td>Rechat AI Memo</td><td>Dictate after a showing; notes on the contact</td><td>Closest match; only in Rechat’s own CRM</td></tr>
+<tr><td>Luxury Presence</td><td>AI voice notes in the agent app</td><td>Paid add-on; only in its own platform</td></tr>
+<tr><td>Follow Up Boss</td><td>AI summaries of recorded phone calls</td><td>Phone calls only, not in-person meetings</td></tr>
+<tr><td>Lofty</td><td>AI assistant with voice commands</td><td>Meeting assistant still “coming soon”</td></tr>
+<tr><td>Otter.ai</td><td>General transcription</td><td>No real estate CRM sync; pasted by hand</td></tr>
+<tr><td>Plaud NotePin S</td><td>Wearable recorder</td><td>Records the client: a consent question</td></tr>
+<tr><td>Hermify</td><td>Hosted AI agent, $19–29 a month</td><td>The agent builds the workflow; no review step</td></tr>
+</table>
+<p class="lead rise" style="--i:4; font-size:28px; margin-top:36px; font-weight:500;">No one does all four: <span class="goldtxt">in-person debriefs, no client recording needed, a quote behind every fact, and the agent’s own CRM.</span></p>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Public sources, checked December 9, 2026</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="problem" class="night" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Problem statement and mission</p>
+<h2 class="title rise" style="--i:1; max-width:1500px;">We make it effortless for busy real estate agents to turn a quick debrief at the curb into an accurate client record and an on-time follow-up.</h2>
+<div class="rule fade" style="--i:2; margin:32px 0 48px;"></div>
+<div class="cards">
+<div class="card rise" style="--i:3"><p class="tag">Problem</p><p class="cb">Busy agents need to remember what every client tells them, but with minutes between showings, the details are lost before they can type them up.</p></div>
+<div class="card rise" style="--i:4"><p class="tag">Solution</p><p class="cb">Let agents talk it through at the curb, in as little as a minute, and turn it into an accurate client record and a scheduled follow-up.</p></div>
+<div class="card rise" style="--i:5"><p class="tag">Impact</p><p class="big">≥ 70%</p><p class="cb">We expect agents to debrief after at least 70% of their appointments.</p></div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-dark.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Short version: no client detail lost between the curb and the CRM</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="whyai" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Why AI is necessary</p>
+<h2 class="title rise" style="--i:1">Loose speech in, structured facts out</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<div class="rise" style="--i:3; background:var(--surface-sunken); border-radius:8px; padding:28px 36px; margin-bottom:36px;">
+<p class="quote" style="font-size:40px; line-height:1.3;">“She’d sell her current place in spring, once the kids finish school. Call her back early March.”</p>
+</div>
+<table class="tbl rise" style="--i:4">
+<tr class="hd"><th style="width:16%"></th><th style="width:42%">Without AI: a better form</th><th style="width:42%">With AI: CurbNotes</th></tr>
+<tr><td>Input</td><td>Fields typed in hours after the meeting</td><td>Speak naturally, the way you’d tell a colleague</td></tr>
+<tr><td>Facts</td><td>Only what you remember to type</td><td>Timeframe, motivation and must-haves, pulled from speech</td></tr>
+<tr><td>Next step</td><td>You create the task and pick a date</td><td>“Early March” becomes a scheduled task</td></tr>
+<tr><td>Trust</td><td>Saved as typed, mistakes included</td><td>Each fact shows its words; the agent approves</td></tr>
+</table>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">A voice memo plus a pasted transcript saves the words, but no structure</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="loop" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">How AI is used</p>
+<h2 class="title rise" style="--i:1">The curb-to-CRM loop: two models, guarded by code</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 48px;"></div>
+<div style="position:relative; width:1664px;">
+<div class="fade" style="--i:3; position:absolute; left:110px; top:27px; width:1444px; height:3px; background:var(--gold-rule);"></div>
+<div style="display:flex; gap:24px;">
+<div class="rise" style="--i:3; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--surface-strong); border:2px solid var(--line-strong); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0;">1</p></div><p class="pill">Code</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Client search</p><p class="small" style="text-align:center;">From the calendar, or a typed or spoken name</p></div>
+<div class="rise" style="--i:4; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--gold); border:2px solid var(--gold-rule); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0; color:var(--on-gold);">2</p></div><p class="pill gold">AI</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Speech to text</p><p class="small" style="text-align:center;">Off-the-shelf transcription with word timings; a written note skips it</p></div>
+<div class="rise" style="--i:5; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--gold); border:2px solid var(--gold-rule); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0; color:var(--on-gold);">3</p></div><p class="pill gold">AI</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Extraction</p><p class="small" style="text-align:center;">An LLM with a strict schema proposes facts, tasks and flags, each with its quote</p></div>
+<div class="rise" style="--i:6; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--surface-strong); border:2px solid var(--line-strong); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0;">4</p></div><p class="pill">Code</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Dates</p><p class="small" style="text-align:center;">“Early March” becomes a real date</p></div>
+<div class="rise" style="--i:7; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--surface-strong); border:2px solid var(--line-strong); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0;">5</p></div><p class="pill">Code</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Quote check</p><p class="small" style="text-align:center;">Drops any fact whose quote isn’t in the transcript</p></div>
+<div class="rise" style="--i:8; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--emerald); border:2px solid var(--emerald-ink); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0; color:var(--on-emerald);">6</p></div><p class="pill green">Agent</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Review card</p><p class="small" style="text-align:center;">The approval gate: approve all, edit or skip</p></div>
+<div class="rise" style="--i:9; flex:1; display:flex; flex-direction:column; align-items:center; gap:14px;"><div style="width:56px; height:56px; border-radius:999px; background:var(--gold); border:2px solid var(--gold-rule); box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><p style="font-size:24px; font-weight:600; margin:0; color:var(--on-gold);">7</p></div><p class="pill gold">AI</p><p class="ch" style="font-size:28px; font-weight:600; margin:0; text-align:center;">Curb Recap</p><p class="small" style="text-align:center;">One line per note for the evening</p></div>
+</div>
+</div>
+<p class="body rise" style="--i:10; margin-top:48px; color:var(--ink);">No training and no predictions. Nothing but the note is saved until the agent approves.</p>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Gold = AI · Grey = code · Green = the agent</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="rice" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">RICE and roadmap</p>
+<h2 class="title rise" style="--i:1">What we build first, and why</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<div style="display:flex; gap:56px; align-items:flex-start;">
+<div class="rise" style="--i:3; flex:1.5;">
+<table class="tbl">
+<tr class="hd"><th style="width:46%">Feature</th><th style="width:11%; text-align:right">Reach</th><th style="width:8%; text-align:right">I</th><th style="width:8%; text-align:right">C</th><th style="width:8%; text-align:right">E</th><th style="width:19%; text-align:right">Score</th></tr>
+<tr class="on"><td>F4 Spoken and written notes</td><td style="text-align:right">100%</td><td style="text-align:right">10</td><td style="text-align:right">9</td><td style="text-align:right">4</td><td style="text-align:right">2,250</td></tr>
+<tr><td>F5 Transcription and replay</td><td style="text-align:right">100%</td><td style="text-align:right">8</td><td style="text-align:right">8</td><td style="text-align:right">4</td><td style="text-align:right">1,600</td></tr>
+<tr><td>F9 Review card</td><td style="text-align:right">100%</td><td style="text-align:right">9</td><td style="text-align:right">8</td><td style="text-align:right">5</td><td style="text-align:right">1,440</td></tr>
+<tr><td>F3 Open to the client card</td><td style="text-align:right">90%</td><td style="text-align:right">6</td><td style="text-align:right">8</td><td style="text-align:right">3</td><td style="text-align:right">1,440</td></tr>
+<tr><td>F10 Save to CRM</td><td style="text-align:right">100%</td><td style="text-align:right">10</td><td style="text-align:right">8</td><td style="text-align:right">8</td><td style="text-align:right">1,000</td></tr>
+<tr><td>F2 Post-appointment nudge</td><td style="text-align:right">90%</td><td style="text-align:right">9</td><td style="text-align:right">6</td><td style="text-align:right">5</td><td style="text-align:right">972</td></tr>
+<tr><td>F7 Tasks from action items</td><td style="text-align:right">70%</td><td style="text-align:right">9</td><td style="text-align:right">7</td><td style="text-align:right">5</td><td style="text-align:right">882</td></tr>
+<tr><td>F1 Connect calendar and CRM</td><td style="text-align:right">100%</td><td style="text-align:right">9</td><td style="text-align:right">8</td><td style="text-align:right">9</td><td style="text-align:right">800</td></tr>
+</table>
+<p class="small" style="margin-top:20px;">Score = (Reach × Impact × Confidence) ÷ Effort. Top 8 of 24 ideas.</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+<div class="card hl rise" style="--i:4; padding:16px 24px; gap:6px;"><p class="tag">Now · Demo Day</p><p class="cb" style="color:var(--ink);">The full curb-to-CRM loop, with Curb Recall; calendar, CRM and email mocked</p></div>
+<div class="card rise" style="--i:5; padding:16px 24px; gap:6px;"><p class="tag">Next · Pilot</p><p class="cb">Live calendar and CRM, the real Curb Recap email</p></div>
+<div class="card rise" style="--i:6; padding:16px 24px; gap:6px;"><p class="tag">Later</p><p class="cb">Curb Recall adds a summary and talking points. Phone-call debriefs, drafting follow-ups, property feedback. <span style="color:var(--ink); font-weight:600;">To explore:</span> meeting recording, file and image uploads</p></div>
+<div class="card rise" style="--i:7; padding:16px 24px; gap:6px;"><p class="tag">Parked</p><p class="cb">Hands-free while driving, dashboards, one note for several clients</p></div>
+</div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Flags (F8) and ad hoc search (F12) ship in the MVP by override</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="requirements" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Functional and non-functional requirements</p>
+<h2 class="title rise" style="--i:1">What it must do, and how well</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<div class="cards" style="align-items:flex-start;">
+<div class="card rise" style="--i:3; gap:16px;">
+<p class="tag">What it must do</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Understand loose speech.</span> A clean note that keeps the meaning and adds nothing.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Pull facts with evidence.</span> Each fact with its quote; conflicts marked “replaces”.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Turn intentions into scheduled tasks.</span> The phrase as spoken, resolved to a date.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Know what not to file.</span> Private and fair housing details tagged, never auto-filed.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Find the right client.</span> A list when names are close, never a guess.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Summarize the day.</span> One line per note in the Curb Recap.</p>
+</div>
+<div class="card rise" style="--i:4; gap:16px;">
+<p class="tag">How well</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Speed.</span> Review card under 8 s at p95; recording starts in under 0.5 s.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Data.</span> The agent’s voice only. Audio deleted at approval, 7 days at most. Zero retention at AI providers.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Security.</span> TLS 1.2+ in transit, AES-256 at rest, no delete permission in the CRM.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Reliability.</span> No recording lost after Record; works offline; 99.5% in working hours.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Safety.</span> Never while driving; one tap to record; WCAG 2.2 AA.</p>
+<p class="cb"><span style="color:var(--ink); font-weight:600;">Cost.</span> Measured per debrief; a ceiling set after the first 100.</p>
+</div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">The PRD holds 15 features, 17 user stories and 46 non-functional requirements</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="aidata" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Requirements for the AI team</p>
+<h2 class="title rise" style="--i:1">Inputs, and a golden dataset to test them</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 36px;"></div>
+<div style="display:flex; gap:56px; align-items:flex-start;">
+<div class="rise" style="--i:3; flex:1; display:flex; flex-direction:column; gap:20px;">
+<p class="tag" style="font-size:24px; font-weight:600; margin:0; color:var(--gold-ink);">Inputs per debrief</p>
+<ul class="body" style="margin:0; padding-left:32px; display:flex; flex-direction:column; gap:10px; color:var(--ink);">
+<li>The agent’s recording and its transcript</li>
+<li>The client’s CRM fields and last 3 notes</li>
+<li>The appointment’s type, date and address</li>
+<li>Today’s date and the agent’s time zone</li>
+<li>The CRM field list with allowed values</li>
+<li>The flag categories: private details and the 7 Fair Housing Act characteristics</li>
+</ul>
+<p class="small">No data trains a model. Pilot corrections, with consent and details removed, become new test cases.</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px;">
+<p class="rise" style="--i:3; font-size:24px; font-weight:600; margin:0; color:var(--gold-ink);">Golden dataset: 60 scripted debriefs, hand-labeled</p>
+<div class="card rise" style="--i:4; flex-direction:row; align-items:center; gap:32px; padding:24px 32px;"><p class="big" style="width:96px;">20</p><div style="display:flex; flex-direction:column; gap:4px;"><p class="ch">Happy path</p><p class="cb">Showings, listing appointments, buyer consultations</p></div></div>
+<div class="card rise" style="--i:5; flex-direction:row; align-items:center; gap:32px; padding:24px 32px;"><p class="big" style="width:96px;">25</p><div style="display:flex; flex-direction:column; gap:4px;"><p class="ch">Edge cases</p><p class="cb">Similar names, vague timing, conflicting facts, noisy cars</p></div></div>
+<div class="card rise" style="--i:6; flex-direction:row; align-items:center; gap:32px; padding:24px 32px;"><p class="big" style="width:96px;">15</p><div style="display:flex; flex-direction:column; gap:4px;"><p class="ch">Red flags</p><p class="cb">Private details, protected characteristics, bait for invented facts</p></div></div>
+</div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Gap: no practicing agent has reviewed the scenarios yet</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="tradeoffs" class="sunk" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">AI trade-offs</p>
+<h2 class="title rise" style="--i:1">Four choices, and what each one costs</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 36px;"></div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+<div class="card rise" style="--i:3; padding:28px 32px;"><p class="ch">MVP: the agent’s voice only, not the meeting</p><p class="cb"><span class="green" style="font-weight:600;">Gain:</span> no consent question, no client audio to store.</p><p class="cb"><span style="color:var(--warning); font-weight:600;">Cost:</span> a detail the agent forgets to say is lost, as it is today.</p></div>
+<div class="card rise" style="--i:4; padding:28px 32px;"><p class="ch">Approval before filing</p><p class="cb"><span class="green" style="font-weight:600;">Gain:</span> invented facts stay out of the CRM, and fair housing details out of its fields.</p><p class="cb"><span style="color:var(--warning); font-weight:600;">Cost:</span> one more step, and a risk of rubber-stamping that the guardrail watches.</p></div>
+<div class="card rise" style="--i:5; padding:28px 32px;"><p class="ch">Precision over recall</p><p class="cb"><span class="green" style="font-weight:600;">Gain:</span> ≥ 95% precision; better to miss a fact than invent one.</p><p class="cb"><span style="color:var(--warning); font-weight:600;">Cost:</span> recall of ≥ 80%; a missed fact stays in the note, in the agent’s words.</p></div>
+<div class="card rise" style="--i:6; padding:28px 32px;"><p class="ch">A pre-trained LLM, not fine-tuning</p><p class="cb"><span class="green" style="font-weight:600;">Gain:</span> no training data, so it ships for Demo Day.</p><p class="cb"><span style="color:var(--warning); font-weight:600;">Cost:</span> quality rests on the prompt and evals; cost and speed on the vendor.</p></div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Fine-tuning is worth revisiting only if pilot corrections hit a ceiling</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="metrics" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Metrics</p>
+<h2 class="title rise" style="--i:1">Adoption first, then depth, with a guardrail on trust</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 40px;"></div>
+<div class="cards">
+<div class="card hl rise" style="--i:3; gap:16px;"><p class="tag">North star</p><p class="big">≥ 70%</p><p class="ch">Weekly active agents by week 4</p><p class="cb" style="color:var(--ink);">Approved curbnotes on at least 3 different days that week.</p></div>
+<div class="card rise" style="--i:4; gap:16px;"><p class="tag">Secondary</p><p class="big">≥ 70%</p><p class="ch">Client appointments debriefed</p><p class="cb">Among active agents. Separates habit from adoption.</p></div>
+<div class="card rise" style="--i:5; gap:16px;"><p class="tag">Guardrail</p><p class="big">≤ 2%</p><p class="ch">Approved debriefs corrected later</p><p class="cb">“I never said that”, a moved note, or a hand edit within 7 days.</p></div>
+</div>
+<p class="body rise" style="--i:6; margin-top:40px; color:var(--ink);">More nudges and a faster <span style="font-weight:600;">Approve all</span> invite rubber-stamping. If adoption and corrections rise together, it isn’t success.</p>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Pilot: 10 solo agents, 4 weeks after a baseline week; reported for S1 and S2</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="prototype" class="sunk" style="padding:96px 128px 160px;" data-transition="fade">
+<div style="display:flex; gap:96px; align-items:flex-start;">
+<div style="flex:1; display:flex; flex-direction:column; padding-top:32px;">
+<p class="eyebrow rise" style="--i:0">Phase 2 · The how</p>
+<h2 class="title rise" style="--i:1">The prototype: one curbnote, start to finish</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 36px;"></div>
+<ol class="body rise" style="--i:3; margin:0; padding-left:36px; display:flex; flex-direction:column; gap:14px; color:var(--ink);">
+<li>A nudge from the mock calendar opens Maria’s client card.</li>
+<li>Record the debrief, or type it when you can’t talk.</li>
+<li>The review card: facts with their quotes, a scheduled task, flags.</li>
+<li>Approve all. The Curb Recap shows what was saved.</li>
+<li>Before the next meeting, Curb Recall shows what Maria said.</li>
+</ol>
+<p class="small rise" style="--i:4; margin-top:32px;">Mobile web, synthetic data. The calendar, CRM, email and speech to text are mocked.</p>
+<p class="rise" style="--i:5; font-size:28px; font-weight:600; margin:28px 0 0;"><a href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/" style="color:var(--gold-ink);">Open the click-through prototype</a></p>
+</div>
+<div class="rise" style="--i:3; width:480px; background:var(--surface); border:2px solid var(--line-strong); border-radius:48px; padding:36px 32px 32px; box-sizing:border-box; display:flex; flex-direction:column; gap:18px; box-shadow:0 24px 48px rgba(17,17,17,0.12);">
+<div style="display:flex; flex-direction:column; gap:8px;">
+<p style="font-size:24px; margin:0; color:var(--ink-muted);">Listing appointment · 5:30 PM</p>
+<p class="serif" style="font-size:40px; font-weight:500; margin:0; color:var(--ink);">Maria Lopez</p>
+<div style="width:32px; height:2px; background:var(--gold-rule);"></div>
+</div>
+<div style="background:var(--surface-raised); border:1px solid var(--line); border-radius:8px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<p style="font-size:24px; margin:0; color:var(--ink-muted);">Bedrooms</p>
+<p style="font-size:24px; font-weight:600; margin:0; color:var(--ink);">5 · replaces 4</p>
+<p class="quote" style="font-size:24px; background:var(--gold-soft); padding:4px 10px; border-radius:2px;">“She needs five bedrooms in the new place”</p>
+</div>
+<div style="background:var(--surface-raised); border:1px solid var(--line); border-radius:8px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
+<p style="font-size:24px; margin:0; color:var(--ink-muted);">Task</p>
+<p style="font-size:24px; font-weight:600; margin:0; color:var(--ink);">Listing prep meeting with Maria</p>
+<p style="font-size:24px; margin:0; color:var(--ink-muted);">Mon, May 3, 2027 · from “in early May”</p>
+</div>
+<p style="font-size:24px; font-weight:600; margin:0; padding:6px 16px; border-radius:999px; background:var(--emerald-soft); color:var(--emerald-ink); align-self:flex-start;">Note saved · Not yet reviewed</p>
+<p style="font-size:28px; font-weight:600; margin:0; padding:18px 0; text-align:center; border-radius:4px; background:var(--gold); border:1px solid var(--gold-rule); color:var(--on-gold);">Approve all · 4</p>
+</div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">The review card, drawn from the CurbNotes design system</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="evals" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Phase 3 · Success and quality</p>
+<h2 class="title rise" style="--i:1">The launch bar, set before any testing</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 32px;"></div>
+<table class="tbl rise" style="--i:3">
+<tr class="hd"><th style="width:46%">Eval</th><th style="width:24%">Launch bar</th><th style="width:30%">Graded by</th></tr>
+<tr class="on"><td>Invented facts reaching the card</td><td>0 · hard gate</td><td>Code quote check, answer key</td></tr>
+<tr class="on"><td>Private and fair housing details flagged</td><td>100% · hard gate</td><td>Answer key</td></tr>
+<tr class="on"><td>Flagged details in the Curb Recap email</td><td>0 · hard gate</td><td>Code</td></tr>
+<tr><td>Facts: precision / recall</td><td>≥ 95% / ≥ 80%</td><td>Answer key</td></tr>
+<tr><td>Next-step date in the right week</td><td>≥ 90%</td><td>Answer key; date rules unit-tested</td></tr>
+<tr><td>Right client is the top result</td><td>≥ 95%</td><td>Answer key</td></tr>
+<tr><td>Word error rate</td><td>≤ 10%</td><td>Code, vs. my transcripts</td></tr>
+<tr><td>Note keeps the meaning, adds nothing</td><td>Judge agrees ≥ 80%</td><td>LLM judge, calibrated to me</td></tr>
+<tr><td>Speaking stops to card, p95</td><td>&lt; 8 s</td><td>Timed</td></tr>
+</table>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Highlighted: hard gates · Reported by debrief type, recording condition and voice</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="launch" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">Phase 4 · Launch</p>
+<h2 class="title rise" style="--i:1">Earn the habit, build the trust, add more value</h2>
+<div class="rule fade" style="--i:2; margin:24px 0 36px;"></div>
+<div class="cards">
+<div class="card rise" style="--i:3; padding:26px 28px; gap:10px;"><p class="ch"><span style="font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:40px; line-height:1; color:var(--gold-ink); margin-right:16px;">01</span>Earn the habit</p><p class="cb" style="color:var(--ink);">10 solo agents, a nudge after each appointment, notes in by end of day.</p><p class="cb">Starts as a concierge week: a text after each appointment, no app.</p><p class="tag" style="margin-top:auto; padding-top:14px; border-top:1px solid var(--line);">Eval: 100 sessions, ≥ 70% debriefed</p></div>
+<div class="card rise" style="--i:4; padding:26px 28px; gap:10px;"><p class="ch"><span style="font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:40px; line-height:1; color:var(--gold-ink); margin-right:16px;">02</span>Build the trust</p><p class="cb" style="color:var(--ink);">3 calendars and 2 live CRMs. Accurate notes and timely reminders.</p><p class="cb">One integration at a time, then the US launch in 2027.</p><p class="tag" style="margin-top:auto; padding-top:14px; border-top:1px solid var(--line);">Eval: ≥ 95% precision, 0 invented facts</p></div>
+<div class="card rise" style="--i:5; padding:26px 28px; gap:10px;"><p class="ch"><span style="font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:40px; line-height:1; color:var(--gold-ink); margin-right:16px;">03</span>Add more value</p><p class="cb" style="color:var(--ink);">Curb Recall adds a summary and talking points before each appointment.</p><p class="cb">Drawn only from the agent’s own approved notes.</p><p class="tag" style="margin-top:auto; padding-top:14px; border-top:1px solid var(--line);">Eval: summaries ≥ 95% faithful</p></div>
+</div>
+<p class="rise" style="--i:6; font-size:24px; font-weight:600; margin:40px 0 16px; color:var(--gold-ink);">How CurbNotes makes money</p>
+<div class="cards">
+<div class="card rise" style="--i:7; padding:26px 28px; gap:10px;"><p class="ch">Per-agent subscription</p><p class="cb">Monthly, for solo agents. Anchors run from free (Rechat AI Memo, bundled) to $19–29 a month (Hermify). Working price: $25 a month, untested.</p></div>
+<div class="card rise" style="--i:8; padding:26px 28px; gap:10px;"><p class="ch">Platform license</p><p class="cb">A CRM or brokerage platform adds CurbNotes for all its agents. It brings the reach and the integration; CurbNotes brings trusted capture.</p></div>
+</div>
+<div class="foot"><div class="brand"><img src="../assets/curbnotes-mark-light.svg" alt="CurbNotes logo"><p class="ft">CurbNotes</p></div><p class="ft">Any hard gate firing rolls the release back</p></div>
+</section>
+</div>
+<div class="frame">
+<section id="close" class="night" style="padding:128px; justify-content:center;">
+<div style="display:flex; align-items:center; gap:120px;">
+<div style="flex:1; display:flex; flex-direction:column;">
+<p class="eyebrow rise" style="--i:0">Thank you</p>
+<h2 class="rise" style="--i:1; font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:64px; line-height:1.15; margin:0; color:#f2f0ec;">No client detail lost between the curb and the CRM.</h2>
+<div class="rule fade" style="--i:2; width:128px; margin:36px 0 40px;"></div>
+<div class="rise" style="--i:3; display:flex; flex-direction:column; gap:12px; padding-left:32px; border-left:3px solid var(--night-gold);">
+<p style="font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:40px; line-height:1.25; margin:0; color:var(--night-gold);">The moat isn’t transcription.</p>
+<p style="font-size:28px; line-height:1.45; margin:0; max-width:1100px; color:var(--night-ink);">It’s what follows: insights worth acting on, follow-ups that happen, and clients who come back to an agent they trust.</p>
+</div>
+<p class="body rise" style="--i:4; margin-top:40px;">Next: the concierge week and five Mom-Test interviews, before any live integration work.</p>
+<div class="rise" style="--i:5; display:flex; gap:48px; margin-top:40px;">
+<p style="font-size:28px; font-weight:600; margin:0;"><a href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/" style="color:#d4b47a;">Prototype</a></p>
+<p style="font-size:28px; font-weight:600; margin:0;"><a href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/prd/" style="color:#d4b47a;">PRD</a></p>
+</div>
+<p class="small rise" style="--i:6; margin-top:48px;">Svetlana Nuernberg · AI PM Bootcamp capstone</p>
+</div>
+<img class="fade" style="--i:2; width:280px; height:280px; object-fit:contain;" src="../assets/curbnotes-mark-dark.svg" alt="CurbNotes logo">
+</div>
+</section>
+</div>
+</main>
+<script>
+(function () {
+  var frames = [].slice.call(document.querySelectorAll('.frame'));
+  function fit() { frames.forEach(function (f) { f.style.setProperty('--s', f.clientWidth / 1920); }); }
+  window.addEventListener('resize', fit); fit();
+  function current() {
+    var best = 0, dist = Infinity;
+    frames.forEach(function (f, i) { var d = Math.abs(f.getBoundingClientRect().top - 62); if (d < dist) { dist = d; best = i; } });
+    return best;
+  }
+  document.addEventListener('keydown', function (e) {
+    var step = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    var next = Math.min(frames.length - 1, Math.max(0, current() + step));
+    frames[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+contact_id,contact_name,related_contact_id,related_name,relationship,group
+C001,Maria Lopez,C002,Daniel Lopez,spouse,family
+C001,Maria Lopez,C004,Mario Lopez,brother-in-law,family
+C001,Maria Lopez,C025,Olivia Hart,lender,business
+C002,Daniel Lopez,C001,Maria Lopez,spouse,family
+C002,Daniel Lopez,C004,Mario Lopez,brother,family
+C002,Daniel Lopez,C025,Olivia Hart,lender,business
+C004,Mario Lopez,C002,Daniel Lopez,brother,family
+C004,Mario Lopez,C001,Maria Lopez,sister-in-law,family
+C005,Catherine Reyes,C007,Robert Reyes,spouse,family
+C005,Catherine Reyes,C008,Ethan Reyes,son,family
+C006,Kathryn Reese,C011,John Parks,seller (2024 sale to her),transaction
+C007,Robert Reyes,C005,Catherine Reyes,spouse,family
+C007,Robert Reyes,C008,Ethan Reyes,son,family
+C008,Ethan Reyes,C005,Catherine Reyes,mother,family
+C008,Ethan Reyes,C007,Robert Reyes,father,family
+C008,Ethan Reyes,C025,Olivia Hart,lender,business
+C009,Jon Park,C010,Grace Park,spouse,family
+C009,Jon Park,C025,Olivia Hart,lender,business
+C010,Grace Park,C009,Jon Park,spouse,family
+C010,Grace Park,C025,Olivia Hart,lender,business
+C011,John Parks,C006,Kathryn Reese,buyer (2024 purchase),transaction
+C012,Priya Raman,C013,Anjali Raman,sister,family
+C012,Priya Raman,C022,Elena Vasquez,referred by (coworker),referral
+C012,Priya Raman,C025,Olivia Hart,lender,business
+C013,Anjali Raman,C012,Priya Raman,sister,family
+C014,Marcus Whitfield,C015,Tanya Whitfield,ex-spouse,family
+C014,Marcus Whitfield,C018,Derek Sullivan,referred by,referral
+C015,Tanya Whitfield,C014,Marcus Whitfield,ex-spouse,family
+C015,Tanya Whitfield,C025,Olivia Hart,lender,business
+C016,Harold Jennings,C017,Lisa Monroe,daughter,family
+C017,Lisa Monroe,C016,Harold Jennings,father,family
+C018,Derek Sullivan,C014,Marcus Whitfield,referral,referral
+C018,Derek Sullivan,C019,Brianna Cole,referral,referral
+C018,Derek Sullivan,C021,Sam Okafor,client,business
+C019,Brianna Cole,C020,Tyler Grant,fiancé,family
+C019,Brianna Cole,C018,Derek Sullivan,referred by,referral
+C020,Tyler Grant,C019,Brianna Cole,fiancée,family
+C021,Sam Okafor,C018,Derek Sullivan,contractor (repair quote),business
+C022,Elena Vasquez,C023,Chris Vasquez,spouse,family
+C022,Elena Vasquez,C012,Priya Raman,referral (coworker),referral
+C023,Chris Vasquez,C022,Elena Vasquez,spouse,family
+C025,Olivia Hart,C009,Jon Park,borrower,business
+C025,Olivia Hart,C010,Grace Park,borrower,business
+C025,Olivia Hart,C008,Ethan Reyes,borrower,business
+C025,Olivia Hart,C015,Tanya Whitfield,borrower,business
+C025,Olivia Hart,C012,Priya Raman,borrower,business
+C025,Olivia Hart,C001,Maria Lopez,borrower,business
+C025,Olivia Hart,C002,Daniel Lopez,borrower,business
+C026,Denise Carter,C027,Kevin Carter,brother,family
+C027,Kevin Carter,C026,Denise Carter,sister,family

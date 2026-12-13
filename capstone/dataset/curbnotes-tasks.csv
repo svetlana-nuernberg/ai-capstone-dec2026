@@ -1,0 +1,36 @@
+task_id,contact_id,contact_name,title,type,due,status
+T001,C001,Maria Lopez,Send roof inspector names to Maria,email,2026-12-03,overdue
+T002,C001,Maria Lopez,Text Maria happy birthday,text,2026-12-14,open
+T003,C001,Maria Lopez,Listing prep walkthrough,meeting,2027-02-15,open
+T004,C002,Daniel Lopez,Send Daniel a roof replacement cost range,email,2026-12-12,open
+T005,C003,Maria Lopes,Intro Maria Lopes to a lender for full pre-approval,email,2026-11-25,overdue
+T006,C003,Maria Lopes,Send new LoSo townhome listings,email,2026-12-10,open
+T007,C004,Mario Lopez,Mail Mario a home anniversary card,mail,2027-03-05,open
+T008,C005,Catherine Reyes,Follow up on listing decision,call,2027-01-06,open
+T009,C005,Catherine Reyes,Send Catherine a pool resurfacing contact,email,2026-11-28,done
+T010,C006,Kathryn Reese,Run rental comps for 3-bed Pineville listings,analysis,2026-12-09,open
+T011,C007,Robert Reyes,Send Robert a patio home market snapshot,email,2026-12-15,open
+T012,C008,Ethan Reyes,Set up Saturday tour of 3 Madison Park townhomes,showing,2026-12-12,open
+T013,C009,Jon Park,Book in-person tour weekend with the Parks,showing,2027-01-09,open
+T014,C009,Jon Park,Send Ballantyne area guide and commute map,email,2026-12-04,done
+T015,C010,Grace Park,Send Grace greenway map for Ballantyne/Waxhaw,email,2026-12-09,open
+T016,C011,John Parks,Quarterly check-in with John Parks,call,2026-11-15,overdue
+T017,C012,Priya Raman,Send Priya 3 end-unit townhomes,email,2026-12-08,open
+T018,C013,Anjali Raman,Ask Priya for a warm intro to Anjali,text,2026-12-15,open
+T019,C014,Marcus Whitfield,Send listing agreement to Marcus and Tanya for e-signature,email,2026-12-05,overdue
+T020,C014,Marcus Whitfield,Book photographer after painting,admin,2027-01-11,open
+T021,C015,Tanya Whitfield,Set up Tanya's Matthews/Mint Hill search,admin,2026-12-10,open
+T022,C016,Harold Jennings,Send Harold a holiday card,mail,2026-12-15,open
+T023,C016,Harold Jennings,Call Harold for his birthday,call,2026-12-22,open
+T024,C017,Lisa Monroe,Text Lisa a recap of the Cornelius patio home tour,text,2026-11-19,done
+T025,C018,Derek Sullivan,Send Derek a referral thank-you gift,mail,2026-11-20,overdue
+T026,C018,Derek Sullivan,Text Derek happy birthday,text,2026-12-11,open
+T027,C019,Brianna Cole,Connect Brianna and Tyler with Olivia Hart (lender),email,2026-11-04,overdue
+T028,C021,Sam Okafor,Get Derek's written repair quote to Sam,email,2026-11-23,overdue
+T029,C021,Sam Okafor,Prepare a net sheet at $415k and $435k,analysis,2026-12-12,open
+T030,C022,Elena Vasquez,Send Elena a home anniversary note with a value update,email,2026-12-18,open
+T031,C024,Nathan Brooks,Re-engagement email to Nathan,email,2026-10-15,overdue
+T032,C025,Olivia Hart,Plan first-time buyer seminar with Olivia,meeting,2027-01-20,open
+T033,C026,Denise Carter,Send Denise and Kevin an as-is pricing range,email,2026-12-10,open
+T034,C026,Denise Carter,Confirm letters of testamentary are issued,call,2026-12-05,done
+T035,C027,Kevin Carter,Weekly estate sale update email to Kevin,email,2026-12-11,open

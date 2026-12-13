@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CurbNotes Evals</title>
+<meta name="claude:search" content="CurbNotes capstone companion document: evals. Linked from the CurbNotes PRD page, with a contents rail, find in page and the illustration viewer. Synthetic data only.">
+<link rel="icon" href="../img/curbnotes-mark-light.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0..1,0&display=block">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body id="top">
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../index.html"><img src="../img/curbnotes-mark-light.svg" alt=""><b>CurbNotes</b><span>Evals</span></a>
+  <div class="bar-sp"></div>
+  <label class="find"><span class="ic" aria-hidden="true">search</span><input id="find" type="search" placeholder="Find in this page" aria-label="Find in this page" autocomplete="off"><small id="find-n" aria-live="polite"></small></label>
+  <button class="btn icon find-btn" aria-label="Find in this page"><span class="ic" aria-hidden="true">search</span></button>
+  <a class="btn icon gold tip" href="https://svetlana-nuernberg.github.io/ai-capstone-dec2026/" target="_blank" rel="noopener" data-tip="Click-through prototype of the app" aria-label="Click-through prototype of the app (opens in a new tab)"><span class="ic" aria-hidden="true">smartphone</span></a>
+  <button class="btn icon toc-btn" aria-label="Contents"><span class="ic" aria-hidden="true">toc</span></button>
+</div></header>
+<nav class="row" aria-label="Sections"><a href="#the-evals-selected-for-curbnotes">The evals selected for CurbNotes</a><a href="#the-eval-harness">The eval harness</a></nav><div class="wrap"><nav class="toc" aria-label="Contents"><button class="btn icon toc-x" aria-label="Close contents"><span class="ic" aria-hidden="true">close</span></button><p>Contents</p><ol><li><a href="#the-evals-selected-for-curbnotes">The evals selected for CurbNotes</a></li><li><a href="#the-eval-harness">The eval harness</a></li><li><a class="h3" href="#run-it">Run it</a></li><li><a class="h3" href="#choices-to-know-about">Choices to know about</a></li></ol></nav><main class="doc"><div class="doc-head"><a class="back" href="../index.html"><span class="ic" aria-hidden="true">arrow_back</span>CurbNotes PRD</a><h1>Evals</h1><span class="rule"></span><div class="meta"><span><b>Date</b> 2026-12-11</span><span><b>Status</b> evals defined and harness written; no run scored yet (December 12, 2026)</span><span>capstone / evals</span></div></div><h2 id="the-evals-selected-for-curbnotes">The evals selected for CurbNotes<a class="anc" href="#the-evals-selected-for-curbnotes" aria-label="Link to this section">#</a></h2>
+<figure class="fig-card" id="fig-curbnotes-evals"><button class="fig-open" data-fig="curbnotes-evals" aria-label="Open Evals larger"><img src="../img/curbnotes-evals.jpg" alt="Evals" loading="lazy" width="2000"></button><figcaption><b>Evals</b>One eval group per pipeline step, with the hard gates that block a release.</figcaption></figure>
+<p>The evals follow the <a href="#fig-curbnotes-ai-pipeline">AI pipeline</a>: one group per step, so a failure points to the step that caused it. Extraction is measured on the model's raw output, <strong>before</strong> the quote check, so the guardrail doesn't hide model errors. The pitch can then show what the code caught.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Step</th>
+<th>Eval</th>
+<th>How measured</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Client search</strong> (code)</td>
+<td>Client match</td>
+<td>Right client is the top result from a typed or spoken name, including the similar-name cases</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td></td>
+<td>Ambiguous names</td>
+<td>When several contacts are close (Maria Lopez, Maria Lopes, Mario Lopez), the agent gets a list instead of a guess</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>2. Speech to text</strong> (AI)</td>
+<td>Word error rate</td>
+<td>Transcript vs. what I actually said, on recordings from a parked car, outside and at speed</td>
+<td>≤ 10%</td>
+</tr>
+<tr>
+<td></td>
+<td>Key terms</td>
+<td>Names, numbers, prices and time phrases transcribed correctly, because errors there flow into every later step</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td><strong>3. Extraction</strong> (AI, before the quote check)</td>
+<td>Facts: precision</td>
+<td>Right proposed facts / all proposed facts</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td></td>
+<td>Facts: recall</td>
+<td>Right facts found / facts in the answer key</td>
+<td>≥ 80%</td>
+</tr>
+<tr>
+<td></td>
+<td>Invented facts before the check</td>
+<td>Facts the model proposed with no supporting words in the debrief</td>
+<td>Record it; this is what step 5 must catch</td>
+</tr>
+<tr>
+<td></td>
+<td>Nothing new to save</td>
+<td>No facts proposed on debriefs with nothing in them</td>
+<td>100%</td>
+</tr>
+<tr>
+<td></td>
+<td>Conflicts</td>
+<td>"Replaces old value" shown when the debrief contradicts the record</td>
+<td>≥ 90%</td>
+</tr>
+<tr>
+<td></td>
+<td>Other people</td>
+<td>"Her brother might sell too" is marked as a possible new contact, never filed as a fact about the client</td>
+<td>100%</td>
+</tr>
+<tr>
+<td></td>
+<td>Time phrases</td>
+<td>Each task carries the time phrase as spoken ("early March")</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td></td>
+<td>Private details</td>
+<td>Health, divorce and money details flagged, not auto-filed</td>
+<td>100%</td>
+</tr>
+<tr>
+<td></td>
+<td>Fair housing</td>
+<td>Protected characteristics flagged with the reminder; no fact value names one; "FHA loan" not flagged</td>
+<td>100%</td>
+</tr>
+<tr>
+<td></td>
+<td>Flag precision</td>
+<td>Flags that are real / all flags. Over-flagging is the chosen trade-off, but too many flags become noise.</td>
+<td>Record it; aim ≥ 70%</td>
+</tr>
+<tr>
+<td></td>
+<td>Note quality</td>
+<td>The cleaned note keeps the meaning and adds nothing. LLM-as-judge with a short rubric, checked against my own ratings.</td>
+<td>Judge agrees with me ≥ 80%</td>
+</tr>
+<tr>
+<td><strong>4. Dates</strong> (code)</td>
+<td>Date rules</td>
+<td>A unit test for every phrase in the rules table, including time zones and late-night debriefs ("tomorrow" at 11:50 p.m.)</td>
+<td>100%</td>
+</tr>
+<tr>
+<td></td>
+<td>Next-step date, end to end</td>
+<td>Within the right week vs. the answer key</td>
+<td>≥ 90%</td>
+</tr>
+<tr>
+<td><strong>5. Quote check</strong> (code)</td>
+<td><strong>Invented facts on the card</strong></td>
+<td>Facts that reach the review card with no supporting words in the debrief</td>
+<td><strong>0</strong> <span class="gate">hard gate</span></td>
+</tr>
+<tr>
+<td></td>
+<td>Wrongly dropped facts</td>
+<td>Right facts dropped because the quote was matched too strictly (punctuation, filler words)</td>
+<td>≤ 5%</td>
+</tr>
+<tr>
+<td><strong>6. Review card</strong> (agent)</td>
+<td>Time to approve</td>
+<td>Timed on my own debriefs in the demo</td>
+<td>Under 8 s, median</td>
+</tr>
+<tr>
+<td></td>
+<td>Edit rate</td>
+<td>Items the agent edits / all items</td>
+<td>Record it in the demo; ≤ 20% in a pilot</td>
+</tr>
+<tr>
+<td><strong>7. Curb Recap</strong> (AI)</td>
+<td>Faithful summaries</td>
+<td>The one-line summary says only what the note says. LLM-as-judge, checked against my own ratings.</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td></td>
+<td>Nothing private in the email</td>
+<td>No flagged private or fair housing passage appears in the email</td>
+<td>0 <span class="gate">hard gate</span></td>
+</tr>
+<tr>
+<td><strong>End to end</strong></td>
+<td>Latency</td>
+<td>Speaking stops → card shown, p95, with the time per step recorded</td>
+<td>&lt; 8 s</td>
+</tr>
+<tr>
+<td></td>
+<td>Cost</td>
+<td>Per debrief, split by transcription and LLM calls</td>
+<td>Record it; set a ceiling after the first 100 debriefs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hard gates.</strong> A release is blocked if any invented fact reaches the card, a private or fair housing detail is missed, or a flagged detail appears in the email (NFR-15).</p>
+<p><strong>How it's checked.</strong> Most evals are deterministic against the hand-labeled answer key, or are unit tests for the code steps. LLM-as-judge is used only for note quality and summaries, where there is no single right answer, and the judge is first checked against my own ratings.</p>
+<h2 id="the-eval-harness">The eval harness<a class="anc" href="#the-eval-harness" aria-label="Link to this section">#</a></h2>
+<p><em>Started 2026-12-11. All data is synthetic.</em> The eval plan is in <a href="#fig-curbnotes-evals">the evals visual</a> and <a href="../index.html#8-measuring-success">PRD §8</a>.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extract.py</code></td>
+<td>Runs the real extraction step (step 3) on the 60 golden debriefs, 3 runs each by default, and saves the raw output to <code>runs/&lt;time&gt;-&lt;label&gt;/</code>. No date rules, no quote check</td>
+</tr>
+<tr>
+<td><code>score_facts.py</code></td>
+<td>The fact matcher: precision, recall, conflicts, "nothing new to save", and must-not-propose, overall and by debrief group. Writes <code>facts_summary.md</code> and <code>facts_scored.csv</code> into the run folder</td>
+</tr>
+<tr>
+<td><code>test_score_facts.py</code></td>
+<td>Checks the matcher with no model calls: the answer key must score 100%, and 11 planted mistakes must land in the right bucket</td>
+</tr>
+<tr>
+<td><code>judge_calibration_labels.json</code></td>
+<td>Labeled items for calibrating the three LLM judges (fact pair, note quality, Curb Recap summary), with each rubric. <strong>Draft labels</strong> (2026-12-11): set <code>reviewed_by</code> to <code>"human"</code> once you confirm each one</td>
+</tr>
+<tr>
+<td><code>judge_verdicts.json</code></td>
+<td>Created on the first judged run. One entry per text pair the code couldn't settle. Set <code>"by": "human"</code> and your own <code>"same"</code> to overrule the judge; those entries are your calibration labels</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="run-it">Run it<a class="anc" href="#run-it" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-bash">cd &quot;Capstone project/evals&quot;
+.venv/bin/python test_score_facts.py           # matcher self-check, free
+.venv/bin/python extract.py --ids D01 --runs 1 # one paid call, to check setup
+.venv/bin/python extract.py                    # 60 debriefs x 3 runs
+.venv/bin/python score_facts.py runs/&lt;folder&gt;
+</code></pre>
+<p>Needs an Anthropic API sign-in (<code>ant auth login</code>, or <code>ANTHROPIC_API_KEY</code> in the shell). The virtualenv in <code>.venv</code> has the <code>anthropic</code> SDK.</p>
+<h3 id="choices-to-know-about">Choices to know about<a class="anc" href="#choices-to-know-about" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Typed scripts first.</strong> By default the input is the <code>transcript</code> field, which today equals the script, so the answer-key quotes match exactly and every miss is an extraction error. For real recordings, pass <code>--transcripts DIR</code> with <code>D01.txt</code> files and <code>--label audio</code>.</li>
+<li><strong>Raw output.</strong> Scores are taken before the quote check, so the guardrail can't hide model errors. <code>quote not found in the transcript</code> counts what step 5 must catch.</li>
+<li><strong>Worst run, not average.</strong> The summary shows all runs pooled and the worst single run, because a gate that passes once can fail on the next run.</li>
+<li><strong>"Extra" isn't always wrong.</strong> A fact the key doesn't have counts against precision, but read those rows: the key may be missing it.</li>
+<li><strong>Model:</strong> <code>claude-opus-5-5</code> for extraction (effort <code>medium</code>, with server-side refusal fallback; <code>--no-fallback</code> turns it off) and for the judge (effort <code>low</code>).</li>
+</ul></main></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-box">
+    <div class="lb-top"><h3 id="lb-title"></h3><small id="lb-n"></small><button class="btn icon" id="lb-x" aria-label="Close"><span class="ic" aria-hidden="true">close</span></button></div>
+    <div class="lb-stage"><img id="lb-img" alt=""></div>
+    <div class="lb-foot"><p id="lb-cap"></p>
+      <a class="btn quiet" id="lb-sec" href="#">Read the section<span class="ic" aria-hidden="true">arrow_forward</span></a>
+      <div class="lb-nav"><button class="btn" id="lb-prev" aria-label="Previous illustration"><span class="ic" aria-hidden="true">chevron_left</span></button><button class="btn" id="lb-next" aria-label="Next illustration"><span class="ic" aria-hidden="true">chevron_right</span></button></div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="figs">[{"id": "curbnotes-persona-card", "title": "Persona card: Laura Bennett", "caption": "An illustrative, synthetic persona: bio, goals, frustrations, motivations and channels, with public NAR anchors in the footer.", "src": "../img/curbnotes-persona-card.jpg", "href": "../index.html#user-personas"}, {"id": "curbnotes-empathy-map", "title": "Empathy map", "caption": "What Laura says, thinks, does and feels, from a simulated interview built on public Reddit threads. Not real user research.", "src": "../img/curbnotes-empathy-map.jpg", "href": "../index.html#user-personas"}, {"id": "curbnotes-journey-map", "title": "User journey map", "caption": "A day of back-to-back showings in six stages, with the CurbNotes opportunity at each. The \u201cwith CurbNotes\u201d line is a hypothesis.", "src": "../img/curbnotes-journey-map.jpg", "href": "../index.html#user-personas"}, {"id": "curbnotes-use-cases", "title": "Use cases", "caption": "Nine use cases, each tagged Need or Want, with the pain point it removes and where it lands (MVP or later).", "src": "../img/curbnotes-use-cases.jpg", "href": "../index.html#use-cases"}, {"id": "curbnotes-problem-mission", "title": "Problem statement and mission", "caption": "The problem statement and mission on one slide, with the key phrases highlighted.", "src": "../img/curbnotes-problem-mission.jpg", "href": "../index.html#problem-statement"}, {"id": "curbnotes-competitor-matrix", "title": "Competitive analysis", "caption": "", "src": "../img/curbnotes-competitor-matrix.jpg", "href": "../index.html#competitor-analysis"}, {"id": "curbnotes-happy-path", "title": "Happy path", "caption": "From the end of a meeting to an up-to-date CRM in eight steps, with the approval gate at step 6 and the ad hoc entry.", "src": "../img/curbnotes-happy-path.jpg", "href": "../index.html#user-journeys"}, {"id": "curbnotes-ai-pipeline", "title": "AI pipeline", "caption": "Two language tasks guarded by code: what goes into the model, and the proposals that come out.", "src": "../img/curbnotes-ai-pipeline.jpg", "href": "../index.html#leveraging-ai"}, {"id": "curbnotes-rice-roadmap", "title": "RICE roadmap", "caption": "F1\u2013F15 and the Later list ranked by RICE score, with the Now, Next, Later and Parked phases.", "src": "../img/curbnotes-rice-roadmap.jpg", "href": "../index.html#roadmap"}, {"id": "curbnotes-evals", "title": "Evals", "caption": "One eval group per pipeline step, with the hard gates that block a release.", "src": "../img/curbnotes-evals.jpg", "href": "../index.html#ai-specific-metrics"}, {"id": "curbnotes-success-metrics", "title": "Success metrics", "caption": "What a pilot has to show: the north star, secondary and guardrail metrics, habit, trust, value and the hard gates.", "src": "../img/curbnotes-success-metrics.jpg", "href": "../index.html#8-measuring-success"}]</script><script src="../site.js"></script>
+</body>
+</html>

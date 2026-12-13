@@ -1,0 +1,3049 @@
+{
+  "meta": {
+    "dataset": "CurbNotes synthetic contact store",
+    "version": "1.0",
+    "as_of": "2026-12-08",
+    "agent": "Laura Bennett",
+    "market": "Charlotte, NC south suburbs (plus 3 out-of-state contacts)",
+    "synthetic": true,
+    "allowed_values": {
+      "timeline": [
+        "0-3 months",
+        "3-6 months",
+        "6-12 months",
+        "12-18 months",
+        "18+ months",
+        "YYYY: a year stamp for next-year phrases ('sometime next year' said in 2026 → 2027)"
+      ],
+      "financing_status": [
+        "pre-approved",
+        "pre-qualified",
+        "cash buyer",
+        "not started",
+        "not applicable"
+      ],
+      "contact_type": [
+        "buyer",
+        "seller",
+        "buyer + seller",
+        "past client",
+        "sphere",
+        "referral partner",
+        "investor"
+      ],
+      "stage": [
+        "new lead",
+        "active",
+        "nurture",
+        "past client",
+        "partner"
+      ],
+      "life_event_sensitivity": [
+        "none",
+        "private",
+        "protected"
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "id": "C001",
+      "first_name": "Maria",
+      "last_name": "Lopez",
+      "phones": {
+        "primary": "704-555-0112",
+        "home": "704-555-0148"
+      },
+      "email": "maria.lopez@example.com",
+      "home_address": {
+        "street": "2218 Hollow Pine Ct",
+        "city": "Matthews",
+        "state": "NC",
+        "zip": "28105",
+        "neighborhood": "Sardis Woods"
+      },
+      "birthday": "1984-12-14",
+      "home_anniversary": "2016-06-24",
+      "tags": [
+        "seller",
+        "listing appointment",
+        "spring 2027",
+        "move-up",
+        "warm"
+      ],
+      "lead_source": "Past client referral",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "3-6 months",
+      "financing": {
+        "status": "pre-qualified",
+        "lender_contact_id": "C025",
+        "amount": 640000,
+        "expires": "2027-03-01",
+        "note": "Pre-qual only; full approval once the listing is signed."
+      },
+      "description": "Selling her Matthews two-story in spring 2027 and buying a larger home nearby. Wants to list after the school year ends; husband Daniel is on board.",
+      "preferences": {
+        "neighborhoods": [
+          "Matthews",
+          "Weddington",
+          "Marvin"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 600000,
+        "price_max": 680000,
+        "beds_min": 4,
+        "baths_min": 3,
+        "must_haves": [
+          "first-floor office",
+          "fenced yard",
+          "3-car garage"
+        ],
+        "deal_breakers": [
+          "HOA over $1,200/yr",
+          "backs to a main road"
+        ],
+        "motivation": "Needs more space; wants to stay near Matthews.",
+        "budget_signals": [
+          "Wants to keep the monthly payment under $4,200"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-09-15",
+          "event": "Promoted to regional director; hybrid schedule",
+          "category": "career",
+          "sensitivity": "none"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2004,
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 2150,
+        "lot_acres": 0.24,
+        "purchase_price": 312000,
+        "estimated_value": 515000,
+        "mortgage_balance": 198000,
+        "interest_rate": 3.125,
+        "estimated_equity": 317000,
+        "roof_age_years": 21,
+        "hvac_age_years": 9,
+        "renovations": [
+          {
+            "year": 2019,
+            "work": "kitchen refresh (quartz, painted cabinets)"
+          },
+          {
+            "year": 2023,
+            "work": "LVP flooring downstairs"
+          }
+        ],
+        "condition_notes": "Original 2004 roof; seller may need to credit or replace."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C002",
+          "name": "Daniel Lopez",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C004",
+          "name": "Mario Lopez",
+          "relationship": "brother-in-law",
+          "group": "family"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-10-02",
+          "author": "Laura Bennett",
+          "text": "Coffee at Stacks. Wants to list late spring, not before. Asked for a rough CMA."
+        },
+        {
+          "date": "2026-11-12",
+          "author": "Laura Bennett",
+          "text": "Sent CMA range $500-525k. She thinks $530k. Daniel worried about the roof."
+        },
+        {
+          "date": "2026-12-01",
+          "author": "Laura Bennett",
+          "text": "Quick call: still spring. Wants names for a roof inspector."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send roof inspector names to Maria",
+          "type": "email",
+          "due": "2026-12-03",
+          "status": "overdue",
+          "id": "T001"
+        },
+        {
+          "title": "Text Maria happy birthday",
+          "type": "text",
+          "due": "2026-12-14",
+          "status": "open",
+          "id": "T002"
+        },
+        {
+          "title": "Listing prep walkthrough",
+          "type": "meeting",
+          "due": "2027-02-15",
+          "status": "open",
+          "id": "T003"
+        }
+      ],
+      "last_contacted": "2026-12-01"
+    },
+    {
+      "id": "C002",
+      "first_name": "Daniel",
+      "last_name": "Lopez",
+      "phones": {
+        "primary": "704-555-0113",
+        "home": "704-555-0148"
+      },
+      "email": "dan.lopez@example.net",
+      "home_address": {
+        "street": "2218 Hollow Pine Ct",
+        "city": "Matthews",
+        "state": "NC",
+        "zip": "28105",
+        "neighborhood": "Sardis Woods"
+      },
+      "birthday": "1982-04-03",
+      "home_anniversary": "2016-06-24",
+      "tags": [
+        "seller",
+        "co-owner",
+        "detail-oriented",
+        "move-up"
+      ],
+      "lead_source": "Past client referral",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "3-6 months",
+      "financing": {
+        "status": "pre-qualified",
+        "lender_contact_id": "C025",
+        "amount": 640000,
+        "expires": "2027-03-01",
+        "note": "Joint pre-qual with Maria."
+      },
+      "description": "Maria's husband and co-owner. Engineer; asks about numbers and inspection risk.",
+      "preferences": {
+        "neighborhoods": [
+          "Matthews",
+          "Weddington"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 600000,
+        "price_max": 660000,
+        "beds_min": 4,
+        "baths_min": 3,
+        "must_haves": [
+          "workshop space in garage",
+          "newer roof"
+        ],
+        "deal_breakers": [
+          "major foundation work"
+        ],
+        "motivation": "More space without a longer commute.",
+        "budget_signals": [
+          "Wants a quote before deciding on a roof credit"
+        ]
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "owns (see C001)",
+      "relationships": [
+        {
+          "contact_id": "C001",
+          "name": "Maria Lopez",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C004",
+          "name": "Mario Lopez",
+          "relationship": "brother",
+          "group": "family"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-12",
+          "author": "Laura Bennett",
+          "text": "Joined the CMA call. Most concerned about the roof and inspection."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Daniel a roof replacement cost range",
+          "type": "email",
+          "due": "2026-12-12",
+          "status": "open",
+          "id": "T004"
+        }
+      ],
+      "last_contacted": "2026-11-12"
+    },
+    {
+      "id": "C003",
+      "first_name": "Maria",
+      "last_name": "Lopes",
+      "phones": {
+        "primary": "980-555-0121",
+        "home": "980-555-0122"
+      },
+      "email": "mlopes.home@example.org",
+      "home_address": {
+        "street": "1540 Camden Loft Way, Apt 412",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28203",
+        "neighborhood": "South End"
+      },
+      "birthday": "1995-03-27",
+      "home_anniversary": null,
+      "tags": [
+        "buyer",
+        "first-time buyer",
+        "renter",
+        "open house",
+        "condo/townhome"
+      ],
+      "lead_source": "Open house",
+      "contact_type": "buyer",
+      "stage": "active",
+      "timeline": "6-12 months",
+      "financing": {
+        "status": "pre-qualified",
+        "lender_contact_id": null,
+        "amount": 340000,
+        "expires": "2027-01-15",
+        "note": "Pre-qualified online with her bank; no full approval yet."
+      },
+      "description": "First-time buyer renting in South End; met at an open house. Wants a townhome close to the light rail.",
+      "preferences": {
+        "neighborhoods": [
+          "South End",
+          "LoSo",
+          "Sedgefield",
+          "Pineville"
+        ],
+        "property_types": [
+          "townhome",
+          "condo"
+        ],
+        "price_min": 280000,
+        "price_max": 340000,
+        "beds_min": 2,
+        "baths_min": 2,
+        "must_haves": [
+          "walk to light rail",
+          "in-unit laundry",
+          "garage or assigned parking"
+        ],
+        "deal_breakers": [
+          "ground-floor units",
+          "HOA over $350/mo"
+        ],
+        "motivation": "Tired of rent increases; wants to build equity.",
+        "budget_signals": [
+          "Has about $18k saved for down payment",
+          "Rent is $1,950/mo"
+        ]
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "renting; lease ends 2027-07-31; rent $1,950/mo",
+      "relationships": [],
+      "notes": [
+        {
+          "date": "2026-10-19",
+          "author": "Laura Bennett",
+          "text": "Open house on Clanton Rd. Renting, lease up end of July. Light rail is a must."
+        },
+        {
+          "date": "2026-11-20",
+          "author": "Laura Bennett",
+          "text": "Sent 4 townhomes near Scaleybark; liked two, HOA too high on one."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Intro Maria Lopes to a lender for full pre-approval",
+          "type": "email",
+          "due": "2026-11-25",
+          "status": "overdue",
+          "id": "T005"
+        },
+        {
+          "title": "Send new LoSo townhome listings",
+          "type": "email",
+          "due": "2026-12-10",
+          "status": "open",
+          "id": "T006"
+        }
+      ],
+      "last_contacted": "2026-11-20"
+    },
+    {
+      "id": "C004",
+      "first_name": "Mario",
+      "last_name": "Lopez",
+      "phones": {
+        "primary": "704-555-0131",
+        "home": "704-555-0132"
+      },
+      "email": "mario.lopez@example.com",
+      "home_address": {
+        "street": "905 Ashcombe Dr",
+        "city": "Pineville",
+        "state": "NC",
+        "zip": "28134",
+        "neighborhood": "Lake Park"
+      },
+      "birthday": "1979-08-19",
+      "home_anniversary": "2021-03-12",
+      "tags": [
+        "past client",
+        "sphere",
+        "referral source",
+        "homeowner"
+      ],
+      "lead_source": "Sign call",
+      "contact_type": "past client",
+      "stage": "past client",
+      "timeline": "18+ months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Daniel's brother. Bought in Pineville in 2021 with Laura; sends referrals and isn't planning to move.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": "Happy where he is; might downsize when he retires.",
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 1998,
+        "beds": 3,
+        "baths": 2,
+        "sqft": 1620,
+        "lot_acres": 0.21,
+        "purchase_price": 265000,
+        "estimated_value": 385000,
+        "mortgage_balance": 205000,
+        "interest_rate": 2.875,
+        "estimated_equity": 180000,
+        "roof_age_years": 6,
+        "hvac_age_years": 12,
+        "renovations": [
+          {
+            "year": 2020,
+            "work": "roof replaced (prior owner)"
+          },
+          {
+            "year": 2024,
+            "work": "deck rebuilt"
+          }
+        ],
+        "condition_notes": "Well kept. HVAC is due for replacement in a few years."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C002",
+          "name": "Daniel Lopez",
+          "relationship": "brother",
+          "group": "family"
+        },
+        {
+          "contact_id": "C001",
+          "name": "Maria Lopez",
+          "relationship": "sister-in-law",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-06-02",
+          "author": "Laura Bennett",
+          "text": "Home anniversary call in March went well. Mentioned his brother may sell next year."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Mail Mario a home anniversary card",
+          "type": "mail",
+          "due": "2027-03-05",
+          "status": "open",
+          "id": "T007"
+        }
+      ],
+      "last_contacted": "2026-06-02"
+    },
+    {
+      "id": "C005",
+      "first_name": "Catherine",
+      "last_name": "Reyes",
+      "phones": {
+        "primary": "704-555-0141",
+        "home": "704-555-0145"
+      },
+      "email": "catherine.reyes@example.com",
+      "home_address": {
+        "street": "7710 Marlow Bend Rd",
+        "city": "Weddington",
+        "state": "NC",
+        "zip": "28104",
+        "neighborhood": "Weddington Chase"
+      },
+      "birthday": "1961-05-09",
+      "home_anniversary": "2002-08-30",
+      "tags": [
+        "seller",
+        "downsizing",
+        "listing appointment",
+        "high equity",
+        "hot"
+      ],
+      "lead_source": "Farming mailer",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "cash buyer",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": "Plans to buy with sale proceeds; no mortgage."
+      },
+      "description": "Downsizing from a large Weddington home to a one-story with less upkeep. Listing appointment held; decision expected after the holidays.",
+      "preferences": {
+        "neighborhoods": [
+          "Ballantyne",
+          "Waxhaw",
+          "Indian Land"
+        ],
+        "property_types": [
+          "single-family",
+          "patio home"
+        ],
+        "price_min": 450000,
+        "price_max": 600000,
+        "beds_min": 3,
+        "baths_min": 2,
+        "must_haves": [
+          "primary bedroom on main",
+          "low-maintenance yard",
+          "near Blakeney shops"
+        ],
+        "deal_breakers": [
+          "stairs to the primary",
+          "big lawn"
+        ],
+        "motivation": "Less house to keep up; wants to travel.",
+        "budget_signals": [
+          "Wants to buy without a mortgage",
+          "Will not list under $1.05M"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-08-20",
+          "event": "Youngest child moved out (empty nest)",
+          "category": "household",
+          "sensitivity": "protected"
+        },
+        {
+          "date": "2026-06-30",
+          "event": "Retired from teaching",
+          "category": "career",
+          "sensitivity": "none"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2001,
+        "beds": 5,
+        "baths": 4.5,
+        "sqft": 4380,
+        "lot_acres": 1.1,
+        "purchase_price": 489000,
+        "estimated_value": 1095000,
+        "mortgage_balance": 0,
+        "interest_rate": null,
+        "estimated_equity": 1095000,
+        "roof_age_years": 9,
+        "hvac_age_years": 4,
+        "renovations": [
+          {
+            "year": 2017,
+            "work": "roof replaced"
+          },
+          {
+            "year": 2021,
+            "work": "primary bath remodel"
+          },
+          {
+            "year": 2022,
+            "work": "HVAC (2 units) replaced"
+          }
+        ],
+        "condition_notes": "Paid off. Pool needs resurfacing; basement carpet is dated."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C007",
+          "name": "Robert Reyes",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C008",
+          "name": "Ethan Reyes",
+          "relationship": "son",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-05",
+          "author": "Laura Bennett",
+          "text": "Listing appointment. Wants $1.1M; comps support $1.05-1.08M. Pool resurfacing quote pending."
+        },
+        {
+          "date": "2026-11-21",
+          "author": "Laura Bennett",
+          "text": "Robert wants to wait until after the holidays to decide."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Follow up on listing decision",
+          "type": "call",
+          "due": "2027-01-06",
+          "status": "open",
+          "id": "T008"
+        },
+        {
+          "title": "Send Catherine a pool resurfacing contact",
+          "type": "email",
+          "due": "2026-11-28",
+          "status": "done",
+          "id": "T009"
+        }
+      ],
+      "last_contacted": "2026-11-21"
+    },
+    {
+      "id": "C006",
+      "first_name": "Kathryn",
+      "last_name": "Reese",
+      "phones": {
+        "primary": "803-555-0151",
+        "home": "803-555-0152"
+      },
+      "email": "k.reese.properties@example.net",
+      "home_address": {
+        "street": "318 Tega Shoals Ln",
+        "city": "Fort Mill",
+        "state": "SC",
+        "zip": "29715",
+        "neighborhood": "Baxter Village"
+      },
+      "birthday": "1975-11-30",
+      "home_anniversary": "2012-04-16",
+      "tags": [
+        "investor",
+        "cash buyer",
+        "rentals",
+        "repeat client",
+        "fast decisions"
+      ],
+      "lead_source": "Website",
+      "contact_type": "investor",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "cash buyer",
+        "lender_contact_id": null,
+        "amount": 300000,
+        "expires": null,
+        "note": "Proof of funds on file (expires with her bank statement, Jan 2027)."
+      },
+      "description": "Investor with three rentals in Pineville and Fort Mill. Looking for one more small house that needs little work and rents easily.",
+      "preferences": {
+        "neighborhoods": [
+          "Pineville",
+          "Fort Mill",
+          "Rock Hill"
+        ],
+        "property_types": [
+          "single-family",
+          "townhome"
+        ],
+        "price_min": 220000,
+        "price_max": 300000,
+        "beds_min": 3,
+        "baths_min": 2,
+        "must_haves": [
+          "rent at least $1,900/mo",
+          "roof under 10 years",
+          "no HOA rental cap"
+        ],
+        "deal_breakers": [
+          "septic",
+          "flood zone",
+          "HOA that bans rentals"
+        ],
+        "motivation": "Building a rental portfolio for retirement income.",
+        "budget_signals": [
+          "Cash up to $300k",
+          "Wants a 7% cap rate"
+        ]
+      },
+      "life_events": [],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2008,
+        "beds": 4,
+        "baths": 3,
+        "sqft": 2640,
+        "lot_acres": 0.18,
+        "purchase_price": 268000,
+        "estimated_value": 540000,
+        "mortgage_balance": 121000,
+        "interest_rate": 2.75,
+        "estimated_equity": 419000,
+        "roof_age_years": 3,
+        "hvac_age_years": 7,
+        "renovations": [
+          {
+            "year": 2023,
+            "work": "roof replaced"
+          }
+        ],
+        "condition_notes": "Primary home; well kept."
+      },
+      "current_housing": "owns (plus 3 rentals)",
+      "relationships": [
+        {
+          "contact_id": "C011",
+          "name": "John Parks",
+          "relationship": "seller (2024 sale to her)",
+          "group": "transaction"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-09-14",
+          "author": "Laura Bennett",
+          "text": "Closed on the Parks house in 2024 as a rental; it's performing well. Wants one more."
+        },
+        {
+          "date": "2026-11-30",
+          "author": "Laura Bennett",
+          "text": "Passed on Gable St: HOA caps rentals. Send only no-HOA or rental-friendly HOAs."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Run rental comps for 3-bed Pineville listings",
+          "type": "analysis",
+          "due": "2026-12-09",
+          "status": "open",
+          "id": "T010"
+        }
+      ],
+      "last_contacted": "2026-11-30"
+    },
+    {
+      "id": "C007",
+      "first_name": "Robert",
+      "last_name": "Reyes",
+      "phones": {
+        "primary": "704-555-0142",
+        "home": "704-555-0145"
+      },
+      "email": "bob.reyes@example.org",
+      "home_address": {
+        "street": "7710 Marlow Bend Rd",
+        "city": "Weddington",
+        "state": "NC",
+        "zip": "28104",
+        "neighborhood": "Weddington Chase"
+      },
+      "birthday": "1959-01-22",
+      "home_anniversary": "2002-08-30",
+      "tags": [
+        "seller",
+        "downsizing",
+        "cautious",
+        "high equity"
+      ],
+      "lead_source": "Farming mailer",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "cash buyer",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": "Joint with Catherine."
+      },
+      "description": "Catherine's husband. More hesitant to sell; wants to time it after the holidays.",
+      "preferences": {
+        "neighborhoods": [
+          "Ballantyne",
+          "Waxhaw"
+        ],
+        "property_types": [
+          "single-family",
+          "patio home"
+        ],
+        "price_min": 450000,
+        "price_max": 575000,
+        "beds_min": 3,
+        "baths_min": 2,
+        "must_haves": [
+          "two-car garage",
+          "room for a workshop"
+        ],
+        "deal_breakers": [
+          "busy road"
+        ],
+        "motivation": "Agrees on downsizing but in no rush.",
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "owns (see C005)",
+      "relationships": [
+        {
+          "contact_id": "C005",
+          "name": "Catherine Reyes",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C008",
+          "name": "Ethan Reyes",
+          "relationship": "son",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-21",
+          "author": "Laura Bennett",
+          "text": "Asked to hold off until January. Wants to see what patio homes are available first."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Robert a patio home market snapshot",
+          "type": "email",
+          "due": "2026-12-15",
+          "status": "open",
+          "id": "T011"
+        }
+      ],
+      "last_contacted": "2026-11-21"
+    },
+    {
+      "id": "C008",
+      "first_name": "Ethan",
+      "last_name": "Reyes",
+      "phones": {
+        "primary": "980-555-0161",
+        "home": "980-555-0162"
+      },
+      "email": "ethan.reyes@example.com",
+      "home_address": {
+        "street": "611 Briar Gate Ln, Unit 3",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28209",
+        "neighborhood": "Madison Park"
+      },
+      "birthday": "1999-07-11",
+      "home_anniversary": null,
+      "tags": [
+        "buyer",
+        "first-time buyer",
+        "pre-approved",
+        "family referral",
+        "condo/townhome"
+      ],
+      "lead_source": "Family referral",
+      "contact_type": "buyer",
+      "stage": "active",
+      "timeline": "3-6 months",
+      "financing": {
+        "status": "pre-approved",
+        "lender_contact_id": "C025",
+        "amount": 375000,
+        "expires": "2027-02-20",
+        "note": "Full approval; 5% down."
+      },
+      "description": "Catherine and Robert's son. First-time buyer with a full pre-approval, looking for a townhome near his office in SouthPark.",
+      "preferences": {
+        "neighborhoods": [
+          "SouthPark",
+          "Madison Park",
+          "Montclaire"
+        ],
+        "property_types": [
+          "townhome",
+          "condo"
+        ],
+        "price_min": 300000,
+        "price_max": 375000,
+        "beds_min": 2,
+        "baths_min": 2,
+        "must_haves": [
+          "under 15 minutes to SouthPark",
+          "garage",
+          "outdoor space"
+        ],
+        "deal_breakers": [
+          "shared walls on both sides",
+          "no parking"
+        ],
+        "motivation": "Wants to stop renting and be near work.",
+        "budget_signals": [
+          "Payment target about $2,600/mo"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-10-01",
+          "event": "Started new job in SouthPark",
+          "category": "career",
+          "sensitivity": "none"
+        }
+      ],
+      "property": null,
+      "current_housing": "renting; lease ends 2027-04-30",
+      "relationships": [
+        {
+          "contact_id": "C005",
+          "name": "Catherine Reyes",
+          "relationship": "mother",
+          "group": "family"
+        },
+        {
+          "contact_id": "C007",
+          "name": "Robert Reyes",
+          "relationship": "father",
+          "group": "family"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-08",
+          "author": "Laura Bennett",
+          "text": "Pre-approved with Olivia at $375k. Wants to tour on Saturdays only."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Set up Saturday tour of 3 Madison Park townhomes",
+          "type": "showing",
+          "due": "2026-12-12",
+          "status": "open",
+          "id": "T012"
+        }
+      ],
+      "last_contacted": "2026-11-08"
+    },
+    {
+      "id": "C009",
+      "first_name": "Jon",
+      "last_name": "Park",
+      "phones": {
+        "primary": "614-555-0171",
+        "home": "614-555-0173"
+      },
+      "email": "jon.park@example.net",
+      "home_address": {
+        "street": "44 Linden Arch Dr",
+        "city": "Dublin",
+        "state": "OH",
+        "zip": "43017",
+        "neighborhood": "Muirfield"
+      },
+      "birthday": "1988-02-17",
+      "home_anniversary": "2018-09-07",
+      "tags": [
+        "buyer",
+        "relocation",
+        "pre-approved",
+        "hot",
+        "out of state"
+      ],
+      "lead_source": "Relocation company",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "pre-approved",
+        "lender_contact_id": "C025",
+        "amount": 720000,
+        "expires": "2027-03-10",
+        "note": "Approval assumes the Ohio home sells or is under contract."
+      },
+      "description": "Relocating from Columbus, Ohio for a new job in Ballantyne starting February. Touring by video, then one in-person weekend in January.",
+      "preferences": {
+        "neighborhoods": [
+          "Ballantyne",
+          "Waxhaw",
+          "Marvin"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 600000,
+        "price_max": 720000,
+        "beds_min": 4,
+        "baths_min": 3,
+        "must_haves": [
+          "under 20 min to Ballantyne Corporate Park",
+          "home office",
+          "move-in ready"
+        ],
+        "deal_breakers": [
+          "needs major work",
+          "flood zone"
+        ],
+        "motivation": "Job relocation; needs to be settled by March.",
+        "budget_signals": [
+          "Relocation package covers closing costs",
+          "Home in Ohio has about $160k equity"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-11-01",
+          "event": "Accepted job transfer to Charlotte (start 2027-02-01)",
+          "category": "career",
+          "sensitivity": "none"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2010,
+        "beds": 4,
+        "baths": 2.5,
+        "sqft": 2480,
+        "lot_acres": 0.3,
+        "purchase_price": 335000,
+        "estimated_value": 455000,
+        "mortgage_balance": 278000,
+        "interest_rate": 3.5,
+        "estimated_equity": 177000,
+        "roof_age_years": 16,
+        "hvac_age_years": 16,
+        "renovations": [],
+        "condition_notes": "Ohio home; listing with an Ohio agent. Original roof and HVAC."
+      },
+      "current_housing": "owns (Ohio, selling)",
+      "relationships": [
+        {
+          "contact_id": "C010",
+          "name": "Grace Park",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-14",
+          "author": "Laura Bennett",
+          "text": "Intro call via the relocation company. Start date Feb 1. Grace leads on neighborhoods."
+        },
+        {
+          "date": "2026-12-02",
+          "author": "Laura Bennett",
+          "text": "Video tour of 2 Ballantyne homes. Liked Ardrey Kell Rd area; too much traffic on one."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Book in-person tour weekend with the Parks",
+          "type": "showing",
+          "due": "2027-01-09",
+          "status": "open",
+          "id": "T013"
+        },
+        {
+          "title": "Send Ballantyne area guide and commute map",
+          "type": "email",
+          "due": "2026-12-04",
+          "status": "done",
+          "id": "T014"
+        }
+      ],
+      "last_contacted": "2026-12-02"
+    },
+    {
+      "id": "C010",
+      "first_name": "Grace",
+      "last_name": "Park",
+      "phones": {
+        "primary": "614-555-0172",
+        "home": "614-555-0173"
+      },
+      "email": "grace.park@example.net",
+      "home_address": {
+        "street": "44 Linden Arch Dr",
+        "city": "Dublin",
+        "state": "OH",
+        "zip": "43017",
+        "neighborhood": "Muirfield"
+      },
+      "birthday": "1989-12-21",
+      "home_anniversary": "2018-09-07",
+      "tags": [
+        "buyer",
+        "relocation",
+        "decision maker",
+        "out of state"
+      ],
+      "lead_source": "Relocation company",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "pre-approved",
+        "lender_contact_id": "C025",
+        "amount": 720000,
+        "expires": "2027-03-10",
+        "note": "Joint with Jon."
+      },
+      "description": "Jon's spouse. Works remotely; leads the neighborhood search and wants walkable amenities.",
+      "preferences": {
+        "neighborhoods": [
+          "Ballantyne",
+          "Waxhaw"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 600000,
+        "price_max": 700000,
+        "beds_min": 4,
+        "baths_min": 3,
+        "must_haves": [
+          "walk to a park or greenway",
+          "dedicated office",
+          "screened porch"
+        ],
+        "deal_breakers": [
+          "cul-de-sac with no sidewalks",
+          "busy road"
+        ],
+        "motivation": "Wants a neighborhood with sidewalks and trails.",
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "owns (see C009)",
+      "relationships": [
+        {
+          "contact_id": "C009",
+          "name": "Jon Park",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-12-02",
+          "author": "Laura Bennett",
+          "text": "Asked about greenway access near Ballantyne; loves screened porches."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Grace greenway map for Ballantyne/Waxhaw",
+          "type": "email",
+          "due": "2026-12-09",
+          "status": "open",
+          "id": "T015"
+        }
+      ],
+      "last_contacted": "2026-12-02"
+    },
+    {
+      "id": "C011",
+      "first_name": "John",
+      "last_name": "Parks",
+      "phones": {
+        "primary": "704-555-0181",
+        "home": "704-555-0182"
+      },
+      "email": "jparks@example.com",
+      "home_address": {
+        "street": "2905 Kenley Mill Ct, Apt 2B",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28226",
+        "neighborhood": "Carmel"
+      },
+      "birthday": "1970-10-04",
+      "home_anniversary": null,
+      "tags": [
+        "past client",
+        "renter",
+        "nurture",
+        "may buy again"
+      ],
+      "lead_source": "Past client",
+      "contact_type": "past client",
+      "stage": "nurture",
+      "timeline": "12-18 months",
+      "financing": {
+        "status": "not started",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Sold his Pineville house through Laura in 2024 and has been renting since. May buy a condo once his job settles.",
+      "preferences": {
+        "neighborhoods": [
+          "Carmel",
+          "SouthPark",
+          "Quail Hollow"
+        ],
+        "property_types": [
+          "condo"
+        ],
+        "price_min": 250000,
+        "price_max": 350000,
+        "beds_min": 2,
+        "baths_min": 2,
+        "must_haves": [
+          "elevator building",
+          "pool"
+        ],
+        "deal_breakers": [
+          "HOA special assessments"
+        ],
+        "motivation": "Renting to stay flexible; may buy once settled.",
+        "budget_signals": [
+          "Has proceeds from the 2024 sale in savings"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2024-05-20",
+          "event": "Sold Pineville home",
+          "category": "housing",
+          "sensitivity": "none"
+        }
+      ],
+      "property": null,
+      "current_housing": "renting; month-to-month",
+      "relationships": [
+        {
+          "contact_id": "C006",
+          "name": "Kathryn Reese",
+          "relationship": "buyer (2024 purchase)",
+          "group": "transaction"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-08-11",
+          "author": "Laura Bennett",
+          "text": "Check-in: still renting. Revisit spring/summer 2027."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Quarterly check-in with John Parks",
+          "type": "call",
+          "due": "2026-11-15",
+          "status": "overdue",
+          "id": "T016"
+        }
+      ],
+      "last_contacted": "2026-08-11"
+    },
+    {
+      "id": "C012",
+      "first_name": "Priya",
+      "last_name": "Raman",
+      "phones": {
+        "primary": "980-555-0191",
+        "home": "980-555-0192"
+      },
+      "email": "priya.raman@example.org",
+      "home_address": {
+        "street": "4120 Fairhaven Commons Dr, Apt 210",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28211",
+        "neighborhood": "Cotswold"
+      },
+      "birthday": "1992-09-02",
+      "home_anniversary": null,
+      "tags": [
+        "buyer",
+        "townhome",
+        "pre-qualified",
+        "referral",
+        "SouthPark"
+      ],
+      "lead_source": "Client referral",
+      "contact_type": "buyer",
+      "stage": "active",
+      "timeline": "3-6 months",
+      "financing": {
+        "status": "pre-qualified",
+        "lender_contact_id": "C025",
+        "amount": 425000,
+        "expires": "2027-02-01",
+        "note": "Upgrading to full approval in December."
+      },
+      "description": "Buyer referred by coworker Elena Vasquez. Wants a SouthPark-area townhome before her lease ends in spring.",
+      "preferences": {
+        "neighborhoods": [
+          "SouthPark",
+          "Cotswold",
+          "Myers Park"
+        ],
+        "property_types": [
+          "townhome"
+        ],
+        "price_min": 350000,
+        "price_max": 425000,
+        "beds_min": 3,
+        "baths_min": 2.5,
+        "must_haves": [
+          "end unit",
+          "2-car garage",
+          "natural light"
+        ],
+        "deal_breakers": [
+          "needs a full kitchen redo",
+          "steep driveway"
+        ],
+        "motivation": "Lease ending; wants to own close to work.",
+        "budget_signals": [
+          "Will put 10% down"
+        ]
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "renting; lease ends 2027-04-30",
+      "relationships": [
+        {
+          "contact_id": "C013",
+          "name": "Anjali Raman",
+          "relationship": "sister",
+          "group": "family"
+        },
+        {
+          "contact_id": "C022",
+          "name": "Elena Vasquez",
+          "relationship": "referred by (coworker)",
+          "group": "referral"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-24",
+          "author": "Laura Bennett",
+          "text": "Consult at the office. End unit is a must. Sister Anjali may sell in a year or two."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Priya 3 end-unit townhomes",
+          "type": "email",
+          "due": "2026-12-08",
+          "status": "open",
+          "id": "T017"
+        }
+      ],
+      "last_contacted": "2026-11-24"
+    },
+    {
+      "id": "C013",
+      "first_name": "Anjali",
+      "last_name": "Raman",
+      "phones": {
+        "primary": "704-555-0193",
+        "home": "704-555-0194"
+      },
+      "email": "anjali.r@example.com",
+      "home_address": {
+        "street": "13306 Bramble Ridge Dr",
+        "city": "Huntersville",
+        "state": "NC",
+        "zip": "28078",
+        "neighborhood": "Birkdale Village"
+      },
+      "birthday": "1987-06-15",
+      "home_anniversary": "2017-10-27",
+      "tags": [
+        "homeowner",
+        "possible seller",
+        "sphere",
+        "nurture"
+      ],
+      "lead_source": "Family referral",
+      "contact_type": "sphere",
+      "stage": "nurture",
+      "timeline": "18+ months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Priya's sister. Owns in Huntersville; might sell to move closer to Charlotte in a year or two.",
+      "preferences": {
+        "neighborhoods": [
+          "Plaza Midwood",
+          "NoDa"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [
+          "walkable"
+        ],
+        "deal_breakers": [],
+        "motivation": "Long commute; would like to live closer in.",
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2006,
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 1980,
+        "lot_acres": 0.2,
+        "purchase_price": 248000,
+        "estimated_value": 465000,
+        "mortgage_balance": 151000,
+        "interest_rate": 3.25,
+        "estimated_equity": 314000,
+        "roof_age_years": 20,
+        "hvac_age_years": 11,
+        "renovations": [
+          {
+            "year": 2022,
+            "work": "bathroom update"
+          }
+        ],
+        "condition_notes": "Roof is original (2006)."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C012",
+          "name": "Priya Raman",
+          "relationship": "sister",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-24",
+          "author": "Laura Bennett",
+          "text": "Heard about her from Priya; no direct contact yet."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Ask Priya for a warm intro to Anjali",
+          "type": "text",
+          "due": "2026-12-15",
+          "status": "open",
+          "id": "T018"
+        }
+      ],
+      "last_contacted": null
+    },
+    {
+      "id": "C014",
+      "first_name": "Marcus",
+      "last_name": "Whitfield",
+      "phones": {
+        "primary": "704-555-0103",
+        "home": "704-555-0104"
+      },
+      "email": "marcus.whitfield@example.net",
+      "home_address": {
+        "street": "1009 Stonecroft Hollow Rd",
+        "city": "Weddington",
+        "state": "NC",
+        "zip": "28173",
+        "neighborhood": "Providence Downs South"
+      },
+      "birthday": "1977-03-30",
+      "home_anniversary": "2013-05-17",
+      "tags": [
+        "seller",
+        "must sell",
+        "hot",
+        "sensitive",
+        "referral"
+      ],
+      "lead_source": "Sphere referral",
+      "contact_type": "seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": "Will rent short term after the sale."
+      },
+      "description": "Selling the Weddington home he co-owns with Tanya as part of their separation. Wants a quick, quiet sale.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": "Must sell; both owners need to sign.",
+        "budget_signals": [
+          "Wants net proceeds split cleanly; no seller concessions over 2%"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-09-01",
+          "event": "Separation; house must be sold",
+          "category": "household",
+          "sensitivity": "private"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2012,
+        "beds": 5,
+        "baths": 4,
+        "sqft": 3650,
+        "lot_acres": 0.5,
+        "purchase_price": 455000,
+        "estimated_value": 865000,
+        "mortgage_balance": 312000,
+        "interest_rate": 3.375,
+        "estimated_equity": 553000,
+        "roof_age_years": 14,
+        "hvac_age_years": 14,
+        "renovations": [
+          {
+            "year": 2020,
+            "work": "finished bonus room"
+          }
+        ],
+        "condition_notes": "Good shape; needs paint touch-ups and a deep clean before photos."
+      },
+      "current_housing": "owns (co-owned with C015)",
+      "relationships": [
+        {
+          "contact_id": "C015",
+          "name": "Tanya Whitfield",
+          "relationship": "ex-spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C018",
+          "name": "Derek Sullivan",
+          "relationship": "referred by",
+          "group": "referral"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-03",
+          "author": "Laura Bennett",
+          "text": "Met at the house. Wants to list in January. Both owners must sign; keep comms to both."
+        },
+        {
+          "date": "2026-11-28",
+          "author": "Laura Bennett",
+          "text": "Painter scheduled the week of Jan 4."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send listing agreement to Marcus and Tanya for e-signature",
+          "type": "email",
+          "due": "2026-12-05",
+          "status": "overdue",
+          "id": "T019"
+        },
+        {
+          "title": "Book photographer after painting",
+          "type": "admin",
+          "due": "2027-01-11",
+          "status": "open",
+          "id": "T020"
+        }
+      ],
+      "last_contacted": "2026-11-28"
+    },
+    {
+      "id": "C015",
+      "first_name": "Tanya",
+      "last_name": "Whitfield",
+      "phones": {
+        "primary": "704-555-0105",
+        "home": "704-555-0106"
+      },
+      "email": "tanya.whitfield@example.com",
+      "home_address": {
+        "street": "1622 Rowan Glade Ct, Apt 5",
+        "city": "Matthews",
+        "state": "NC",
+        "zip": "28105",
+        "neighborhood": "Downtown Matthews"
+      },
+      "birthday": "1980-12-27",
+      "home_anniversary": "2013-05-17",
+      "tags": [
+        "seller",
+        "buyer",
+        "pre-approved",
+        "sensitive"
+      ],
+      "lead_source": "Sphere referral",
+      "contact_type": "buyer + seller",
+      "stage": "active",
+      "timeline": "3-6 months",
+      "financing": {
+        "status": "pre-approved",
+        "lender_contact_id": "C025",
+        "amount": 410000,
+        "expires": "2027-03-31",
+        "note": "Approval counts her share of sale proceeds as down payment."
+      },
+      "description": "Co-owner of the Weddington home. Renting in Matthews now; buying a smaller home after the sale closes.",
+      "preferences": {
+        "neighborhoods": [
+          "Matthews",
+          "Mint Hill",
+          "Stallings"
+        ],
+        "property_types": [
+          "single-family",
+          "townhome"
+        ],
+        "price_min": 340000,
+        "price_max": 410000,
+        "beds_min": 3,
+        "baths_min": 2,
+        "must_haves": [
+          "one story or primary on main",
+          "small yard",
+          "walk to downtown Matthews"
+        ],
+        "deal_breakers": [
+          "big yard to maintain",
+          "long commute"
+        ],
+        "motivation": "Fresh start in a smaller home.",
+        "budget_signals": [
+          "Down payment depends on the Weddington sale"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-09-01",
+          "event": "Separation; moved to a rental",
+          "category": "household",
+          "sensitivity": "private"
+        }
+      ],
+      "property": null,
+      "current_housing": "renting; lease ends 2027-05-31",
+      "relationships": [
+        {
+          "contact_id": "C014",
+          "name": "Marcus Whitfield",
+          "relationship": "ex-spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C025",
+          "name": "Olivia Hart",
+          "relationship": "lender",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-03",
+          "author": "Laura Bennett",
+          "text": "Separate call. Wants to buy after closing on Weddington. Prefers email."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Set up Tanya's Matthews/Mint Hill search",
+          "type": "admin",
+          "due": "2026-12-10",
+          "status": "open",
+          "id": "T021"
+        }
+      ],
+      "last_contacted": "2026-11-03"
+    },
+    {
+      "id": "C016",
+      "first_name": "Harold",
+      "last_name": "Jennings",
+      "phones": {
+        "primary": "704-555-0115",
+        "home": "704-555-0116"
+      },
+      "email": "hjennings48@example.org",
+      "home_address": {
+        "street": "3412 Old Sardis Ridge Rd",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28270",
+        "neighborhood": "Sardis Forest"
+      },
+      "birthday": "1948-12-22",
+      "home_anniversary": "1985-07-19",
+      "tags": [
+        "seller",
+        "downsizing",
+        "needs family input",
+        "long-time owner",
+        "warm"
+      ],
+      "lead_source": "Family referral",
+      "contact_type": "buyer + seller",
+      "stage": "nurture",
+      "timeline": "6-12 months",
+      "financing": {
+        "status": "cash buyer",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": "Home is paid off; would buy with sale proceeds."
+      },
+      "description": "Long-time owner thinking about selling the family home and moving closer to his daughter Lisa in Cornelius.",
+      "preferences": {
+        "neighborhoods": [
+          "Cornelius",
+          "Davidson",
+          "Huntersville"
+        ],
+        "property_types": [
+          "patio home",
+          "condo",
+          "55+ community"
+        ],
+        "price_min": 300000,
+        "price_max": 450000,
+        "beds_min": 2,
+        "baths_min": 2,
+        "must_haves": [
+          "single level",
+          "near Lisa",
+          "low maintenance"
+        ],
+        "deal_breakers": [
+          "stairs",
+          "large yard"
+        ],
+        "motivation": "House is too big to maintain alone.",
+        "budget_signals": [
+          "Wants to keep some proceeds in savings"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2025-11-10",
+          "event": "Spouse passed away",
+          "category": "household",
+          "sensitivity": "private"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 1978,
+        "beds": 4,
+        "baths": 2.5,
+        "sqft": 2600,
+        "lot_acres": 0.6,
+        "purchase_price": 89000,
+        "estimated_value": 610000,
+        "mortgage_balance": 0,
+        "interest_rate": null,
+        "estimated_equity": 610000,
+        "roof_age_years": 18,
+        "hvac_age_years": 22,
+        "renovations": [
+          {
+            "year": 1999,
+            "work": "sunroom addition"
+          },
+          {
+            "year": 2008,
+            "work": "roof replaced"
+          }
+        ],
+        "condition_notes": "Dated kitchen and baths; HVAC from 2004; likely an as-is or light-prep sale."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C017",
+          "name": "Lisa Monroe",
+          "relationship": "daughter",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-09-25",
+          "author": "Laura Bennett",
+          "text": "Lisa set up the meeting. Harold isn't ready yet; maybe late spring or summer."
+        },
+        {
+          "date": "2026-11-18",
+          "author": "Laura Bennett",
+          "text": "Toured a Cornelius patio home with Lisa just to look. He liked the one-level plan."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Harold a holiday card",
+          "type": "mail",
+          "due": "2026-12-15",
+          "status": "open",
+          "id": "T022"
+        },
+        {
+          "title": "Call Harold for his birthday",
+          "type": "call",
+          "due": "2026-12-22",
+          "status": "open",
+          "id": "T023"
+        }
+      ],
+      "last_contacted": "2026-11-18"
+    },
+    {
+      "id": "C017",
+      "first_name": "Lisa",
+      "last_name": "Monroe",
+      "phones": {
+        "primary": "980-555-0117",
+        "home": "980-555-0118"
+      },
+      "email": "lisa.monroe@example.com",
+      "home_address": {
+        "street": "19815 Harbor Wren Dr",
+        "city": "Cornelius",
+        "state": "NC",
+        "zip": "28031",
+        "neighborhood": "The Peninsula"
+      },
+      "birthday": "1976-04-25",
+      "home_anniversary": "2015-08-14",
+      "tags": [
+        "past client",
+        "referral source",
+        "family decision maker",
+        "sphere"
+      ],
+      "lead_source": "Past client",
+      "contact_type": "past client",
+      "stage": "past client",
+      "timeline": "18+ months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Past client (bought in Cornelius in 2015) and Harold's daughter. Helps him plan the move.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": "Not moving; helping her father.",
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2003,
+        "beds": 4,
+        "baths": 3.5,
+        "sqft": 3300,
+        "lot_acres": 0.35,
+        "purchase_price": 410000,
+        "estimated_value": 845000,
+        "mortgage_balance": 238000,
+        "interest_rate": 2.99,
+        "estimated_equity": 607000,
+        "roof_age_years": 11,
+        "hvac_age_years": 5,
+        "renovations": [
+          {
+            "year": 2021,
+            "work": "kitchen remodel"
+          },
+          {
+            "year": 2021,
+            "work": "HVAC replaced"
+          }
+        ],
+        "condition_notes": "Excellent condition."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C016",
+          "name": "Harold Jennings",
+          "relationship": "father",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-18",
+          "author": "Laura Bennett",
+          "text": "Thinks her dad will be ready by summer. Prefers texts over calls."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Text Lisa a recap of the Cornelius patio home tour",
+          "type": "text",
+          "due": "2026-11-19",
+          "status": "done",
+          "id": "T024"
+        }
+      ],
+      "last_contacted": "2026-11-18"
+    },
+    {
+      "id": "C018",
+      "first_name": "Derek",
+      "last_name": "Sullivan",
+      "phones": {
+        "primary": "704-555-0124",
+        "home": "704-555-0125"
+      },
+      "email": "derek@sullivanbuilds.example.com",
+      "home_address": {
+        "street": "8807 Copper Kettle Ln",
+        "city": "Mint Hill",
+        "state": "NC",
+        "zip": "28227",
+        "neighborhood": "Brighton Park"
+      },
+      "birthday": "1981-12-11",
+      "home_anniversary": "2011-02-25",
+      "tags": [
+        "referral partner",
+        "contractor",
+        "sphere",
+        "VIP"
+      ],
+      "lead_source": "Sphere",
+      "contact_type": "referral partner",
+      "stage": "partner",
+      "timeline": null,
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "General contractor and Laura's top referral partner. Gives repair estimates for sellers.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": null,
+        "budget_signals": []
+      },
+      "life_events": [
+        {
+          "date": "2026-04-01",
+          "event": "Opened his own contracting company",
+          "category": "career",
+          "sensitivity": "none"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 1995,
+        "beds": 4,
+        "baths": 3,
+        "sqft": 2700,
+        "lot_acres": 0.9,
+        "purchase_price": 210000,
+        "estimated_value": 520000,
+        "mortgage_balance": 96000,
+        "interest_rate": 3.0,
+        "estimated_equity": 424000,
+        "roof_age_years": 4,
+        "hvac_age_years": 4,
+        "renovations": [
+          {
+            "year": 2022,
+            "work": "full gut renovation by owner"
+          }
+        ],
+        "condition_notes": "Owner is a contractor; immaculate."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C014",
+          "name": "Marcus Whitfield",
+          "relationship": "referral",
+          "group": "referral"
+        },
+        {
+          "contact_id": "C019",
+          "name": "Brianna Cole",
+          "relationship": "referral",
+          "group": "referral"
+        },
+        {
+          "contact_id": "C021",
+          "name": "Sam Okafor",
+          "relationship": "client",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-10",
+          "author": "Laura Bennett",
+          "text": "Sent Marcus and Brianna this fall. Send him a thank-you gift."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Derek a referral thank-you gift",
+          "type": "mail",
+          "due": "2026-11-20",
+          "status": "overdue",
+          "id": "T025"
+        },
+        {
+          "title": "Text Derek happy birthday",
+          "type": "text",
+          "due": "2026-12-11",
+          "status": "open",
+          "id": "T026"
+        }
+      ],
+      "last_contacted": "2026-11-10"
+    },
+    {
+      "id": "C019",
+      "first_name": "Brianna",
+      "last_name": "Cole",
+      "phones": {
+        "primary": "980-555-0127",
+        "home": "980-555-0128"
+      },
+      "email": "bri.cole@example.net",
+      "home_address": {
+        "street": "2701 Mallard Point Ln, Apt 1108",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28217",
+        "neighborhood": "Steele Creek"
+      },
+      "birthday": "1996-01-08",
+      "home_anniversary": null,
+      "tags": [
+        "buyer",
+        "first-time buyer",
+        "renter",
+        "financing not started",
+        "referral"
+      ],
+      "lead_source": "Sphere referral",
+      "contact_type": "buyer",
+      "stage": "new lead",
+      "timeline": "6-12 months",
+      "financing": {
+        "status": "not started",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": "Asked whether an FHA loan makes sense with 3.5% down."
+      },
+      "description": "First-time buyer, renting in Steele Creek. Engaged to Tyler; planning to buy together once her lease is up.",
+      "preferences": {
+        "neighborhoods": [
+          "Steele Creek",
+          "Fort Mill",
+          "Pineville"
+        ],
+        "property_types": [
+          "single-family",
+          "townhome"
+        ],
+        "price_min": 280000,
+        "price_max": 360000,
+        "beds_min": 3,
+        "baths_min": 2,
+        "must_haves": [
+          "fenced yard",
+          "short drive to Atrium Health Pineville",
+          "garage"
+        ],
+        "deal_breakers": [
+          "HOA over $100/mo",
+          "busy road"
+        ],
+        "motivation": "Wants to own before the wedding.",
+        "budget_signals": [
+          "Considering an FHA loan with 3.5% down",
+          "Combined income with Tyler"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-10-12",
+          "event": "Engaged to Tyler Grant",
+          "category": "household",
+          "sensitivity": "none"
+        }
+      ],
+      "property": null,
+      "current_housing": "renting; lease ends 2027-08-31",
+      "relationships": [
+        {
+          "contact_id": "C020",
+          "name": "Tyler Grant",
+          "relationship": "fiancé",
+          "group": "family"
+        },
+        {
+          "contact_id": "C018",
+          "name": "Derek Sullivan",
+          "relationship": "referred by",
+          "group": "referral"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-10-28",
+          "author": "Laura Bennett",
+          "text": "Intro call from Derek's referral. Lease ends end of August. Hasn't talked to a lender."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Connect Brianna and Tyler with Olivia Hart (lender)",
+          "type": "email",
+          "due": "2026-11-04",
+          "status": "overdue",
+          "id": "T027"
+        }
+      ],
+      "last_contacted": "2026-10-28"
+    },
+    {
+      "id": "C020",
+      "first_name": "Tyler",
+      "last_name": "Grant",
+      "phones": {
+        "primary": "980-555-0129",
+        "home": "980-555-0128"
+      },
+      "email": "tyler.grant@example.org",
+      "home_address": {
+        "street": "2701 Mallard Point Ln, Apt 1108",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28217",
+        "neighborhood": "Steele Creek"
+      },
+      "birthday": "1994-09-23",
+      "home_anniversary": null,
+      "tags": [
+        "buyer",
+        "first-time buyer",
+        "renter",
+        "co-buyer"
+      ],
+      "lead_source": "Sphere referral",
+      "contact_type": "buyer",
+      "stage": "new lead",
+      "timeline": "6-12 months",
+      "financing": {
+        "status": "not started",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Brianna's fiancé and co-buyer. Wants a garage and room for a home gym.",
+      "preferences": {
+        "neighborhoods": [
+          "Steele Creek",
+          "Fort Mill"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 280000,
+        "price_max": 360000,
+        "beds_min": 3,
+        "baths_min": 2,
+        "must_haves": [
+          "2-car garage",
+          "bonus room"
+        ],
+        "deal_breakers": [
+          "no garage"
+        ],
+        "motivation": "Buy together before the wedding.",
+        "budget_signals": []
+      },
+      "life_events": [
+        {
+          "date": "2026-10-12",
+          "event": "Engaged to Brianna Cole",
+          "category": "household",
+          "sensitivity": "none"
+        }
+      ],
+      "property": null,
+      "current_housing": "renting (with C019)",
+      "relationships": [
+        {
+          "contact_id": "C019",
+          "name": "Brianna Cole",
+          "relationship": "fiancée",
+          "group": "family"
+        }
+      ],
+      "notes": [],
+      "tasks": [],
+      "last_contacted": null
+    },
+    {
+      "id": "C021",
+      "first_name": "Sam",
+      "last_name": "Okafor",
+      "phones": {
+        "primary": "704-555-0133",
+        "home": "704-555-0134"
+      },
+      "email": "sam.okafor@example.com",
+      "home_address": {
+        "street": "6115 Thistle Run Rd",
+        "city": "Mint Hill",
+        "state": "NC",
+        "zip": "28227",
+        "neighborhood": "Bainbridge"
+      },
+      "birthday": "1968-02-06",
+      "home_anniversary": "2004-11-12",
+      "tags": [
+        "seller",
+        "FSBO",
+        "needs repairs",
+        "price-sensitive",
+        "warm"
+      ],
+      "lead_source": "FSBO prospecting",
+      "contact_type": "seller",
+      "stage": "active",
+      "timeline": "3-6 months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": "Moving in with family out of state after the sale."
+      },
+      "description": "Tried selling on his own in the fall and pulled it. Open to listing in spring if repairs pencil out.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": "Relocating out of state to be closer to family.",
+        "budget_signals": [
+          "Won't spend more than $15k on repairs",
+          "Wants at least $360k net"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-08-15",
+          "event": "Plans to move out of state after selling",
+          "category": "housing",
+          "sensitivity": "none"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 1996,
+        "beds": 3,
+        "baths": 2,
+        "sqft": 1750,
+        "lot_acres": 0.45,
+        "purchase_price": 142000,
+        "estimated_value": 425000,
+        "mortgage_balance": 38000,
+        "interest_rate": 4.25,
+        "estimated_equity": 387000,
+        "roof_age_years": 22,
+        "hvac_age_years": 15,
+        "renovations": [
+          {
+            "year": 2015,
+            "work": "windows replaced"
+          }
+        ],
+        "condition_notes": "Roof is 22 years old with visible granule loss; crawlspace moisture; carpets worn. Derek quoted $14-18k for roof + crawlspace."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C018",
+          "name": "Derek Sullivan",
+          "relationship": "contractor (repair quote)",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-10-07",
+          "author": "Laura Bennett",
+          "text": "FSBO sign came down. Called; he got lowball offers. Open to talking in spring."
+        },
+        {
+          "date": "2026-11-16",
+          "author": "Laura Bennett",
+          "text": "Derek walked the house: roof and crawlspace are the big items. Sam wants the quote in writing."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Get Derek's written repair quote to Sam",
+          "type": "email",
+          "due": "2026-11-23",
+          "status": "overdue",
+          "id": "T028"
+        },
+        {
+          "title": "Prepare a net sheet at $415k and $435k",
+          "type": "analysis",
+          "due": "2026-12-12",
+          "status": "open",
+          "id": "T029"
+        }
+      ],
+      "last_contacted": "2026-11-16"
+    },
+    {
+      "id": "C022",
+      "first_name": "Elena",
+      "last_name": "Vasquez",
+      "phones": {
+        "primary": "704-555-0137",
+        "home": "704-555-0139"
+      },
+      "email": "elena.vasquez@example.org",
+      "home_address": {
+        "street": "11027 Juniper Shoal Ln",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28278",
+        "neighborhood": "Steele Creek"
+      },
+      "birthday": "1990-03-14",
+      "home_anniversary": "2019-12-18",
+      "tags": [
+        "past client",
+        "move-up",
+        "referral source",
+        "high equity",
+        "nurture"
+      ],
+      "lead_source": "Past client",
+      "contact_type": "past client",
+      "stage": "nurture",
+      "timeline": "12-18 months",
+      "financing": {
+        "status": "not started",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Bought in Steele Creek with Laura in 2019. Thinking about a bigger home in a year or so; referred coworker Priya Raman.",
+      "preferences": {
+        "neighborhoods": [
+          "Fort Mill",
+          "Tega Cay",
+          "Steele Creek"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 500000,
+        "price_max": 600000,
+        "beds_min": 4,
+        "baths_min": 3,
+        "must_haves": [
+          "bonus room",
+          "bigger yard",
+          "guest suite"
+        ],
+        "deal_breakers": [
+          "long commute to uptown"
+        ],
+        "motivation": "Needs more space.",
+        "budget_signals": [
+          "Would like to keep her rate below 4% if possible"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-07-04",
+          "event": "Baby born",
+          "category": "household",
+          "sensitivity": "protected"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2017,
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 1890,
+        "lot_acres": 0.15,
+        "purchase_price": 268000,
+        "estimated_value": 425000,
+        "mortgage_balance": 221000,
+        "interest_rate": 3.625,
+        "estimated_equity": 204000,
+        "roof_age_years": 9,
+        "hvac_age_years": 9,
+        "renovations": [
+          {
+            "year": 2024,
+            "work": "patio and fence added"
+          }
+        ],
+        "condition_notes": "Builder-grade, well kept."
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C023",
+          "name": "Chris Vasquez",
+          "relationship": "spouse",
+          "group": "family"
+        },
+        {
+          "contact_id": "C012",
+          "name": "Priya Raman",
+          "relationship": "referral (coworker)",
+          "group": "referral"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-09-30",
+          "author": "Laura Bennett",
+          "text": "Catch-up call. Not ready yet; maybe early 2028. Sent Priya my way."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Elena a home anniversary note with a value update",
+          "type": "email",
+          "due": "2026-12-18",
+          "status": "open",
+          "id": "T030"
+        }
+      ],
+      "last_contacted": "2026-09-30"
+    },
+    {
+      "id": "C023",
+      "first_name": "Chris",
+      "last_name": "Vasquez",
+      "phones": {
+        "primary": "704-555-0138",
+        "home": "704-555-0139"
+      },
+      "email": "chris.vasquez@example.com",
+      "home_address": {
+        "street": "11027 Juniper Shoal Ln",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28278",
+        "neighborhood": "Steele Creek"
+      },
+      "birthday": "1988-10-28",
+      "home_anniversary": "2019-12-18",
+      "tags": [
+        "past client",
+        "move-up",
+        "nurture"
+      ],
+      "lead_source": "Past client",
+      "contact_type": "past client",
+      "stage": "nurture",
+      "timeline": "12-18 months",
+      "financing": {
+        "status": "not started",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Elena's spouse. Works from home and wants a dedicated office in the next house.",
+      "preferences": {
+        "neighborhoods": [
+          "Fort Mill",
+          "Tega Cay"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": 500000,
+        "price_max": 600000,
+        "beds_min": 4,
+        "baths_min": 3,
+        "must_haves": [
+          "home office with a door"
+        ],
+        "deal_breakers": [
+          "HOA that bans sheds"
+        ],
+        "motivation": "Needs a real office.",
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "owns (see C022)",
+      "relationships": [
+        {
+          "contact_id": "C022",
+          "name": "Elena Vasquez",
+          "relationship": "spouse",
+          "group": "family"
+        }
+      ],
+      "notes": [],
+      "tasks": [],
+      "last_contacted": "2026-09-30"
+    },
+    {
+      "id": "C024",
+      "first_name": "Nathan",
+      "last_name": "Brooks",
+      "phones": {
+        "primary": "980-555-0143",
+        "home": "980-555-0144"
+      },
+      "email": "nbrooks@example.net",
+      "home_address": {
+        "street": "5530 Wexley Pond Dr",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28226",
+        "neighborhood": "Olde Providence"
+      },
+      "birthday": "1985-05-31",
+      "home_anniversary": null,
+      "tags": [
+        "online lead",
+        "cold",
+        "unresponsive"
+      ],
+      "lead_source": "Zillow",
+      "contact_type": "buyer",
+      "stage": "new lead",
+      "timeline": "18+ months",
+      "financing": {
+        "status": "not started",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Zillow inquiry on a Ballantyne listing in August. Two replies, then nothing.",
+      "preferences": {
+        "neighborhoods": [
+          "Ballantyne"
+        ],
+        "property_types": [
+          "single-family"
+        ],
+        "price_min": null,
+        "price_max": 550000,
+        "beds_min": 3,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": null,
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": null,
+      "current_housing": "unknown",
+      "relationships": [],
+      "notes": [
+        {
+          "date": "2026-08-22",
+          "author": "Laura Bennett",
+          "text": "Asked about one listing, said he's 'just looking.' No reply since."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Re-engagement email to Nathan",
+          "type": "email",
+          "due": "2026-10-15",
+          "status": "overdue",
+          "id": "T031"
+        }
+      ],
+      "last_contacted": "2026-08-22"
+    },
+    {
+      "id": "C025",
+      "first_name": "Olivia",
+      "last_name": "Hart",
+      "phones": {
+        "primary": "704-555-0155",
+        "home": "704-555-0156"
+      },
+      "email": "olivia.hart@catawbaridge.example.com",
+      "home_address": {
+        "street": "2330 Whitcombe Hall Ct",
+        "city": "Charlotte",
+        "state": "NC",
+        "zip": "28277",
+        "neighborhood": "Ballantyne"
+      },
+      "birthday": "1983-08-08",
+      "home_anniversary": "2014-03-21",
+      "tags": [
+        "lender",
+        "referral partner",
+        "fast pre-approvals",
+        "VIP"
+      ],
+      "lead_source": "Business network",
+      "contact_type": "referral partner",
+      "stage": "partner",
+      "timeline": null,
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Loan officer at Catawba Ridge Mortgage. Laura's go-to lender for pre-approvals.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": null,
+        "budget_signals": []
+      },
+      "life_events": [],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 2015,
+        "beds": 4,
+        "baths": 3.5,
+        "sqft": 3100,
+        "lot_acres": 0.25,
+        "purchase_price": 465000,
+        "estimated_value": 720000,
+        "mortgage_balance": 330000,
+        "interest_rate": 3.25,
+        "estimated_equity": 390000,
+        "roof_age_years": 11,
+        "hvac_age_years": 11,
+        "renovations": [],
+        "condition_notes": null
+      },
+      "current_housing": "owns",
+      "relationships": [
+        {
+          "contact_id": "C009",
+          "name": "Jon Park",
+          "relationship": "borrower",
+          "group": "business"
+        },
+        {
+          "contact_id": "C010",
+          "name": "Grace Park",
+          "relationship": "borrower",
+          "group": "business"
+        },
+        {
+          "contact_id": "C008",
+          "name": "Ethan Reyes",
+          "relationship": "borrower",
+          "group": "business"
+        },
+        {
+          "contact_id": "C015",
+          "name": "Tanya Whitfield",
+          "relationship": "borrower",
+          "group": "business"
+        },
+        {
+          "contact_id": "C012",
+          "name": "Priya Raman",
+          "relationship": "borrower",
+          "group": "business"
+        },
+        {
+          "contact_id": "C001",
+          "name": "Maria Lopez",
+          "relationship": "borrower",
+          "group": "business"
+        },
+        {
+          "contact_id": "C002",
+          "name": "Daniel Lopez",
+          "relationship": "borrower",
+          "group": "business"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-08",
+          "author": "Laura Bennett",
+          "text": "Ethan's approval done in 48 hours. Ask her to co-host a first-time buyer seminar."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Plan first-time buyer seminar with Olivia",
+          "type": "meeting",
+          "due": "2027-01-20",
+          "status": "open",
+          "id": "T032"
+        }
+      ],
+      "last_contacted": "2026-11-08"
+    },
+    {
+      "id": "C026",
+      "first_name": "Denise",
+      "last_name": "Carter",
+      "phones": {
+        "primary": "704-555-0163",
+        "home": "704-555-0164"
+      },
+      "email": "denise.carter@example.com",
+      "home_address": {
+        "street": "427 Fernhill Dale Rd",
+        "city": "Pineville",
+        "state": "NC",
+        "zip": "28134",
+        "neighborhood": "Cone Mills"
+      },
+      "birthday": "1966-09-17",
+      "home_anniversary": null,
+      "tags": [
+        "seller",
+        "estate sale",
+        "as-is",
+        "sensitive",
+        "hot"
+      ],
+      "lead_source": "Attorney referral",
+      "contact_type": "seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Executor selling her late mother's Pineville home with her brother Kevin. Wants to sell as-is.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": "Settle the estate.",
+        "budget_signals": [
+          "Open to cash offers",
+          "Prefers as-is over repairs"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-08-03",
+          "event": "Mother passed away; Denise is executor",
+          "category": "household",
+          "sensitivity": "private"
+        }
+      ],
+      "property": {
+        "property_type": "single-family",
+        "year_built": 1972,
+        "beds": 3,
+        "baths": 1.5,
+        "sqft": 1380,
+        "lot_acres": 0.28,
+        "purchase_price": 31500,
+        "estimated_value": 315000,
+        "mortgage_balance": 0,
+        "interest_rate": null,
+        "estimated_equity": 315000,
+        "roof_age_years": 25,
+        "hvac_age_years": 19,
+        "renovations": [],
+        "condition_notes": "Inherited. Original kitchen and baths; 25-year-old roof; probate paperwork in progress."
+      },
+      "current_housing": "owns (lives elsewhere; this is the estate property)",
+      "relationships": [
+        {
+          "contact_id": "C027",
+          "name": "Kevin Carter",
+          "relationship": "brother",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-11-19",
+          "author": "Laura Bennett",
+          "text": "Met at the house with the estate attorney's referral. Wants to list in January as-is."
+        },
+        {
+          "date": "2026-12-03",
+          "author": "Laura Bennett",
+          "text": "Kevin (in Atlanta) needs to sign too. Clean-out crew booked for Dec 20."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Send Denise and Kevin an as-is pricing range",
+          "type": "email",
+          "due": "2026-12-10",
+          "status": "open",
+          "id": "T033"
+        },
+        {
+          "title": "Confirm letters of testamentary are issued",
+          "type": "call",
+          "due": "2026-12-05",
+          "status": "done",
+          "id": "T034"
+        }
+      ],
+      "last_contacted": "2026-12-03"
+    },
+    {
+      "id": "C027",
+      "first_name": "Kevin",
+      "last_name": "Carter",
+      "phones": {
+        "primary": "404-555-0165",
+        "home": "404-555-0166"
+      },
+      "email": "kcarter@example.org",
+      "home_address": {
+        "street": "880 Peachleaf Row NE",
+        "city": "Atlanta",
+        "state": "GA",
+        "zip": "30306",
+        "neighborhood": "Virginia-Highland"
+      },
+      "birthday": "1970-02-28",
+      "home_anniversary": "2009-06-05",
+      "tags": [
+        "seller",
+        "estate sale",
+        "out of state",
+        "co-heir"
+      ],
+      "lead_source": "Attorney referral",
+      "contact_type": "seller",
+      "stage": "active",
+      "timeline": "0-3 months",
+      "financing": {
+        "status": "not applicable",
+        "lender_contact_id": null,
+        "amount": null,
+        "expires": null,
+        "note": null
+      },
+      "description": "Denise's brother and co-heir, in Atlanta. Signs remotely; wants weekly email updates.",
+      "preferences": {
+        "neighborhoods": [],
+        "property_types": [],
+        "price_min": null,
+        "price_max": null,
+        "beds_min": null,
+        "baths_min": null,
+        "must_haves": [],
+        "deal_breakers": [],
+        "motivation": "Settle the estate quickly.",
+        "budget_signals": [
+          "Wants to avoid repair costs"
+        ]
+      },
+      "life_events": [
+        {
+          "date": "2026-08-03",
+          "event": "Mother passed away; co-heir",
+          "category": "household",
+          "sensitivity": "private"
+        }
+      ],
+      "property": null,
+      "current_housing": "owns (Atlanta)",
+      "relationships": [
+        {
+          "contact_id": "C026",
+          "name": "Denise Carter",
+          "relationship": "sister",
+          "group": "family"
+        }
+      ],
+      "notes": [
+        {
+          "date": "2026-12-03",
+          "author": "Laura Bennett",
+          "text": "Intro email. Prefers email; will sign by DocuSign."
+        }
+      ],
+      "tasks": [
+        {
+          "title": "Weekly estate sale update email to Kevin",
+          "type": "email",
+          "due": "2026-12-11",
+          "status": "open",
+          "id": "T035"
+        }
+      ],
+      "last_contacted": "2026-12-03"
+    }
+  ]
+}

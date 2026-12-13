@@ -1,0 +1,17 @@
+contact_id,contact_name,date,event,category,sensitivity
+C001,Maria Lopez,2026-09-15,Promoted to regional director; hybrid schedule,career,none
+C005,Catherine Reyes,2026-08-20,Youngest child moved out (empty nest),household,protected
+C005,Catherine Reyes,2026-06-30,Retired from teaching,career,none
+C008,Ethan Reyes,2026-10-01,Started new job in SouthPark,career,none
+C009,Jon Park,2026-11-01,Accepted job transfer to Charlotte (start 2027-02-01),career,none
+C011,John Parks,2024-05-20,Sold Pineville home,housing,none
+C014,Marcus Whitfield,2026-09-01,Separation; house must be sold,household,private
+C015,Tanya Whitfield,2026-09-01,Separation; moved to a rental,household,private
+C016,Harold Jennings,2025-11-10,Spouse passed away,household,private
+C018,Derek Sullivan,2026-04-01,Opened his own contracting company,career,none
+C019,Brianna Cole,2026-10-12,Engaged to Tyler Grant,household,none
+C020,Tyler Grant,2026-10-12,Engaged to Brianna Cole,household,none
+C021,Sam Okafor,2026-08-15,Plans to move out of state after selling,housing,none
+C022,Elena Vasquez,2026-07-04,Baby born,household,protected
+C026,Denise Carter,2026-08-03,Mother passed away; Denise is executor,household,private
+C027,Kevin Carter,2026-08-03,Mother passed away; co-heir,household,private
