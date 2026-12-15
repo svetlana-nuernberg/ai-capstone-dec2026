@@ -26,7 +26,7 @@ body { background: var(--surface-sunken); }
 .pt-avatar-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* Lock screen (the phone's OS, not CurbNotes, so it doesn't use the app surfaces) */
-.pt-lock { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-12) var(--space-4) var(--space-6); background: var(--surface-strong); }
+.pt-lock { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-12) var(--space-4) var(--space-6); background: var(--surface-strong) url("../assets/lock-wallpaper-street.svg") center bottom / cover no-repeat; }
 .pt-lock-time { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; font-weight: 300; font-size: 76px; line-height: 84px; letter-spacing: -2px; color: var(--ink); }
 .pt-lock-date { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: var(--space-8); }
 .pt-lock .cn-nudge { width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
