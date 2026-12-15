@@ -67,6 +67,8 @@
       libNote: null, libOpen: S ? S.libOpen : false, undo: null,
       onboard: null, coachMin: false,
       login: null, // set while Laura is logged out: the simulated login screen shows instead of the app
+      tip: null, // the id of the open info popover (compliance wording behind an info button), or null
+      tourOffer: null, // a scenario id while its tour is offered in the collapsed coach bar but not running
       viewDay: null, // the day the Today screen shows, as YYYY-MM-DD; null means today
       recapDay: null, // the day the Curb Recap shows, as YYYY-MM-DD; null means today
     };
@@ -673,6 +675,10 @@
     // Demo setup: a sheet inside the phone, opened from Help
     setup: () => { S.sheet = { type: "setup" }; },
     scenario: el => startScenario(el.dataset.id),
+    // Get started (the splash): open the demo day at the nudge with the tour offered, not running.
+    // Start tour in the collapsed coach bar runs it the usual way; Close preview puts the bar away.
+    "get-started": () => { SCENARIOS.find(x => x.id === "demo").setup(); S.tourOffer = "demo"; },
+    "offer-close": () => { S.tourOffer = null; },
     "tour-action": () => { const st = tourStep(); if (st && st.action) { st.action.fn(); advanceTour(); } },
     "end-tour": () => { S.tour = null; },
     "tour-show": () => { S.tourShow = true; S.coachMin = false; },
@@ -703,6 +709,14 @@
     return `<nav class="cn-tabbar" aria-label="CurbNotes">${t("today", "today", "Today")}${t("clients", "group", "Clients")}${t("recap", "summarize", "Recap")}${t("settings", "settings", "Settings")}</nav>`;
   }
   const pill = (cls, ic, label, filled) => `<span class="cn-pill ${cls}">${icon(ic, filled ? "is-filled" : "")}${esc(label)}</span>`;
+  // Compliance wording sits behind an info button: a popover that opens on tap and closes on the next tap anywhere outside it.
+  const tipBtn = (id, label, cls = "") => `<button class="pt-tip-btn ${cls}" data-act="tip" data-id="${id}" aria-expanded="${S.tip === id}" aria-label="${esc(label)}">${icon("info", "sm")}</button>`;
+  const tipHTML = (id, html, cls = "") => S.tip === id ? `<div class="pt-tip ${cls}" id="pt-tip" role="note">${html}</div>` : "";
+  const TIPS = {
+    fh: `<p><strong>Fair housing: handle with care.</strong> The tagged words may describe a characteristic protected by the federal Fair Housing Act: race, color, religion, sex, disability, familial status (such as having children) or national origin. State and local laws may protect more, such as age, marital status or source of income.</p><p>Don't let it shape which homes you show, what you say about a neighborhood or the terms you offer. Keep it only if it helps you serve your client. This reminder isn't legal advice. If you're unsure, ask your broker.</p>`,
+    private: `<p><strong>Private: handle with care.</strong> The tagged words are personal to your client, such as health, money or a change at home. They stay in your note with this tag and are never filed to the record unless you choose.</p>`,
+    debrief: `<p>Record your summary after the client has left, never the conversation. Recordings are deleted when you approve the card, or after 7 days.</p>`,
+  };
   // The day the Today screen is showing: today, unless the day picker chose another.
   const viewedDay = () => S.viewDay ? parseT(`${S.viewDay}T12:00`) : S.clock;
   // A day ahead, opened from the day picker: those meetings haven't happened, so there is nothing to record.
@@ -1024,7 +1038,9 @@
   }
   function flagHTML(card, it) {
     const fh = it.kind === "fh";
-    const head = `<div class="cn-item-head">${pill(fh ? "cn-pill-fh" : "cn-pill-private", fh ? "balance" : "lock", flagLabel(it))}</div>`;
+    // One card per tag: the explanation of the tag sits behind its info button, not in a block above the card.
+    const tipId = `flag:${card.id}:${it.key}`, kind = fh ? "fh" : "private";
+    const head = `<div class="cn-item-head pt-tip-anchor">${pill(fh ? "cn-pill-fh" : "cn-pill-private", fh ? "balance" : "lock", flagLabel(it))}${it.wrong ? "" : tipBtn(tipId, fh ? "About fair housing tags" : "About private tags", `is-${kind}`) + tipHTML(tipId, TIPS[kind], `is-${kind}`)}</div>`;
     // Laura is the final gate: she can overrule a tag CurbNotes got wrong.
     if (it.wrong) return `<div class="cn-item" style="opacity:.75">${head}
       ${quoteHTML(card, it)}
@@ -1078,7 +1094,6 @@
       ${tasks.length ? tasks.map(it => taskHTML(card, it)).join("") : `<div class="cn-empty">${icon("event_busy", "lg")}<div class="cn-title">No follow-up mentioned</div>${reviewed ? "" : `<button class="cn-btn cn-btn-quiet" data-act="add-task" data-card="${card.id}">${icon("add", "sm")}Add a task</button>`}</div>`}</section>`;
     if (fl.length) {
       body += `<section class="cn-stack" style="gap:8px"><div class="cn-section-head"><h3 class="cn-title">Sensitive details</h3><span class="cn-count">${fl.filter(f => !f.wrong).length} tagged</span></div>
-        ${fl.some(f => f.kind === "fh" && !f.wrong) ? `<div class="cn-reminder" role="note">${icon("balance")}<div><p><strong>Fair housing: handle with care.</strong> The tagged words may describe a characteristic protected by the federal Fair Housing Act: race, color, religion, sex, disability, familial status (such as having children) or national origin. State and local laws may protect more, such as age, marital status or source of income.</p><p>Don't let it shape which homes you show, what you say about a neighborhood or the terms you offer. Keep it only if it helps you serve your client. This reminder isn't legal advice. If you're unsure, ask your broker.</p></div></div>` : ""}
         ${fl.map(it => flagHTML(card, it)).join("")}</section>`;
     }
     if (people.length) body += `<section class="cn-stack" style="gap:8px"><div class="cn-section-head"><h3 class="cn-title">Other people mentioned</h3><span class="cn-count">${people.length}</span></div>${people.map(it => personHTML(card, it)).join("")}</section>`;
@@ -1086,12 +1101,9 @@
     if (card.plain) body = `<div class="cn-banner cn-banner-info">${icon("description")}<div class="cn-banner-body"><strong>Saved as a plain note.</strong>No facts or tasks were read from it.</div></div>` + body;
 
     const sel = card.items.filter(i => (i.kind === "fact" || i.kind === "task") && i.state === "selected").length;
-    const nf = facts.filter(i => i.state === "selected").length, nt = tasks.filter(i => i.state === "selected").length;
-    const nfile = fl.filter(f => f.decision === "file").length;
     let dock = "";
     if (!reviewed) {
-      const note = `${nf || nt ? [nf ? plural(nf, "field") : "", nt ? plural(nt, "task") : ""].filter(Boolean).join(" and ") + " selected." : "Nothing selected to save."}${fl.length ? ` Tagged details stay in the note. Approve all never files one${nfile ? `; you chose to file ${nfile}` : ""}.` : ""}`;
-      dock = `<div class="cn-dock"><div class="cn-dock-row"><button class="cn-btn cn-btn-secondary" data-act="review-later">Review later</button><button class="cn-btn cn-btn-primary" data-act="approve" data-card="${card.id}" data-tour="approve">${icon("check_circle")}${sel ? `Approve all · ${sel}` : "Mark reviewed"}</button></div><div class="cn-dock-note">${note}</div></div>`;
+      dock = `<div class="cn-dock"><div class="cn-dock-row"><button class="cn-btn cn-btn-secondary" data-act="review-later">Review later</button><button class="cn-btn cn-btn-primary" data-act="approve" data-card="${card.id}" data-tour="approve">${icon("check_circle")}${sel ? `Approve all · ${sel}` : "Mark reviewed"}</button></div></div>`;
     }
     return screen({ top, body, bottom: dock });
   }
@@ -1235,7 +1247,7 @@
         <div class="cn-row" style="cursor:default"><span class="cn-row-main"><span class="cn-row-name">Curb Recap email</span><span class="cn-row-meta">Days with appointments only</span></span><span class="cn-value">7:00 PM</span></div>
         <div class="cn-row" style="cursor:default"><span class="cn-row-main"><span class="cn-row-name">Working hours</span><span class="cn-row-meta">No nudges outside them</span></span><span class="cn-value" style="font-size:13px">${esc(AGENT.working_hours)}</span></div>
       </div>
-      <div class="cn-banner cn-banner-info">${icon("mic")}<div class="cn-banner-body"><strong>Your own debrief only.</strong>Record your summary after the client has left, never the conversation. Recordings are deleted when you approve the card, or after 7 days.</div></div>
+      <div class="cn-banner cn-banner-info pt-tip-anchor" style="align-items:center">${icon("mic")}<div class="cn-banner-body"><strong>Your own debrief only.</strong></div>${tipBtn("debrief", "About recording your debrief")}${tipHTML("debrief", TIPS.debrief)}</div>
       <button class="cn-btn cn-btn-secondary cn-btn-block" data-act="logout">${icon("logout", "sm")}Log out</button>`;
     return screen({ top: appbar({ title: "Settings", sub: "Profile, connections and nudges", back: false }), body });
   }
@@ -1362,7 +1374,7 @@
         <p class="pt-splash-sub">Your words behind every fact.</p>
       </div>
       <div class="pt-splash-foot">
-        <button class="cn-btn cn-btn-primary cn-btn-block" data-act="scenario" data-id="demo">Get started${icon("arrow_forward")}</button>
+        <button class="cn-btn cn-btn-primary cn-btn-block" data-act="get-started">Get started${icon("arrow_forward")}</button>
         <div class="cn-dock-note">A click-through prototype. All data is synthetic. <button class="cn-link" data-act="onb-start">How it works</button></div>
       </div>
     </div>${sheetHTML()}`;
@@ -1405,17 +1417,17 @@
   const screenKey = () => S.onboard ? "welcome" : S.login ? "login" : S.lock ? "lock" : cur().s;
   const NOTES = {
     login: ["Log in", "A simulated sign-in, reached from Log out in Settings. Tapping a field fills in Laura's made-up details; nothing is typed, checked or sent. The day's notes and cards are kept while she's logged out."],
-    welcome: ["Intro", "The splash opens the app. Get started goes straight to the notification on Laura's phone, with the guided tour running. How it works opens two short screens first: what CurbNotes does and how a curbnote works. The splash opens on the first visit. Replay the intro brings it back. After the first visit, About CurbNotes under Help opens the same two screens again, and closing them returns to where you were.", ["US-16"]],
+    welcome: ["Intro", "The splash opens the app. Get started goes straight to the notification on Laura's phone, with the guided tour offered in a bar at the top: Start tour runs it, Close preview puts the bar away. How it works opens two short screens first: what CurbNotes does and how a curbnote works. The splash opens on the first visit. Replay the intro brings it back. After the first visit, About CurbNotes under Help opens the same two screens again, and closing them returns to where you were.", ["US-16"]],
     lock: ["Nudge when a meeting ends", "CurbNotes reads the appointment's end time from the calendar and sends one notification naming the client. A mock calendar in the prototype.", ["US-01", "F2"]],
     today: ["Today", "The day's appointments from the calendar, each with its debrief status. Notes waiting for review queue up, oldest first; each note is already saved. The bell lists the day's notifications, the same nudges the lock screen shows: a check marks the ones that already have a curbnote, a number on the bell counts the ones that don't, and tapping one opens the client ready to record. The calendar button opens any other day, past or ahead. On a day ahead, recording is off: those meetings haven't happened.", ["US-03", "US-12", "F14"]],
     client: ["Client card", "One tap from the nudge: the appointment, Curb Recall (what the client told Laura last time, each fact with Laura's own words behind it), the last notes, and two buttons floating above the nav in thumb reach: the green mic to record, the keyboard to type. The page scrolls clear of them. The same two buttons sit on every row of the Clients list. After you approve, changed fields show in green. Private and fair housing tags stay on the notes.", ["US-02", "US-12", "US-13", "F3", "F15"]],
     record: ["Record the debrief", "Laura's own voice only, after the client has left. No time limit; a cue at about a minute. Pause, cancel, or type it instead. Her words show on the screen as they're captured: the highlight moves through the scripted debrief, which stands in for speech to text. No audio is recorded in the prototype.", ["US-05", "US-06", "F4"]],
     processing: ["Note first, card second", "The note is saved to the client's record as not yet reviewed before any facts are read. Live, this is speech to text, one LLM call with a strict schema, then code that resolves dates and drops any fact whose quote isn't in the transcript. Here the card comes from the golden answer key.", ["US-07", "US-12", "F5", "F6", "F10"]],
-    review: ["Review card", "Every proposal shows the words it came from. Conflicts show old and new. Tasks show the resolved date beside the phrase as spoken. Private and fair housing details stay in the note, highlighted in the colour of their tag. The tags sit together after the note, so the sentence reads without a break. They're never filed unless Laura chooses, and then with the tag. When she approves, the underline goes; the highlight and the tag stay. An approved curbnote stays open to change: Laura can edit the note, update any saved field or task, and change a tag choice. Editing the note alone never changes what was saved. If CurbNotes tagged something that isn't sensitive, <strong>Tagged by mistake</strong> takes the tag off and keeps the words. Laura has the last word. Tap a time stamp to see the words in the note.", ["US-08", "US-09", "US-10", "US-11", "F6–F9"]],
+    review: ["Review card", "Every proposal shows the words it came from. Conflicts show old and new. Tasks show the resolved date beside the phrase as spoken. Private and fair housing details stay in the note, highlighted in the colour of their tag. The tags sit together after the note, so the sentence reads without a break. Each tag has an info button: tap it to read what the tag means, and tap anywhere else to close it. They're never filed unless Laura chooses, and then with the tag. When she approves, the underline goes; the highlight and the tag stay. An approved curbnote stays open to change: Laura can edit the note, update any saved field or task, and change a tag choice. Editing the note alone never changes what was saved. If CurbNotes tagged something that isn't sensitive, <strong>Tagged by mistake</strong> takes the tag off and keeps the words. Laura has the last word. Tap a time stamp to see the words in the note.", ["US-08", "US-09", "US-10", "US-11", "F6–F9"]],
     clients: ["Clients", "All 27 synthetic contacts in Laura's store. Type a name, or tap the mic in the search field and say it. When names look or sound alike, CurbNotes lists the close matches with details that tell them apart instead of guessing. Every row has a mic and a keyboard, so a note can start without opening the client. A meeting that isn't on the calendar starts here.", ["US-03", "US-04", "F12"]],
     recap: ["Curb Recap in the app", "What was saved today and what's still waiting, with a button to finish each one. Archive opens earlier days' recaps, where a waiting note can still be reviewed and a missing curbnote added. A curbnote made without an appointment carries a No appointment tag; Add to calendar asks for a title and the start and end time, then puts that meeting on the calendar, for the record.", ["US-15", "F14"]],
     email: ["Curb Recap email (preview)", "One line per client. Tagged details never appear, only a count. No email is sent in the prototype.", ["US-14", "F13"]],
-    settings: ["Settings", "Laura's profile, the calendar and CRM connections (both mock), when the nudge arrives (1 to 15 minutes after an appointment ends) and the recap time. On first run, each connection has its own Connect button. Log out, at the bottom, opens a simulated login screen.", ["US-16", "F1"]],
+    settings: ["Settings", "Laura's profile, the calendar and CRM connections (both mock), when the nudge arrives (1 to 15 minutes after an appointment ends) and the recap time. On first run, each connection has its own Connect button. Log out, at the bottom, opens a simulated login screen. The info button on Your own debrief only opens the recording rules.", ["US-16", "F1"]],
   };
 
   const SCENARIOS = [
@@ -1483,7 +1495,7 @@
         { text: "Tap the green mic.", target: "record" },
         { text: "Tap the stop button when you like.", target: "done" },
         { text: "The card is on its way.", until: () => cur().s === "review" },
-        { text: "\"Note saved. No new facts to file.\" Kathryn asked where the neighbors are from: highlighted in the note and tagged Fair housing · national origin, with the reminder above it. It stays in Laura's note as her own words, and nothing about it goes on Kathryn's record. Tap Approve all · 1 to save the rent-estimate task.", target: "approve" },
+        { text: "\"Note saved. No new facts to file.\" Kathryn asked where the neighbors are from: highlighted in the note and tagged Fair housing · national origin. The info button beside the tag opens the fair housing reminder. It stays in Laura's note as her own words, and nothing about it goes on Kathryn's record. Tap Approve all · 1 to save the rent-estimate task.", target: "approve" },
         { text: "Saved. The question stays in the note with its fair housing tag, a reminder to handle it with care. Nothing about it is on Kathryn's record, and the task is on the calendar. If Laura wants the words gone, she edits the note.", final: true },
       ] },
     { id: "offline", title: "No signal at the curb", blurb: "Record in airplane mode; the card arrives once the phone is back online.",
@@ -1550,6 +1562,11 @@
   }
   const scenarioRows = () => SCENARIOS.map((x, i) => `<button class="pt-scn ${S.tour && S.tour.id === x.id ? "is-current" : ""}" data-act="scenario" data-id="${x.id}"><span class="pt-scn-n">${i + 1}</span><span><span class="pt-scn-title" style="display:block">${esc(x.title)}</span><span class="pt-scn-blurb">${esc(x.blurb)}</span></span></button>`).join("");
 
+  // A tour on offer after Get started: the coach bar in its collapsed look, with the tour one tap away.
+  function offerHTML() {
+    const sc = SCENARIOS.find(x => x.id === S.tourOffer);
+    return `<div class="pt-coach-top"><span class="pt-coach-where"><b>${esc(sc.title)}</b></span><button class="cn-link pt-coach-btn" data-act="scenario" data-id="${sc.id}">Start tour</button><button class="cn-link pt-coach-btn" data-act="offer-close">Close preview</button></div>`;
+  }
   // The tour's current step, shown inside the phone at every screen size.
   function coachHTML(sc, st) {
     const text = typeof st.text === "function" ? st.text() : st.text;
@@ -1639,6 +1656,20 @@
 
   // ---------- Render ----------
   let lastKey = null, lastSheet = null;
+  // An open info popover floats over the screen, not inside the scrolling card, so it is never cut off:
+  // under its button when there is room, above it when there isn't, and always whole inside the phone.
+  function placeTip() {
+    const tip = document.getElementById("pt-tip");
+    if (!tip) return;
+    const scr = document.getElementById("pt-screen");
+    if (tip.parentNode !== scr) scr.appendChild(tip);
+    const btn = scr.querySelector('.pt-tip-btn[aria-expanded="true"]');
+    const s = scr.getBoundingClientRect(), k = s.height / scr.offsetHeight || 1, H = scr.offsetHeight, h = tip.offsetHeight;
+    const b = btn ? btn.getBoundingClientRect() : null;
+    let top = b ? (b.bottom - s.top) / k + 4 : 8;
+    if (b && top + h > H - 8) top = (b.top - s.top) / k - 4 - h;
+    tip.style.top = Math.max(8, Math.min(top, H - 8 - h)) + "px";
+  }
   function render() {
     const s = S.login ? "login" : S.lock ? "lock" : cur().s;
     const key = S.onboard ? "welcome" + S.onboard.i : s + JSON.stringify(S.lock ? S.lock : cur().p) + (S.viewDay || "") + (S.recapDay || "");
@@ -1655,6 +1686,7 @@
     scr.innerHTML = S.onboard ? scrWelcome() : S.login ? scrLogin() : S.lock ? scrLock() + `<div class="pt-bottom pt-bottom-float">${toastHTML()}</div>${sheetHTML()}` : SCREENS[s](cur().p);
     const ns = document.getElementById("pt-scroll");
     if (ns) ns.scrollTop = keep;
+    placeTip();
     const newSheet = scr.querySelector(".pt-sheet");
     if (newSheet && keepSheet != null) { newSheet.classList.add("pt-still"); newSheet.scrollTop = keepSheet; }
     if (s === "review" && key !== lastKey) S.reviewShownAt = performance.now();
@@ -1670,6 +1702,9 @@
     if (mst) {
       mt.hidden = false;
       mt.innerHTML = coachHTML(SCENARIOS.find(x => x.id === S.tour.id), mst);
+    } else if (S.tourOffer && !S.onboard && !S.login) {
+      mt.hidden = false;
+      mt.innerHTML = offerHTML();
     } else mt.hidden = true;
     if (active === "pt-q") { const q = document.getElementById("pt-q"); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
     // Tour: run any "wait until" steps, then ring the next thing to tap.
@@ -1691,11 +1726,13 @@
   }
 
   document.addEventListener("click", e => {
+    // An open info popover closes on the next tap anywhere outside it. That tap still does what it was for.
+    const tipWas = S.tip;
+    if (tipWas && !e.target.closest("#pt-tip")) S.tip = null;
     const el = e.target.closest("[data-act]");
-    if (!el) return;
-    if (el.dataset.scrim && e.target.closest("[data-sheet]")) return; // clicks inside a sheet don't close it
+    if (el && el.dataset.act === "tip" && !e.target.closest("#pt-tip")) { S.tip = el.dataset.id === tipWas ? null : el.dataset.id; render(); return; }
+    if (!el || (el.dataset.scrim && e.target.closest("[data-sheet]")) || !ACT[el.dataset.act]) { if (S.tip !== tipWas) render(); return; } // clicks inside a sheet don't close it
     const act = el.dataset.act;
-    if (!ACT[act]) return;
     const st = tourStep();
     const tourEl = e.target.closest("[data-tour]");
     const hit = st && st.target && tourEl && tourEl.dataset.tour === st.target;
@@ -1709,6 +1746,7 @@
     }
     render();
   });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && S.tip) { S.tip = null; render(); } });
   document.addEventListener("input", e => {
     if (e.target.id === "pt-q") {
       S.query = e.target.value; S.heard = null;
@@ -1719,7 +1757,7 @@
     if (e.target.id === "pt-typed" && S.rec) S.rec.text = e.target.value;
   });
   document.addEventListener("toggle", e => { if (e.target.id === "pt-lib") S.libOpen = e.target.open; }, true);
-  document.addEventListener("scroll", e => { if (e.target.id === "pt-scroll") syncFar(); }, true);
+  document.addEventListener("scroll", e => { if (e.target.id === "pt-scroll") { syncFar(); placeTip(); } }, true);
 
   // Open on Laura's Tuesday, 5:31 PM, as Maria Lopez's listing appointment ends.
   initDay(DAY.opens_at);
