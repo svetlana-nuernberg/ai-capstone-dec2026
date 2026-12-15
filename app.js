@@ -66,6 +66,7 @@
       sw: { airplane: false, fail: false, driving: false }, tour: null, lastApproval: null, reviewShownAt: null,
       libNote: null, libOpen: S ? S.libOpen : false, undo: null,
       onboard: null, coachMin: false,
+      login: null, // set while Laura is logged out: the simulated login screen shows instead of the app
       viewDay: null, // the day the Today screen shows, as YYYY-MM-DD; null means today
       recapDay: null, // the day the Curb Recap shows, as YYYY-MM-DD; null means today
     };
@@ -550,6 +551,10 @@
     },
     "open-notif": el => openNudge(appt(el.dataset.appt)),
     unlock: () => { S.lock = null; tab("today"); },
+    // Log out and back in: a simulated sign-in. The day's notes and cards stay as they are.
+    logout: () => { S.login = { filled: false }; S.sheet = null; S.tour = null; S.toast = null; },
+    "login-fill": () => { if (S.login) S.login.filled = true; },
+    login: () => { if (!S.login || !S.login.filled) return; S.login = null; tab("today"); showToast(`Logged in as ${AGENT.name}.`); },
     "open-appt": el => openAppt(appt(el.dataset.appt)),
     "open-card": el => go("review", { cardId: el.dataset.card }),
     "open-contact": el => go("client", { contactId: el.dataset.contact }),
@@ -1230,8 +1235,26 @@
         <div class="cn-row" style="cursor:default"><span class="cn-row-main"><span class="cn-row-name">Curb Recap email</span><span class="cn-row-meta">Days with appointments only</span></span><span class="cn-value">7:00 PM</span></div>
         <div class="cn-row" style="cursor:default"><span class="cn-row-main"><span class="cn-row-name">Working hours</span><span class="cn-row-meta">No nudges outside them</span></span><span class="cn-value" style="font-size:13px">${esc(AGENT.working_hours)}</span></div>
       </div>
-      <div class="cn-banner cn-banner-info">${icon("mic")}<div class="cn-banner-body"><strong>Your own debrief only.</strong>Record your summary after the client has left, never the conversation. Recordings are deleted when you approve the card, or after 7 days.</div></div>`;
+      <div class="cn-banner cn-banner-info">${icon("mic")}<div class="cn-banner-body"><strong>Your own debrief only.</strong>Record your summary after the client has left, never the conversation. Recordings are deleted when you approve the card, or after 7 days.</div></div>
+      <button class="cn-btn cn-btn-secondary cn-btn-block" data-act="logout">${icon("logout", "sm")}Log out</button>`;
     return screen({ top: appbar({ title: "Settings", sub: "Profile, connections and nudges", back: false }), body });
+  }
+
+  // ---------- Login: a simulated sign-in, reached from Log out in Settings ----------
+  // The fields are buttons, not inputs: a tap fills in Laura's made-up details. Nothing can be typed, and nothing is checked or sent.
+  const LOGIN = { email: "laura.bennett@example.com", password: "••••••••••••" };
+  function scrLogin() {
+    const f = S.login.filled;
+    const field = (label, val) => `<button class="cn-field pt-login-field" data-act="login-fill"><span class="pt-login-label">${label}</span><span class="pt-login-val${f ? "" : " is-empty"}">${f ? esc(val) : "Tap to fill in"}</span></button>`;
+    return `<div class="pt-login">
+      <img class="pt-onb-logo" src="assets/curbnotes-logo-light.svg" alt="CurbNotes">
+      <div><h1 class="cn-display">Welcome back</h1><hr class="cn-rule"></div>
+      <p class="pt-login-lede">Your notes are saved. Log in to pick up where you left off.</p>
+      ${field("Email", LOGIN.email)}
+      ${field("Password", LOGIN.password)}
+      <button class="cn-btn cn-btn-primary cn-btn-block" data-act="login"${f ? "" : " disabled"}>Log in</button>
+      <div class="cn-dock-note pt-login-foot">A simulated sign-in. Tap a field to fill in ${esc(AGENT.name)}'s made-up details. Nothing is checked or sent.</div>
+    </div>${sheetHTML()}`;
   }
 
   function sheetHTML() {
@@ -1379,8 +1402,9 @@
   // ---------- Guide panel ----------
   // Guide text is escaped, then <strong> is let back in so a button name can be bold.
   const guideText = s => esc(s).replace(/&lt;(\/?)strong&gt;/g, "<$1strong>");
-  const screenKey = () => S.onboard ? "welcome" : S.lock ? "lock" : cur().s;
+  const screenKey = () => S.onboard ? "welcome" : S.login ? "login" : S.lock ? "lock" : cur().s;
   const NOTES = {
+    login: ["Log in", "A simulated sign-in, reached from Log out in Settings. Tapping a field fills in Laura's made-up details; nothing is typed, checked or sent. The day's notes and cards are kept while she's logged out."],
     welcome: ["Intro", "The splash opens the app. Get started goes straight to the notification on Laura's phone, with the guided tour running. How it works opens two short screens first: what CurbNotes does and how a curbnote works. The splash opens on the first visit. Replay the intro brings it back. After the first visit, About CurbNotes under Help opens the same two screens again, and closing them returns to where you were.", ["US-16"]],
     lock: ["Nudge when a meeting ends", "CurbNotes reads the appointment's end time from the calendar and sends one notification naming the client. A mock calendar in the prototype.", ["US-01", "F2"]],
     today: ["Today", "The day's appointments from the calendar, each with its debrief status. Notes waiting for review queue up, oldest first; each note is already saved. The bell lists the day's notifications, the same nudges the lock screen shows: a check marks the ones that already have a curbnote, a number on the bell counts the ones that don't, and tapping one opens the client ready to record. The calendar button opens any other day, past or ahead. On a day ahead, recording is off: those meetings haven't happened.", ["US-03", "US-12", "F14"]],
@@ -1391,7 +1415,7 @@
     clients: ["Clients", "All 27 synthetic contacts in Laura's store. Type a name, or tap the mic in the search field and say it. When names look or sound alike, CurbNotes lists the close matches with details that tell them apart instead of guessing. Every row has a mic and a keyboard, so a note can start without opening the client. A meeting that isn't on the calendar starts here.", ["US-03", "US-04", "F12"]],
     recap: ["Curb Recap in the app", "What was saved today and what's still waiting, with a button to finish each one. Archive opens earlier days' recaps, where a waiting note can still be reviewed and a missing curbnote added. A curbnote made without an appointment carries a No appointment tag; Add to calendar asks for a title and the start and end time, then puts that meeting on the calendar, for the record.", ["US-15", "F14"]],
     email: ["Curb Recap email (preview)", "One line per client. Tagged details never appear, only a count. No email is sent in the prototype.", ["US-14", "F13"]],
-    settings: ["Settings", "Laura's profile, the calendar and CRM connections (both mock), when the nudge arrives (1 to 15 minutes after an appointment ends) and the recap time. On first run, each connection has its own Connect button.", ["US-16", "F1"]],
+    settings: ["Settings", "Laura's profile, the calendar and CRM connections (both mock), when the nudge arrives (1 to 15 minutes after an appointment ends) and the recap time. On first run, each connection has its own Connect button. Log out, at the bottom, opens a simulated login screen.", ["US-16", "F1"]],
   };
 
   const SCENARIOS = [
@@ -1616,7 +1640,7 @@
   // ---------- Render ----------
   let lastKey = null, lastSheet = null;
   function render() {
-    const s = S.lock ? "lock" : cur().s;
+    const s = S.login ? "login" : S.lock ? "lock" : cur().s;
     const key = S.onboard ? "welcome" + S.onboard.i : s + JSON.stringify(S.lock ? S.lock : cur().p) + (S.viewDay || "") + (S.recapDay || "");
     const scroller = document.getElementById("pt-scroll");
     const keep = scroller && key === lastKey ? scroller.scrollTop : 0;
@@ -1628,7 +1652,7 @@
     const oldSheet = scr.querySelector(".pt-sheet");
     const keepSheet = (sheetKey === "setup" || sheetKey === "day") && lastSheet === sheetKey && oldSheet ? oldSheet.scrollTop : null;
     lastSheet = sheetKey;
-    scr.innerHTML = S.onboard ? scrWelcome() : S.lock ? scrLock() + `<div class="pt-bottom pt-bottom-float">${toastHTML()}</div>${sheetHTML()}` : SCREENS[s](cur().p);
+    scr.innerHTML = S.onboard ? scrWelcome() : S.login ? scrLogin() : S.lock ? scrLock() + `<div class="pt-bottom pt-bottom-float">${toastHTML()}</div>${sheetHTML()}` : SCREENS[s](cur().p);
     const ns = document.getElementById("pt-scroll");
     if (ns) ns.scrollTop = keep;
     const newSheet = scr.querySelector(".pt-sheet");
